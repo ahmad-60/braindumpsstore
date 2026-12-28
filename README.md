@@ -1,5 +1,7 @@
 # BrainDumpsStore — React Rebuild
 
+**Live preview:** https://ahmad-60.github.io/braindumpsstore/ (GitHub Pages, served from the `gh-pages` branch)
+
 A modernised rebuild of [BrainDumpsStore](https://www.braindumpsstore.com/) with an orange/navy
 design, the full live catalogue migrated into per-vendor data chunks, and an interactive free demo
 quiz on every exam.
@@ -185,6 +187,15 @@ $env:BASE_URL='http://127.0.0.1:4173'; npm.cmd run test:e2e
 - mobile menu, quiz visibility and horizontal-overflow checks across key routes.
 
 Screenshots from the last run are written to `.shots/flow/` (override with `SHOT_DIR`).
+
+## Live deployment (GitHub Pages)
+
+- Repository: https://github.com/ahmad-60/braindumpsstore
+- Live site: https://ahmad-60.github.io/braindumpsstore/
+- GitHub Pages serves the built site from the `gh-pages` branch. It is built with
+  `VITE_BASE=/braindumpsstore/` so asset URLs and client-side routes use the project subpath;
+  `dist/404.html` is a copy of `index.html` so deep links such as `/braindumpsstore/exam/h11-831`
+  boot the SPA correctly.
 
 ## Project layout
 
