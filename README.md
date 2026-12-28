@@ -24,7 +24,7 @@ quiz on every exam.
 | All Vendors | `/vendors` | All 242 vendors from the live catalogue, vendor search, exam-title search results (`?search=`), A–Z sorting |
 | Vendor | `/vendor/:vendorSlug` | Vendor-specific hero and stats, every exam that belongs to that vendor (with **View Exam Info** and **Start Free Quiz** actions, no card pricing), in-page search + sort, empty-vendor state |
 | Exam Info | `/exam/:examSlug` | Exam hero, free demo quiz (5 questions wherever possible; partial live demos and generated fallbacks show their real count), answer review with explanations, feature grid, reviews, related exams. Quiz unlock card stays hidden until engagement, with a direct **Buy Bundle** sidebar shortcut to skip straight to cart |
-| Add to Cart / Product | `/exam/:examSlug/cart` | Separate product page: PDF ($59), Web ($69), Desktop ($75) or Bundle ($99, preselected via `?format=bundle`), quantity, live order summary, coupon `USA2026`, demo checkout modal, order confirmation |
+| Add to Cart / Product | `/exam/:examSlug/cart` | Separate product page: PDF ($59), Web ($69), Desktop ($75) or Bundle ($99, preselected via `?format=bundle`), quantity, live order summary, coupon `NEWYEAR2027`, demo checkout modal, order confirmation |
 | 404 | `*` | Friendly fallback with links back into the flow |
 
 The core flow requested is kept: **Home → All Vendors → Vendor → Exam Info → Add to Cart**.
@@ -139,7 +139,7 @@ The rebuild deliberately avoids pushing a paid product before the visitor engage
 
 - Formats: **PDF $59**, **Web $69**, **Desktop $75**, **Bundle $99** (live catalogue prices).
 - Quantity picker (1–10), live subtotal, line-item summary, remove controls, empty-cart state.
-- Coupon **USA2026** applies **10% off** the subtotal (the live site advertises the code without a
+- Coupon **NEWYEAR2027** applies **10% off** the subtotal (the live site advertises a promo code without a
   published percentage; 10% is the assumed demo discount). Invalid codes show an inline error.
 - Checkout is clearly labelled as a design preview: it validates full name and email, offers
   payment-method mock options, creates a **demo order number `BDS-######`**, charges nothing and
@@ -232,7 +232,7 @@ scripts/
 - The live site's prices, dates and question counts are snapshotted at crawl time; re-run `crawl`
   to refresh them.
 - FAQs, About, DMCA, Guarantee and Sign in still link to the live site pages in a new tab.
-- Checkout and the `USA2026` discount are design previews — no payment or backend requests are
+- Checkout and the `NEWYEAR2027` discount are design previews — no payment or backend requests are
   made.
 - Generated fallback quizzes (612 exams fully generated, plus top-ups on 21 more) are
   deterministic study questions based on the exam's subject; they are not official exam content.

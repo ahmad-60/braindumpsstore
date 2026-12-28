@@ -41,6 +41,7 @@
 }
 
 @media (max-width: 900px) {
+  .promo-ornament { display: none; }
   .lists-grid { grid-template-columns: 1fr; }
   .popular-grid { grid-template-columns: 1fr; }
   .values-grid { grid-template-columns: repeat(2, 1fr); }
@@ -53,7 +54,10 @@
 
 @media (max-width: 760px) {
   .container { padding: 0 18px; }
-  .promo-inner { padding: 8px 14px; font-size: 0.77rem; }
+  .promo-inner { padding: 7px 14px; font-size: 0.77rem; }
+  .promo-spark { margin-right: 0; }
+  .promo-spark-end { display: none; }
+  .promo-code { margin-left: 2px; padding: 1px 8px; }
   .utility-inner { justify-content: flex-start; padding: 0 18px; }
   .utility-links { gap: 18px; padding: 8px 0; }
 

@@ -30,9 +30,10 @@ import {
   getExamShortName,
   getFormatsForExam,
 } from '../data/index.js';
+import { PROMO } from '../data/siteData.js';
 import { useExam } from '../data/useExam.js';
 
-const COUPON_CODE = 'USA2026';
+const COUPON_CODE = PROMO.coupon;
 const COUPON_RATE = 0.1;
 const MAX_QTY = 10;
 
@@ -241,7 +242,7 @@ function CartContent({ exam }) {
     setCoupon({
       applied: false,
       code: '',
-      error: 'That coupon code isn’t valid. Try USA2026 for the current offer.',
+      error: `That coupon code isn’t valid. Try ${COUPON_CODE} for the current offer.`,
     });
   };
 
@@ -686,7 +687,7 @@ function CartContent({ exam }) {
                         setCouponInput(event.target.value);
                         if (coupon.error) setCoupon((prev) => ({ ...prev, error: '' }));
                       }}
-                      placeholder="e.g. USA2026"
+                      placeholder={`e.g. ${COUPON_CODE}`}
                       autoComplete="off"
                     />
                   </div>
@@ -710,7 +711,7 @@ function CartContent({ exam }) {
                 ) : null}
                 {!coupon.applied && !coupon.error ? (
                   <p className="coupon-hint">
-                    Black Friday offer: use{' '}
+                    {PROMO.highlight} offer: use{' '}
                     <button
                       type="button"
                       className="inline-code"

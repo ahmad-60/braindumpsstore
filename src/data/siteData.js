@@ -6,8 +6,9 @@ export const BRAND = {
 };
 
 export const PROMO = {
-  text: 'Black Friday 2026 – Exclusive Exam Prep Discounts. Shop Now!',
-  coupon: 'USA2026',
+  highlight: 'New Year 2027 Sale',
+  text: 'Exclusive Exam Prep Discounts. Shop Now!',
+  coupon: 'NEWYEAR2027',
 };
 
 export const TOP_VENDOR_LINKS = [

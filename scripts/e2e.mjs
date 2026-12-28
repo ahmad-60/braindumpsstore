@@ -287,7 +287,18 @@ console.log('\n--- 1. Home page ---');
 await page.goto(`${BASE}/`, { waitUntil: 'networkidle' });
 check('Home title mentions BrainDumpsStore', (await page.title()).includes('BrainDumpsStore'));
 check('Home hero heading renders', (await text(page.locator('.hero h1'))).includes('Try Free Demo'));
-check('Home promo bar shows USA2026', (await text(page.locator('.promo-bar'))).includes('USA2026'));
+const promoText = await text(page.locator('.promo-bar'));
+check(
+  'Home promo bar shows New Year 2027 Sale and NEWYEAR2027',
+  promoText.includes('New Year 2027 Sale') && promoText.includes('NEWYEAR2027'),
+  promoText
+);
+check(
+  'Home promo bar has festive animation and ornaments',
+  (await page.locator('.promo-bar').evaluate((el) => getComputedStyle(el).animationName)) !== 'none' &&
+    (await page.locator('.promo-code').evaluate((el) => getComputedStyle(el).animationName)) !== 'none' &&
+    (await page.locator('.promo-ornament').count()) >= 4
+);
 
 const statTexts = (await page.locator('.stat-card').allInnerTexts()).map((t) => t.replace(/\s+/g, ' '));
 check('Home stats show 242 vendors', statTexts[0]?.includes('242'), statTexts[0]);
@@ -672,10 +683,14 @@ check('Cart persists after reload (subtotal $198.00)', (await text(page.locator(
 
 await page.locator('#coupon').fill('BADCODE');
 await page.locator('.coupon-form button[type="submit"]').click();
-check('Invalid coupon shows error', (await text(page.locator('.coupon-error'))).includes('isn’t valid'));
-await page.locator('#coupon').fill('usa2026');
+check(
+  'Invalid coupon shows error naming the current offer code',
+  (await text(page.locator('.coupon-error'))).includes('isn’t valid') &&
+    (await text(page.locator('.coupon-error'))).includes('NEWYEAR2027')
+);
+await page.locator('#coupon').fill('newyear2027');
 await page.locator('.coupon-form button[type="submit"]').click();
-check('Coupon USA2026 applies 10% off', (await text(page.locator('.coupon-success'))).includes('10% off'));
+check('Coupon NEWYEAR2027 applies 10% off', (await text(page.locator('.coupon-success'))).includes('10% off'));
 check('Discount row shows −$19.80', (await text(page.locator('.summary-totals .discount-row'))).includes('−$19.80'));
 check('Grand total is $178.20', (await text(page.locator('.summary-totals .grand-total strong'))) === '$178.20');
 await shot(page, '04-cart-coupon.png');
@@ -697,7 +712,7 @@ check('Demo order success heading names buyer', (await text(page.locator('.order
 check('Demo order success shows order number', /BDS-\d{6}/.test(await text(page.locator('.success-meta'))));
 check('Demo order uses PayPal (demo)', (await text(page.locator('.success-meta'))).includes('PayPal (demo)'));
 check('Demo order success total $178.20', (await text(page.locator('.success-totals .grand-total strong'))) === '$178.20');
-check('Demo order success shows coupon USA2026', (await text(page.locator('.success-totals .discount-row'))).includes('USA2026'));
+check('Demo order success shows coupon NEWYEAR2027', (await text(page.locator('.success-totals .discount-row'))).includes('NEWYEAR2027'));
 check('Cart cleared after demo order', (await text(page.locator('.cart-count'))) === '0');
 await shot(page, '06-order-success.png');
 await page.reload({ waitUntil: 'networkidle' });

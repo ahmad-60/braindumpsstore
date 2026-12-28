@@ -41,13 +41,21 @@ export default function Header() {
   return (
     <header className="site-header-wrap">
       <div className="promo-bar">
-        <div className="container promo-inner">
-          <span className="promo-spark" aria-hidden="true">
-            <Sparkles size={15} />
+        {['a', 'b', 'c', 'd', 'e', 'f'].map((star) => (
+          <span key={star} className={`promo-ornament promo-ornament-${star}`} aria-hidden="true">
+            {star === 'b' || star === 'e' ? '✧' : '✦'}
           </span>
-          <span>
-            {PROMO.text} <strong>Coupon code:</strong>{' '}
-            <span className="promo-code">{PROMO.coupon}</span>
+        ))}
+        <div className="container promo-inner">
+          <span className="promo-copy">
+            <span className="promo-spark" aria-hidden="true">
+              <Sparkles size={16} />
+            </span>{' '}
+            <strong className="promo-highlight">{PROMO.highlight}</strong> – {PROMO.text}{' '}
+            <strong>Coupon code:</strong> <span className="promo-code">{PROMO.coupon}</span>
+            <span className="promo-spark promo-spark-end" aria-hidden="true">
+              <Sparkles size={14} />
+            </span>
           </span>
         </div>
       </div>
