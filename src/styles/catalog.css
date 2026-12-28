@@ -1,0 +1,185 @@
+/* ====================== Full-catalog additions ====================== */
+
+.spin { animation: bdsSpin 0.9s linear infinite; }
+@keyframes bdsSpin { to { transform: rotate(360deg); } }
+
+.form-hint { display: flex; align-items: flex-start; gap: 7px; }
+.form-hint svg { flex-shrink: 0; margin-top: 2px; }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Skeletons */
+.skeleton-line,
+.skeleton-card {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 9px;
+  background: #e8eef6;
+}
+.skeleton-line::after,
+.skeleton-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.65), transparent);
+  animation: bdsShimmer 1.35s ease-in-out infinite;
+}
+@keyframes bdsShimmer { to { transform: translateX(100%); } }
+.skeleton-line { height: 13px; margin-bottom: 10px; }
+.skeleton-line.tall { height: 20px; }
+.skeleton-line.huge { height: 38px; margin-bottom: 16px; }
+.skeleton-line.w-25 { width: 25%; }
+.skeleton-line.w-40 { width: 40%; }
+.skeleton-line.w-55 { width: 55%; }
+.skeleton-line.w-70 { width: 70%; }
+.skeleton-line.w-80 { width: 80%; }
+.skeleton-line.w-60px { width: 70px; }
+.skeleton-line.w-140px { width: 150px; }
+.skeleton-on-dark { background: rgba(255, 255, 255, 0.14); }
+.skeleton-on-dark::after { background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.18), transparent); }
+.skeleton-card { border-radius: 20px; height: 110px; }
+.skeleton-card.tall-card { height: 210px; }
+.skeleton-card.extra-tall-card { height: 360px; }
+.vendor-exam-card.skeleton-card { display: flex; }
+.vendor-exam-card.skeleton-card::after { display: none; }
+.vendor-exam-card.skeleton-card .skeleton-line { margin-bottom: 12px; }
+.vendor-exam-card.skeleton-card .vendor-exam-side { flex-direction: column; align-items: flex-end; gap: 12px; }
+
+/* Vendor page: search + sort row and result notes */
+.vendor-exam-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.vendor-exam-controls .vendor-search { flex: 1 1 280px; max-width: 480px; }
+.vendor-results-note { margin-bottom: 16px; color: var(--muted); font-size: 0.82rem; }
+.vendor-results-note strong { color: var(--navy-900); }
+.inline-clear {
+  display: inline;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+}
+.vendor-empty-filter { margin-top: 6px; }
+
+/* All Vendors page: matching exams */
+.vendor-search-exams { margin-bottom: 34px; }
+.search-exam-list { display: flex; flex-direction: column; gap: 10px; }
+.search-exam-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 16px 20px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+.search-exam-card:hover { transform: translateY(-2px); border-color: #fdba74; box-shadow: var(--shadow-md); }
+.search-exam-main { min-width: 0; }
+.search-exam-main h3 { margin: 8px 0 6px; color: var(--ink); font-size: 0.98rem; line-height: 1.42; }
+.search-exam-side { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+.vendor-no-vendor-hint { margin: 4px 0 20px; color: var(--muted); font-size: 0.86rem; }
+
+/* Exam page: unlock card in quiz paywall */
+.quiz-paywall-cta > strong.paywall-unlock-title {
+  margin: 4px 0 6px;
+  font-size: 1.08rem;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+.quiz-paywall-cta .paywall-secure { align-items: flex-start; line-height: 1.5; text-align: center; }
+
+/* Exam page: sidebar free demo card + unlock card */
+.free-demo-card .price-card-head { margin-bottom: 6px; }
+.free-demo-card .price-perks { margin-top: 0; padding-top: 2px; border-top: 0; margin-bottom: 16px; }
+.free-demo-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 0.74rem;
+}
+.free-demo-note svg { color: var(--green-600); flex-shrink: 0; }
+.free-demo-skip {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 14px;
+  padding-top: 13px;
+  border-top: 1px dashed var(--line);
+}
+.free-demo-skip > span { color: var(--muted); font-size: 0.77rem; line-height: 1.45; text-align: center; }
+.free-demo-skip-btn { white-space: normal; line-height: 1.3; }
+.price-unlock-btn { white-space: normal; line-height: 1.3; }
+
+/* Header / homepage: "Which exam's free quiz?" picker modal */
+.quiz-picker-form .field { margin-bottom: 12px; }
+.quiz-picker-preview {
+  margin: 2px 0 14px;
+  padding: 13px 14px;
+  border: 1px solid #fed7aa;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #fff7ed 0%, #ffffff 70%);
+}
+.quiz-picker-preview-head { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.quiz-picker-preview > strong {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--navy-900);
+  font-size: 0.93rem;
+  line-height: 1.4;
+}
+.quiz-picker-preview p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  color: var(--muted);
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+.quiz-picker-preview p svg { color: var(--orange-500); flex-shrink: 0; }
+.quiz-picker-hint {
+  margin: 2px 0 14px;
+  padding: 11px 13px;
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+  background: #f8fafc;
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.55;
+}
+.quiz-picker-form .modal-actions { margin-top: 2px; }
+
+@media (max-width: 760px) {
+  .vendor-exam-controls { flex-direction: column; align-items: stretch; }
+  .vendor-exam-controls .vendor-search { max-width: none; }
+  .vendor-exam-controls .sort-select { justify-content: space-between; }
+  .vendor-exam-controls .sort-select select { flex: 1; }
+  .search-exam-card { flex-direction: column; align-items: stretch; gap: 10px; padding: 15px 16px; }
+  .search-exam-side { justify-content: space-between; }
+  .skeleton-line.huge { height: 28px; }
+}

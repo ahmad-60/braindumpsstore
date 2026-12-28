@@ -1,0 +1,1454 @@
+[
+  {
+    "slug": "a10-networks",
+    "name": "A10 Networks",
+    "certifications": 1,
+    "exams": 1
+  },
+  {
+    "slug": "aace-international",
+    "name": "AACE International",
+    "certifications": 2,
+    "exams": 2
+  },
+  {
+    "slug": "aacn",
+    "name": "AACN",
+    "certifications": 1,
+    "exams": 1
+  },
+  {
+    "slug": "aafm",
+    "name": "AAFM",
+    "certifications": 2,
+    "exams": 3
+  },
+  {
+    "slug": "abpmp",
+    "name": "ABPMP",
+    "certifications": 1,
+    "exams": 1
+  },
+  {
+    "slug": "acams",
+    "name": "Acams",
+    "certifications": 7,
+    "exams": 7
+  },
+  {
+    "slug": "acdis",
+    "name": "ACDIS",
+    "certifications": 1,
+    "exams": 1
+  },
+  {
+    "slug": "acfe",
+    "name": "ACFE",
+    "certifications": 1,
+    "exams": 7
+  },
+  {
+    "slug": "acmp-global",
+    "name": "ACMP Global",
+    "certifications": 1,
+    "exams": 1
+  },
+  {
+    "slug": "acsm",
+    "name": "ACSM",
+    "certifications": 2,
+    "exams": 3
+  },
+  {
+    "slug": "adobe",
+    "name": "Adobe",
+    "certifications": 19,
+    "exams": 60
+  },
+  {
+    "slug": "afp",
+    "name": "AFP",
+    "certifications": 1,
+    "exams": 1
+  },
+  {
+    "slug": "aga",
+    "name": "AGA",
+    "certifications": 1,
+    "exams": 3
+  },
+  {
+    "slug": "agrc",
+    "name": "AGRC",
+    "certifications": 1,
+    "exams": 1
+  },
+  {
+    "slug": "ahip",
+    "name": "AHIP",
+    "certifications": 3,
+    "exams": 5
+  },
+  {
+    "slug": "ahlei",
+    "name": "AHLEI",
+    "certifications": 1,
+    "exams": 1
+  },
+  {
+    "slug": "aicpa",
+    "name": "AICPA",
+    "certifications": 2,
+    "exams": 4
+  },
+  {
+    "slug": "aiim",
+    "name": "AIIM",
+    "certifications": 1,
+    "exams": 1
+  },
+  {
+    "slug": "aiwmi",
+    "name": "AIWMI",
+    "certifications": 1,
+    "exams": 1
+  },
+  {
+    "slug": "alfresco",
+    "name": "Alfresco",
+    "certifications": 2,
+    "exams": 4
+  },
+  {
+    "slug": "alibaba",
+    "name": "Alibaba",
+    "certifications": 3,
+    "exams": 5
+  },
+  {
+    "slug": "ama",
+    "name": "AMA",
+    "certifications": 2,
+    "exams": 2
+  },
+  {
+    "slug": "amazon",
+    "name": "Amazon",
+    "certifications": 8,
+    "exams": 12
+  },
+  {
+    "slug": "american-bankers-association",
+    "name": "American Bankers Association",
+    "certifications": 2,
+    "exams": 2
+  },
+  {
+    "slug": "american-college",
+    "name": "American College",
+    "certifications": 1,
+    "exams": 1
+  },
+  {
+    "slug": "american-planning-association",
+    "name": "American Planning Association",
+    "certifications": 1,
+    "exams": 1
+  },
+  {
+    "slug": "amp",
+    "name": "AMP",
+    "certifications": 1,
+    "exams": 1
+  },
+  {
+    "slug": "ampp",
+    "name": "AMPP",
+    "certifications": 1,
+    "exams": 1
+  },
+  {
+    "slug": "android",
+    "name": "Android",
+    "certifications": 4,
+    "exams": 5
+  },
+  {
+    "slug": "anthropic",
+    "name": "Anthropic",
+    "certifications": 1,
+    "exams": 5
+  },
+  {
+    "slug": "apa",
+    "name": "APA",
+    "certifications": 2,
+    "exams": 2
+  },
+  {
+    "slug": "apegs",
+    "name": "APEGS",
+    "certifications": 1,
+    "exams": 1
+  },
+  {
+    "slug": "api",
+    "name": "API",
+    "certifications": 1,
+    "exams": 5
+  },
+  {
+    "slug": "apics",
+    "name": "APICS",
+    "certifications": 5,
+    "exams": 8
+  },
+  {
+    "slug": "apm",
+    "name": "APM",
+    "certifications": 1,
+    "exams": 2
+  },
+  {
+    "slug": "apmg-international",
+    "name": "APMG-International",
+    "certifications": 6,
+    "exams": 7
+  },
+  {
+    "slug": "appian",
+    "name": "Appian",
+    "certifications": 1,
+    "exams": 5
+  },
+  {
+    "slug": "apple",
+    "name": "Apple",
+    "certifications": 2,
+    "exams": 2
+  },
+  {
+    "slug": "apse",
+    "name": "APSE",
+    "certifications": 1,
+    "exams": 1
+  },
+  {
+    "slug": "arcitura-education",
+    "name": "Arcitura Education",
+    "certifications": 15,
+    "exams": 65
+  },
+  {
+    "slug": "ardms",
+    "name": "ARDMS",
+    "certifications": 2,
+    "exams": 3
+  },
+  {
+    "slug": "arista",
+    "name": "Arista",
+    "certifications": 2,
+    "exams": 2
+  },
+  {
+    "slug": "ashrm",
+    "name": "ASHRM",
+    "certifications": 1,
+    "exams": 1
+  },
+  {
+    "slug": "asis",
+    "name": "ASIS",
+    "certifications": 3,
+    "exams": 3
+  },
+  {
+    "slug": "asq",
+    "name": "ASQ",
+    "certifications": 5,
+    "exams": 8
+  },
+  {
+    "slug": "astqb",
+    "name": "ASTQB",
+    "certifications": 3,
+    "exams": 3
+  },
+  {
+    "slug": "atd",
+    "name": "ATD",
+    "certifications": 1,
+    "exams": 1
+  },
+  {
+    "slug": "atlassian",
+    "name": "Atlassian",
+    "certifications": 1,
+    "exams": 3
+  },
+  {
+    "slug": "autodesk",
+    "name": "AutoDesk",
+    "certifications": 1,
+    "exams": 4
+  },
+  {
+    "slug": "avaya",
+    "name": "Avaya",
+    "certifications": 7,
+    "exams": 19
+  },
+  {
+    "slug": "aviatrix",
+    "name": "Aviatrix",
+    "certifications": 1,
+    "exams": 1
+  },
+  {
+    "slug": "avixa",
+    "name": "Avixa",
+    "certifications": 2,
+    "exams": 4
+  },
+  {
+    "slug": "axis",
+    "name": "Axis",
+    "certifications": 1,
+    "exams": 1
+  },
+  {
+    "slug": "bacb",
+    "name": "BACB",
+    "certifications": 2,
+    "exams": 2
+  },
+  {
+    "slug": "bci",
+    "name": "BCI",
+    "certifications": 1,
+    "exams": 1
+  },
+  {
+    "slug": "bcs",
+    "name": "BCS",
+    "certifications": 7,
+    "exams": 12
+  },
+  {
+    "slug": "bicsi",
+    "name": "BICSI",
+    "certifications": 4,
+    "exams": 5
+  },
+  {
+    "slug": "blockchain",
+    "name": "Blockchain",
+    "certifications": 4,
+    "exams": 4
+  },
+  {
+    "slug": "blue-prism",
+    "name": "Blue Prism",
+    "certifications": 1,
+    "exams": 1
+  },
+  {
+    "slug": "broadcom",
+    "name": "Broadcom",
+    "certifications": 1,
+    "exams": 4
+  },
+  {
+    "slug": "c-institute",
+    "name": "C++ Institute",
+    "certifications": 4,
+    "exams": 5
+  },
+  {
+    "slug": "category-management-association",
+    "name": "Category Management Association",
+    "certifications": 1,
+    "exams": 1
+  },
+  {
+    "slug": "certinia",
+    "name": "Certinia",
+    "certifications": 1,
+    "exams": 1
+  },
+  {
+    "slug": "certiprof",
+    "name": "CertiProf",
+    "certifications": 1,
+    "exams": 2
+  },
+  {
+    "slug": "cfa-institute",
+    "name": "CFA Institute",
+    "certifications": 5,
+    "exams": 5
+  },
+  {
+    "slug": "checkpoint",
+    "name": "CheckPoint",
+    "certifications": 16,
+    "exams": 30
+  },
+  {
+    "slug": "cidq",
+    "name": "CIDQ",
+    "certifications": 1,
+    "exams": 2
+  },
+  {
+    "slug": "cima",
+    "name": "CIMA",
+    "certifications": 3,
+    "exams": 15
+  },
+  {
+    "slug": "cips",
+    "name": "CIPS",
+    "certifications": 6,
+    "exams": 40
+  },
+  {
+    "slug": "ciro",
+    "name": "CIRO",
+    "certifications": 1,
+    "exams": 1
+  },
+  {
+    "slug": "cisco",
+    "name": "Cisco",
+    "certifications": 38,
+    "exams": 68
+  },
+  {
+    "slug": "citrix",
+    "name": "Citrix",
+    "certifications": 10,
+    "exams": 7
+  },
+  {
+    "slug": "ciw",
+    "name": "CIW",
+    "certifications": 6,
+    "exams": 8
+  },
+  {
+    "slug": "cloudbees",
+    "name": "CloudBees",
+    "certifications": 1,
+    "exams": 1
+  },
+  {
+    "slug": "cloudera",
+    "name": "Cloudera",
+    "certifications": 1,
+    "exams": 7
+  },
+  {
+    "slug": "cohesity",
+    "name": "Cohesity",
+    "certifications": 1,
+    "exams": 1
+  },
+  {
+    "slug": "confluent",
+    "name": "Confluent",
+    "certifications": 2,
+    "exams": 2
+  },
+  {
+    "slug": "copado",
+    "name": "Copado",
+    "certifications": 3,
+    "exams": 3
+  },
+  {
+    "slug": "crowdstrike",
+    "name": "CrowdStrike",
+    "certifications": 6,
+    "exams": 6
+  },
+  {
+    "slug": "csa-certifications",
+    "name": "CSA",
+    "certifications": 1,
+    "exams": 2
+  },
+  {
+    "slug": "csi",
+    "name": "CSI",
+    "certifications": 1,
+    "exams": 3
+  },
+  {
+    "slug": "cwnp",
+    "name": "CWNP",
+    "certifications": 4,
+    "exams": 5
+  },
+  {
+    "slug": "cyber-ab",
+    "name": "Cyber AB",
+    "certifications": 1,
+    "exams": 2
+  },
+  {
+    "slug": "cyberark",
+    "name": "CyberArk",
+    "certifications": 5,
+    "exams": 9
+  },
+  {
+    "slug": "dama",
+    "name": "Dama",
+    "certifications": 1,
+    "exams": 8
+  },
+  {
+    "slug": "databricks",
+    "name": "Databricks",
+    "certifications": 8,
+    "exams": 8
+  },
+  {
+    "slug": "dell",
+    "name": "Dell",
+    "certifications": 26,
+    "exams": 36
+  },
+  {
+    "slug": "dmi",
+    "name": "DMI",
+    "certifications": 2,
+    "exams": 2
+  },
+  {
+    "slug": "docker",
+    "name": "Docker",
+    "certifications": 1,
+    "exams": 1
+  },
+  {
+    "slug": "dsci",
+    "name": "DSCI",
+    "certifications": 2,
+    "exams": 2
+  },
+  {
+    "slug": "dynatrace",
+    "name": "Dynatrace",
+    "certifications": 1,
+    "exams": 1
+  },
+  {
+    "slug": "eccouncil",
+    "name": "Eccouncil",
+    "certifications": 22,
+    "exams": 22
+  },
+  {
+    "slug": "elastic",
+    "name": "Elastic",
+    "certifications": 1,
+    "exams": 1
+  },
+  {
+    "slug": "enterprisedb",
+    "name": "EnterpriseDB",
+    "certifications": 1,
+    "exams": 1
+  },
+  {
+    "slug": "epic-systems",
+    "name": "Epic Systems",
+    "certifications": 1,
+    "exams": 1
+  },
+  {
+    "slug": "ericsson",
+    "name": "Ericsson",
+    "certifications": 1,
+    "exams": 1
+  },
+  {
+    "slug": "esri",
+    "name": "Esri",
+    "certifications": 6,
+    "exams": 6
+  },
+  {
+    "slug": "exin",
+    "name": "Exin",
+    "certifications": 23,
+    "exams": 25
+  },
+  {
+    "slug": "f5-networks",
+    "name": "F5 Networks",
+    "certifications": 9,
+    "exams": 14
+  },
+  {
+    "slug": "finra",
+    "name": "Finra",
+    "certifications": 4,
+    "exams": 4
+  },
+  {
+    "slug": "forescout",
+    "name": "Forescout",
+    "certifications": 1,
+    "exams": 1
+  },
+  {
+    "slug": "fortinet",
+    "name": "Fortinet",
+    "certifications": 17,
+    "exams": 22
+  },
+  {
+    "slug": "fsmtb",
+    "name": "FSMTB",
+    "certifications": 1,
+    "exams": 1
+  },
+  {
+    "slug": "gaicc",
+    "name": "GAICC",
+    "certifications": 1,
+    "exams": 1
+  },
+  {
+    "slug": "gaqm",
+    "name": "GAQM",
+    "certifications": 21,
+    "exams": 26
+  },
+  {
+    "slug": "garp",
+    "name": "GARP",
+    "certifications": 1,
+    "exams": 1
+  },
+  {
+    "slug": "ged",
+    "name": "GED",
+    "certifications": 1,
+    "exams": 3
+  },
+  {
+    "slug": "genesys",
+    "name": "Genesys",
+    "certifications": 3,
+    "exams": 12
+  },
+  {
+    "slug": "gfoa",
+    "name": "GFOA",
+    "certifications": 1,
+    "exams": 1
+  },
+  {
+    "slug": "gini",
+    "name": "GInI",
+    "certifications": 1,
+    "exams": 1
+  },
+  {
+    "slug": "google",
+    "name": "Google",
+    "certifications": 7,
+    "exams": 19
+  },
+  {
+    "slug": "gri",
+    "name": "GRI",
+    "certifications": 1,
+    "exams": 1
+  },
+  {
+    "slug": "guidewire",
+    "name": "Guidewire",
+    "certifications": 1,
+    "exams": 3
+  },
+  {
+    "slug": "h3c",
+    "name": "H3C",
+    "certifications": 3,
+    "exams": 5
+  },
+  {
+    "slug": "hashicorp",
+    "name": "HashiCorp",
+    "certifications": 2,
+    "exams": 3
+  },
+  {
+    "slug": "hclsoftware",
+    "name": "HCLSoftware",
+    "certifications": 1,
+    "exams": 1
+  },
+  {
+    "slug": "hfma",
+    "name": "HFMA",
+    "certifications": 1,
+    "exams": 1
+  },
+  {
+    "slug": "hipaa",
+    "name": "HIPAA",
+    "certifications": 2,
+    "exams": 2
+  },
+  {
+    "slug": "hitachi-vantara",
+    "name": "Hitachi Vantara",
+    "certifications": 4,
+    "exams": 7
+  },
+  {
+    "slug": "hitrust",
+    "name": "HITRUST",
+    "certifications": 1,
+    "exams": 1
+  },
+  {
+    "slug": "hp",
+    "name": "HP",
+    "certifications": 54,
+    "exams": 61
+  },
+  {
+    "slug": "hrci",
+    "name": "HRCI",
+    "certifications": 1,
+    "exams": 5
+  },
+  {
+    "slug": "hrpa",
+    "name": "HRPA",
+    "certifications": 1,
+    "exams": 1
+  },
+  {
+    "slug": "huawei",
+    "name": "Huawei",
+    "certifications": 52,
+    "exams": 172
+  },
+  {
+    "slug": "iaap",
+    "name": "IAAP",
+    "certifications": 1,
+    "exams": 1
+  },
+  {
+    "slug": "ibm",
+    "name": "IBM",
+    "certifications": 66,
+    "exams": 57
+  },
+  {
+    "slug": "ibqh",
+    "name": "IBQH",
+    "certifications": 1,
+    "exams": 1
+  },
+  {
+    "slug": "icf",
+    "name": "ICF",
+    "certifications": 1,
+    "exams": 1
+  },
+  {
+    "slug": "icma",
+    "name": "ICMA",
+    "certifications": 1,
+    "exams": 1
+  },
+  {
+    "slug": "ifma",
+    "name": "IFMA",
+    "certifications": 1,
+    "exams": 1
+  },
+  {
+    "slug": "ifoa",
+    "name": "IFoA",
+    "certifications": 1,
+    "exams": 1
+  },
+  {
+    "slug": "ifpug",
+    "name": "IFPUG",
+    "certifications": 1,
+    "exams": 1
+  },
+  {
+    "slug": "ifse-institute",
+    "name": "IFSE Institute",
+    "certifications": 2,
+    "exams": 2
+  },
+  {
+    "slug": "iiba",
+    "name": "IIBA",
+    "certifications": 2,
+    "exams": 7
+  },
+  {
+    "slug": "iisfa",
+    "name": "IISFA",
+    "certifications": 1,
+    "exams": 1
+  },
+  {
+    "slug": "imanet",
+    "name": "IMANET",
+    "certifications": 1,
+    "exams": 1
+  },
+  {
+    "slug": "infoblox",
+    "name": "Infoblox",
+    "certifications": 1,
+    "exams": 1
+  },
+  {
+    "slug": "infor",
+    "name": "Infor",
+    "certifications": 1,
+    "exams": 2
+  },
+  {
+    "slug": "informatica",
+    "name": "Informatica",
+    "certifications": 1,
+    "exams": 1
+  },
+  {
+    "slug": "insurance-institute",
+    "name": "Insurance Institute",
+    "certifications": 2,
+    "exams": 4
+  },
+  {
+    "slug": "insurance-licensing",
+    "name": "Insurance Licensing",
+    "certifications": 1,
+    "exams": 3
+  },
+  {
+    "slug": "ism",
+    "name": "ISM",
+    "certifications": 1,
+    "exams": 2
+  },
+  {
+    "slug": "isqi",
+    "name": "ISQI",
+    "certifications": 13,
+    "exams": 23
+  },
+  {
+    "slug": "istqb",
+    "name": "ISTQB",
+    "certifications": 9,
+    "exams": 13
+  },
+  {
+    "slug": "jumpcloud",
+    "name": "JumpCloud",
+    "certifications": 1,
+    "exams": 1
+  },
+  {
+    "slug": "juniper",
+    "name": "Juniper",
+    "certifications": 8,
+    "exams": 20
+  },
+  {
+    "slug": "linux-foundation",
+    "name": "Linux Foundation",
+    "certifications": 16,
+    "exams": 19
+  },
+  {
+    "slug": "lpi",
+    "name": "LPI",
+    "certifications": 7,
+    "exams": 10
+  },
+  {
+    "slug": "marketo",
+    "name": "Marketo",
+    "certifications": 1,
+    "exams": 1
+  },
+  {
+    "slug": "mcafee",
+    "name": "McAfee",
+    "certifications": 1,
+    "exams": 1
+  },
+  {
+    "slug": "microsoft",
+    "name": "Microsoft",
+    "certifications": 39,
+    "exams": 53
+  },
+  {
+    "slug": "mikrotik",
+    "name": "MikroTik",
+    "certifications": 1,
+    "exams": 1
+  },
+  {
+    "slug": "mongodb",
+    "name": "MongoDB",
+    "certifications": 1,
+    "exams": 3
+  },
+  {
+    "slug": "mssc",
+    "name": "MSSC",
+    "certifications": 1,
+    "exams": 1
+  },
+  {
+    "slug": "nabp",
+    "name": "NABP",
+    "certifications": 2,
+    "exams": 2
+  },
+  {
+    "slug": "nacva",
+    "name": "NACVA",
+    "certifications": 1,
+    "exams": 1
+  },
+  {
+    "slug": "nahp",
+    "name": "NAHP",
+    "certifications": 1,
+    "exams": 1
+  },
+  {
+    "slug": "nahq",
+    "name": "NAHQ",
+    "certifications": 1,
+    "exams": 1
+  },
+  {
+    "slug": "nasm",
+    "name": "NASM",
+    "certifications": 1,
+    "exams": 1
+  },
+  {
+    "slug": "nclex",
+    "name": "NCLEX",
+    "certifications": 1,
+    "exams": 2
+  },
+  {
+    "slug": "ncma",
+    "name": "NCMA",
+    "certifications": 1,
+    "exams": 1
+  },
+  {
+    "slug": "netapp",
+    "name": "NetApp",
+    "certifications": 16,
+    "exams": 27
+  },
+  {
+    "slug": "netskope",
+    "name": "Netskope",
+    "certifications": 1,
+    "exams": 3
+  },
+  {
+    "slug": "nfpa",
+    "name": "NFPA",
+    "certifications": 1,
+    "exams": 4
+  },
+  {
+    "slug": "nha",
+    "name": "NHA",
+    "certifications": 1,
+    "exams": 1
+  },
+  {
+    "slug": "ni",
+    "name": "NI",
+    "certifications": 1,
+    "exams": 1
+  },
+  {
+    "slug": "nln",
+    "name": "NLN",
+    "certifications": 1,
+    "exams": 1
+  },
+  {
+    "slug": "nokia",
+    "name": "Nokia",
+    "certifications": 18,
+    "exams": 38
+  },
+  {
+    "slug": "nremt",
+    "name": "NREMT",
+    "certifications": 1,
+    "exams": 1
+  },
+  {
+    "slug": "nutanix",
+    "name": "Nutanix",
+    "certifications": 6,
+    "exams": 17
+  },
+  {
+    "slug": "nvidia",
+    "name": "NVIDIA",
+    "certifications": 2,
+    "exams": 9
+  },
+  {
+    "slug": "oceg",
+    "name": "OCEG",
+    "certifications": 1,
+    "exams": 2
+  },
+  {
+    "slug": "okta",
+    "name": "Okta",
+    "certifications": 2,
+    "exams": 2
+  },
+  {
+    "slug": "omg",
+    "name": "OMG",
+    "certifications": 3,
+    "exams": 6
+  },
+  {
+    "slug": "omsb",
+    "name": "OMSB",
+    "certifications": 1,
+    "exams": 1
+  },
+  {
+    "slug": "oracle",
+    "name": "Oracle",
+    "certifications": 27,
+    "exams": 139
+  },
+  {
+    "slug": "outsystems",
+    "name": "OutSystems",
+    "certifications": 2,
+    "exams": 2
+  },
+  {
+    "slug": "palo-alto-networks",
+    "name": "Palo Alto Networks",
+    "certifications": 16,
+    "exams": 16
+  },
+  {
+    "slug": "pci",
+    "name": "PCI",
+    "certifications": 2,
+    "exams": 2
+  },
+  {
+    "slug": "pegasystems",
+    "name": "Pegasystems",
+    "certifications": 9,
+    "exams": 13
+  },
+  {
+    "slug": "peoplecert",
+    "name": "PeopleCert",
+    "certifications": 5,
+    "exams": 19
+  },
+  {
+    "slug": "ping-identity",
+    "name": "Ping Identity",
+    "certifications": 1,
+    "exams": 2
+  },
+  {
+    "slug": "postgresql",
+    "name": "PostgreSQL",
+    "certifications": 1,
+    "exams": 1
+  },
+  {
+    "slug": "prmia",
+    "name": "PRMIA",
+    "certifications": 3,
+    "exams": 4
+  },
+  {
+    "slug": "proofpoint",
+    "name": "Proofpoint",
+    "certifications": 1,
+    "exams": 2
+  },
+  {
+    "slug": "psychiatric-rehabilitation-association",
+    "name": "Psychiatric Rehabilitation Association",
+    "certifications": 1,
+    "exams": 1
+  },
+  {
+    "slug": "ptcb",
+    "name": "PTCB",
+    "certifications": 1,
+    "exams": 1
+  },
+  {
+    "slug": "pure-storage",
+    "name": "Pure Storage",
+    "certifications": 4,
+    "exams": 4
+  },
+  {
+    "slug": "python-institute",
+    "name": "Python Institute",
+    "certifications": 3,
+    "exams": 3
+  },
+  {
+    "slug": "qlik",
+    "name": "Qlik",
+    "certifications": 3,
+    "exams": 8
+  },
+  {
+    "slug": "real-estate-licensing",
+    "name": "Real Estate Licensing",
+    "certifications": 1,
+    "exams": 6
+  },
+  {
+    "slug": "redhat",
+    "name": "RedHat",
+    "certifications": 25,
+    "exams": 28
+  },
+  {
+    "slug": "riverbed",
+    "name": "Riverbed",
+    "certifications": 4,
+    "exams": 4
+  },
+  {
+    "slug": "rsa",
+    "name": "RSA",
+    "certifications": 1,
+    "exams": 10
+  },
+  {
+    "slug": "ruckus",
+    "name": "RUCKUS",
+    "certifications": 1,
+    "exams": 2
+  },
+  {
+    "slug": "sailpoint",
+    "name": "SailPoint",
+    "certifications": 3,
+    "exams": 4
+  },
+  {
+    "slug": "salesforce",
+    "name": "Salesforce",
+    "certifications": 38,
+    "exams": 100
+  },
+  {
+    "slug": "sap",
+    "name": "SAP",
+    "certifications": 61,
+    "exams": 57
+  },
+  {
+    "slug": "sas",
+    "name": "SAS",
+    "certifications": 8,
+    "exams": 8
+  },
+  {
+    "slug": "save-international",
+    "name": "SAVE International",
+    "certifications": 1,
+    "exams": 1
+  },
+  {
+    "slug": "saviynt",
+    "name": "Saviynt",
+    "certifications": 1,
+    "exams": 2
+  },
+  {
+    "slug": "saylor",
+    "name": "Saylor",
+    "certifications": 1,
+    "exams": 1
+  },
+  {
+    "slug": "scaled-agile",
+    "name": "Scaled Agile",
+    "certifications": 4,
+    "exams": 10
+  },
+  {
+    "slug": "scdm",
+    "name": "SCDM",
+    "certifications": 1,
+    "exams": 1
+  },
+  {
+    "slug": "scrum",
+    "name": "Scrum",
+    "certifications": 4,
+    "exams": 12
+  },
+  {
+    "slug": "scrumstudy",
+    "name": "ScrumStudy",
+    "certifications": 1,
+    "exams": 1
+  },
+  {
+    "slug": "sdi",
+    "name": "SDI",
+    "certifications": 1,
+    "exams": 3
+  },
+  {
+    "slug": "servicenow",
+    "name": "ServiceNow",
+    "certifications": 6,
+    "exams": 23
+  },
+  {
+    "slug": "shared-assessments",
+    "name": "Shared Assessments",
+    "certifications": 1,
+    "exams": 1
+  },
+  {
+    "slug": "sisa",
+    "name": "SISA",
+    "certifications": 1,
+    "exams": 1
+  },
+  {
+    "slug": "sitecore",
+    "name": "Sitecore",
+    "certifications": 3,
+    "exams": 3
+  },
+  {
+    "slug": "snia",
+    "name": "SNIA",
+    "certifications": 1,
+    "exams": 1
+  },
+  {
+    "slug": "snowflake",
+    "name": "Snowflake",
+    "certifications": 3,
+    "exams": 10
+  },
+  {
+    "slug": "socra",
+    "name": "SOCRA",
+    "certifications": 1,
+    "exams": 1
+  },
+  {
+    "slug": "sofe",
+    "name": "SOFE",
+    "certifications": 2,
+    "exams": 2
+  },
+  {
+    "slug": "solarwinds",
+    "name": "SolarWinds",
+    "certifications": 2,
+    "exams": 2
+  },
+  {
+    "slug": "suse",
+    "name": "SUSE",
+    "certifications": 1,
+    "exams": 1
+  },
+  {
+    "slug": "swift",
+    "name": "Swift",
+    "certifications": 1,
+    "exams": 1
+  },
+  {
+    "slug": "talend",
+    "name": "Talend",
+    "certifications": 2,
+    "exams": 2
+  },
+  {
+    "slug": "teradata",
+    "name": "TeraData",
+    "certifications": 1,
+    "exams": 3
+  },
+  {
+    "slug": "the-institute-of-asset-management",
+    "name": "The Institute Of Asset Management",
+    "certifications": 1,
+    "exams": 1
+  },
+  {
+    "slug": "the-institutes-knowledge-group",
+    "name": "The Institutes Knowledge Group",
+    "certifications": 1,
+    "exams": 1
+  },
+  {
+    "slug": "the-open-group",
+    "name": "The Open Group",
+    "certifications": 3,
+    "exams": 15
+  },
+  {
+    "slug": "the-secops-group",
+    "name": "The SecOps Group",
+    "certifications": 3,
+    "exams": 3
+  },
+  {
+    "slug": "tibco",
+    "name": "Tibco",
+    "certifications": 2,
+    "exams": 5
+  },
+  {
+    "slug": "trend",
+    "name": "Trend",
+    "certifications": 2,
+    "exams": 2
+  },
+  {
+    "slug": "uipath",
+    "name": "UiPath",
+    "certifications": 10,
+    "exams": 10
+  },
+  {
+    "slug": "us-green-building-council",
+    "name": "US Green Building Council",
+    "certifications": 1,
+    "exams": 6
+  },
+  {
+    "slug": "usaii",
+    "name": "USAII",
+    "certifications": 1,
+    "exams": 1
+  },
+  {
+    "slug": "veeam",
+    "name": "VEEAM",
+    "certifications": 2,
+    "exams": 4
+  },
+  {
+    "slug": "veritas",
+    "name": "Veritas",
+    "certifications": 2,
+    "exams": 10
+  },
+  {
+    "slug": "versa-networks",
+    "name": "Versa Networks",
+    "certifications": 1,
+    "exams": 2
+  },
+  {
+    "slug": "virginia-insurance",
+    "name": "Virginia Insurance",
+    "certifications": 1,
+    "exams": 1
+  },
+  {
+    "slug": "vmware",
+    "name": "VMware",
+    "certifications": 53,
+    "exams": 55
+  },
+  {
+    "slug": "well-ap",
+    "name": "WELL AP",
+    "certifications": 1,
+    "exams": 1
+  },
+  {
+    "slug": "wgu",
+    "name": "WGU",
+    "certifications": 1,
+    "exams": 27
+  },
+  {
+    "slug": "wireshark",
+    "name": "Wireshark",
+    "certifications": 1,
+    "exams": 1
+  },
+  {
+    "slug": "workday",
+    "name": "Workday",
+    "certifications": 1,
+    "exams": 16
+  },
+  {
+    "slug": "worldatwork",
+    "name": "Worldatwork",
+    "certifications": 4,
+    "exams": 10
+  },
+  {
+    "slug": "xml",
+    "name": "XML",
+    "certifications": 1,
+    "exams": 3
+  },
+  {
+    "slug": "zend",
+    "name": "Zend",
+    "certifications": 2,
+    "exams": 2
+  },
+  {
+    "slug": "zscaler",
+    "name": "Zscaler",
+    "certifications": 1,
+    "exams": 3
+  }
+]

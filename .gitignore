@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.shots/
+scripts/crawl/
+scripts/shots-smoke/
+scripts/captures/
+*.log
+*.err
+*.out
+.DS_Store

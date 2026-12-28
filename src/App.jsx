@@ -1,0 +1,84 @@
+import { useEffect } from 'react';
+import { Route, Routes, useLocation } from 'react-router-dom';
+import Footer from './components/Footer.jsx';
+import { FreeQuizPickerProvider } from './components/FreeQuizPicker.jsx';
+import Header from './components/Header.jsx';
+import ScrollManager from './components/ScrollManager.jsx';
+import CartPage from './pages/CartPage.jsx';
+import ExamPage from './pages/ExamPage.jsx';
+import HomePage from './pages/HomePage.jsx';
+import NotFoundPage from './pages/NotFoundPage.jsx';
+import VendorPage from './pages/VendorPage.jsx';
+import VendorsPage from './pages/VendorsPage.jsx';
+import {
+  getExamBySlug,
+  getVendorBySlug,
+  TOTAL_VENDORS,
+  vendorExists,
+} from './data/index.js';
+
+const DEFAULT_TITLE = 'BrainDumpsStore — Try Free Demo Before Purchase | Exam Dumps & Practice Tests';
+
+function titleForPath(pathname) {
+  if (/^\/$/.test(pathname)) return DEFAULT_TITLE;
+  if (/^\/vendors\/?$/.test(pathname)) {
+    return `All Vendors — ${TOTAL_VENDORS} Certification Vendors | BrainDumpsStore`;
+  }
+
+  const cartMatch = pathname.match(/^\/exam\/([^/]+)\/cart\/?$/);
+  if (cartMatch) {
+    const exam = getExamBySlug(decodeURIComponent(cartMatch[1]));
+    return exam
+      ? `Add to Cart — ${exam.fullName} | BrainDumpsStore`
+      : 'Product Not Found | BrainDumpsStore';
+  }
+
+  const examMatch = pathname.match(/^\/exam\/([^/]+)\/?$/);
+  if (examMatch) {
+    const exam = getExamBySlug(decodeURIComponent(examMatch[1]));
+    return exam
+      ? `${exam.fullName} Practice Questions & Free Quiz | BrainDumpsStore`
+      : 'Exam Not Found | BrainDumpsStore';
+  }
+
+  const vendorMatch = pathname.match(/^\/vendor\/([^/]+)\/?$/);
+  if (vendorMatch) {
+    const vendorSlug = decodeURIComponent(vendorMatch[1]);
+    return vendorExists(vendorSlug)
+      ? `${getVendorBySlug(vendorSlug).name} Exam Dumps & Free Quizzes | BrainDumpsStore`
+      : 'Vendor Not Found | BrainDumpsStore';
+  }
+
+  return 'Page Not Found | BrainDumpsStore';
+}
+
+export default function App() {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    document.title = titleForPath(pathname);
+  }, [pathname]);
+
+  return (
+    <FreeQuizPickerProvider>
+      <div className="app-shell">
+        <a className="skip-link" href="#main-content">
+          Skip to main content
+        </a>
+        <ScrollManager />
+        <Header />
+        <main id="main-content">
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/vendors" element={<VendorsPage />} />
+            <Route path="/vendor/:vendorSlug" element={<VendorPage />} />
+            <Route path="/exam/:examSlug" element={<ExamPage />} />
+            <Route path="/exam/:examSlug/cart" element={<CartPage />} />
+            <Route path="*" element={<NotFoundPage />} />
+          </Routes>
+        </main>
+        <Footer />
+      </div>
+    </FreeQuizPickerProvider>
+  );
+}
