@@ -28,7 +28,7 @@ function initials(name = '') {
 const TONE_COUNT = 6;
 
 export default function VendorsPage() {
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
   const initialSearch = searchParams.get('search') || '';
   const [query, setQuery] = useState(initialSearch);
   const [letter, setLetter] = useState('ALL');
@@ -36,6 +36,18 @@ export default function VendorsPage() {
   useEffect(() => {
     setQuery(initialSearch);
   }, [initialSearch]);
+
+  const clearSearchParam = () => {
+    if (!searchParams.has('search')) return;
+    const next = new URLSearchParams(searchParams);
+    next.delete('search');
+    setSearchParams(next, { replace: true });
+  };
+
+  const clearSearch = () => {
+    setQuery('');
+    clearSearchParam();
+  };
 
   const totals = useMemo(
     () =>
@@ -73,6 +85,21 @@ export default function VendorsPage() {
   const resetFilters = () => {
     setQuery('');
     setLetter('ALL');
+    clearSearchParam();
+  };
+
+  const selectLetter = (targetLetter) => {
+    const q = trimmedQuery.toLowerCase();
+    const hasMatchInLetter = vendors.some((vendor) => {
+      const matchesQuery =
+        !q || vendor.name.toLowerCase().includes(q) || vendor.slug.toLowerCase().includes(q);
+      const matchesLetter = targetLetter === 'ALL' || firstLetter(vendor.name) === targetLetter;
+      return matchesQuery && matchesLetter;
+    });
+    // If the current search has no matches under this letter, treat the click as
+    // a fresh browse action: clear the dead search and show that letter's vendors.
+    if (!hasMatchInLetter) clearSearch();
+    setLetter(targetLetter);
   };
 
   return (
@@ -121,7 +148,7 @@ export default function VendorsPage() {
               <button
                 type="button"
                 className="clear-input"
-                onClick={() => setQuery('')}
+                onClick={clearSearch}
                 aria-label="Clear search"
               >
                 <X size={16} />
@@ -133,7 +160,7 @@ export default function VendorsPage() {
             <button
               type="button"
               className={`letter-btn ${letter === 'ALL' ? 'active' : ''}`}
-              onClick={() => setLetter('ALL')}
+              onClick={() => selectLetter('ALL')}
             >
               All
             </button>
@@ -142,7 +169,7 @@ export default function VendorsPage() {
                 key={item}
                 type="button"
                 className={`letter-btn ${letter === item ? 'active' : ''}`}
-                onClick={() => setLetter(item)}
+                onClick={() => selectLetter(item)}
                 disabled={!availableLetters.has(item)}
                 aria-label={`Vendors starting with ${item}`}
               >

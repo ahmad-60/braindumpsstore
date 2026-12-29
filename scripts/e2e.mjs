@@ -1097,6 +1097,33 @@ await page.locator('.search-form input').press('Enter');
 await page.waitForURL('**/vendors?search=zzzzqqq');
 await page.locator('.empty-state').waitFor();
 check('Search with no matches opens vendors empty state', (await text(page.locator('.empty-state h2'))).includes('No matches found'));
+const letterP = page.getByRole('button', { name: 'Vendors starting with P' });
+check('No-match state still offers enabled letter filters', await letterP.isEnabled());
+await letterP.click();
+await page.locator('.vendor-card').first().waitFor();
+await page.waitForFunction(() => !new URL(location.href).searchParams.has('search'));
+const pVendorNames = await page.locator('.vendor-card h2').allInnerTexts();
+check(
+  'Clicking a letter from a dead search clears it and shows that letter’s vendors',
+  (await page.locator('.vendor-search input').inputValue()) === '' &&
+    (await text(page.locator('.letter-btn.active'))) === 'P' &&
+    pVendorNames.length > 0 &&
+    pVendorNames.every((name) => (name.match(/[A-Za-z]/)?.[0] || '').toUpperCase() === 'P'),
+  `${pVendorNames.length} P vendors, url ${page.url()}`
+);
+await page.locator('.vendor-search input').fill('not-a-real-vendor-xyz');
+await page.locator('.empty-state').waitFor();
+await page.getByRole('button', { name: 'Vendors starting with Q' }).click();
+await page.locator('.vendor-card').first().waitFor();
+const qVendorNames = await page.locator('.vendor-card h2').allInnerTexts();
+check(
+  'Clicking another letter while a letter search has no matches resets search and switches letter',
+  (await page.locator('.vendor-search input').inputValue()) === '' &&
+    (await text(page.locator('.letter-btn.active'))) === 'Q' &&
+    qVendorNames.length > 0 &&
+    qVendorNames.every((name) => (name.match(/[A-Za-z]/)?.[0] || '').toUpperCase() === 'Q'),
+  `${qVendorNames.length} Q vendors`
+);
 
 /* ======================= 8. All Vendors → Microsoft ======================== */
 
