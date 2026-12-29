@@ -2,6 +2,7 @@ import { useMemo, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
   ArrowRight,
+  Check,
   CheckCircle2,
   Download,
   LoaderCircle,
@@ -15,8 +16,8 @@ import Icon from '../components/Icon.jsx';
 import Modal from '../components/Modal.jsx';
 import { useFreeQuizPicker } from '../components/FreeQuizPicker.jsx';
 import {
+  CANDIDATE_REVIEWS,
   HOME_SEO,
-  HOME_TESTIMONIALS,
   HERO,
   NEW_RELEASES,
   RECENT_UPDATES,
@@ -408,37 +409,50 @@ export default function HomePage() {
       </section>
 
       {/* Formats / study material */}
-      <section className="section section-soft">
-        <div className="container formats-grid">
-          <div className="formats-copy">
-            <span className="eyebrow">Study your way</span>
-            <h2>{HOME_SEO.formatsTitle}</h2>
-            <p className="lead">{HOME_SEO.intro.text}</p>
-            <div className="inline-actions">
-              <Link to="/vendors" className="btn btn-primary">
-                Browse All Vendors <ArrowRight size={16} />
-              </Link>
-              <button
-                type="button"
-                className="btn btn-outline"
-                onClick={() => openQuizPicker()}
-              >
-                <PlayCircle size={16} /> Start a Free Quiz
-              </button>
+      <section className="section section-soft formats-section">
+        <div className="container">
+          <div className="formats-head">
+            <div className="formats-copy">
+              <span className="eyebrow">Study your way</span>
+              <h2>{HOME_SEO.formatsTitle}</h2>
+            </div>
+            <div className="formats-side">
+              <p className="lead">{HOME_SEO.formatsIntro}</p>
+              <div className="inline-actions">
+                <Link to="/vendors" className="btn btn-primary">
+                  Browse All Vendors <ArrowRight size={16} />
+                </Link>
+                <button
+                  type="button"
+                  className="btn btn-outline"
+                  onClick={() => openQuizPicker()}
+                >
+                  <PlayCircle size={16} /> Start a Free Quiz
+                </button>
+              </div>
             </div>
           </div>
 
-          <div className="format-stack">
+          <div className="formats-row">
             {HOME_SEO.formats.map((format) => (
-              <article className="format-stack-card" key={format.id}>
-                <div className="format-stack-top">
-                  <span className="format-number">{format.number}</span>
-                  <span className="icon-tile tone-blue">
+              <article className={`format-card format-card-${format.id}`} key={format.id}>
+                <div className="format-card-top">
+                  <span className="format-icon">
                     <Icon name={format.id} size={22} />
+                  </span>
+                  <span className="format-number" aria-hidden="true">
+                    {format.number}
                   </span>
                 </div>
                 <h3>{format.title}</h3>
                 <p>{format.text}</p>
+                <ul className="format-tags">
+                  {format.tags.map((tag) => (
+                    <li key={tag}>
+                      <Check size={12} strokeWidth={2.8} aria-hidden="true" /> {tag}
+                    </li>
+                  ))}
+                </ul>
               </article>
             ))}
           </div>
@@ -468,29 +482,33 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Testimonials */}
-      <section className="section section-soft">
+      {/* Candidate reviews (home only) */}
+      <section className="section section-soft candidate-reviews-section">
         <div className="container">
-          <div className="section-head section-head-center">
+          <div className="section-head section-head-center candidate-reviews-head">
             <div>
-              <span className="eyebrow">Real results</span>
-              <h2>What our certified customers say</h2>
+              <span className="eyebrow">Candidate reviews</span>
+              <h2>What certified professionals say</h2>
+              <p>
+                Real feedback from candidates who prepared with BrainDumpsStore and passed their
+                certification exams with confidence.
+              </p>
             </div>
           </div>
-          <div className="testimonial-grid">
-            {HOME_TESTIMONIALS.map((item) => (
-              <article className="testimonial-card" key={item.name}>
-                <div className="stars" aria-label="5 out of 5 stars">
-                  {Array.from({ length: 5 }).map((_, index) => (
+          <div className="candidate-reviews-grid">
+            {CANDIDATE_REVIEWS.map((item) => (
+              <article className="candidate-review-card" key={item.name}>
+                <div className="stars" aria-label={`${item.stars} out of 5 stars`}>
+                  {Array.from({ length: item.stars }).map((_, index) => (
                     <Star key={index} size={16} fill="currentColor" />
                   ))}
                 </div>
-                <p className="testimonial-text">“{item.text}”</p>
+                <p className="candidate-review-text">“{item.text}”</p>
                 <div className="testimonial-person">
                   <span className="person-avatar">{item.initials}</span>
                   <div>
                     <strong>{item.name}</strong>
-                    <span>{item.exam}</span>
+                    <span>{item.label}</span>
                   </div>
                 </div>
               </article>

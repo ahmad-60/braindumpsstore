@@ -19,7 +19,6 @@ import {
   RotateCcw,
   ShieldCheck,
   Sparkles,
-  Star,
   Target,
   Trophy,
   Users,
@@ -32,7 +31,6 @@ import { EXAM_FEATURE_SECTIONS } from '../data/siteData.js';
 import {
   getBundleSavings,
   getExamIntro,
-  getExamReviews,
   getExamShortName,
   getFormatsForExam,
   getRelatedExams,
@@ -558,7 +556,6 @@ function ExamContent({ exam }) {
   const startPrice = getStartingPrice(exam);
   const bundleSavings = getBundleSavings(exam);
   const trustStats = useMemo(() => getExamTrustStats(exam), [exam]);
-  const reviews = getExamReviews(exam);
   const relatedExams = getRelatedExams(exam.vendorSlug, exam.slug, 6);
   const intro = getExamIntro(exam);
   const hasQuiz = Array.isArray(exam.quiz) && exam.quiz.length > 0;
@@ -938,34 +935,6 @@ function ExamContent({ exam }) {
                   </span>
                   <h3>{feature.title}</h3>
                   <p>{feature.text}</p>
-                </article>
-              ))}
-            </div>
-          </section>
-
-          <section className="exam-section">
-            <div className="section-head section-head-compact">
-              <div>
-                <span className="eyebrow eyebrow-light">Candidate reviews</span>
-                <h2>What certified professionals say</h2>
-              </div>
-            </div>
-            <div className="exam-review-grid">
-              {reviews.map((review) => (
-                <article className="exam-review-card" key={review.name}>
-                  <div className="stars" aria-label={`${review.stars} out of 5 stars`}>
-                    {Array.from({ length: review.stars }).map((_, index) => (
-                      <Star key={index} size={15} fill="currentColor" />
-                    ))}
-                  </div>
-                  <p>“{review.text}”</p>
-                  <div className="testimonial-person">
-                    <span className="person-avatar">{review.name.charAt(0)}</span>
-                    <div>
-                      <strong>{review.name}</strong>
-                      <span>Verified {short} candidate</span>
-                    </div>
-                  </div>
                 </article>
               ))}
             </div>

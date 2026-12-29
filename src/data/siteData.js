@@ -112,24 +112,29 @@ export const HOME_SEO = {
     text: 'BrainDumpsStore is the best material provider, which offers comprehensive and high-quality exam questions & answers for various Certification Exams. All the exam questions are prepared and verified by the subject matter experts, after an in-depth analysis of vendor recommended material. Our preparation material covers the entire suggested reading material of the Vendor. Our exam materials are available in three easy formats PDF, Web-Based Practice Test, and Desktop Practice exam software.',
   },
   formatsTitle: 'Avail Easy-to-Use Formats Of BrainDumpsStore Exam Study Material For Best Result',
+  formatsIntro:
+    'Expert-verified exam questions and answers covering the entire vendor syllabus, available in three easy formats — PDF, web-based practice tests and desktop practice exam software.',
   formats: [
     {
       id: 'pdf',
       number: '01',
       title: 'PDF File',
-      text: 'Our PDF file carries the actual exam question and answers and Faqs, those are easy to understand. Our exam PDF material is downloadable, which can be accessed upon purchase. All the exam dumps questions are actual and have been offered to make you a certified Professional. Our PDF file is portable and doesn’t require any additional software, as it can be accessed on Portable Document Format.',
+      text: 'Actual exam questions, answers and FAQs in a downloadable, portable PDF you can study on any device — no extra software needed.',
+      tags: ['Instant download', 'No extra software'],
     },
     {
       id: 'desktop',
       number: '02',
       title: 'Desktop Practice Exam Software',
-      text: 'The practice exam of our preparatory material offers you actual exam simulation and a 100% guarantee to make you pass the Certification Exam. Our practice exam has a user-friendly interface, one can be easily get acquainted with actual exam dumps. It offers you to attempt question various times and see your statistical performance graph, and figure out where you need to put more effort. Our timed exams are best suited to professionals and freshers, who can kill exam anxiety and plan exam preparation accordingly.',
+      text: 'Real exam simulation with a friendly interface, timed practice and statistical performance graphs that show where to put more effort.',
+      tags: ['Timed & untimed', 'Score graphs'],
     },
     {
       id: 'web',
       number: '03',
       title: 'Web-Based Practice Test',
-      text: 'The browser-based practice exam helps you to learn real exam management skills. You don’t need to install any kind of software to take the web-based practice test for preparation evaluation. Our web-based practice test works on Mac, Linux, IOS, Andriod and Windows. With User-Friendly Modern UI, the browser-based practice test is based on real exam questions.',
+      text: 'Browser-based practice built on real exam questions — no install required, and it works on Mac, Linux, iOS, Android and Windows.',
+      tags: ['No install needed', 'Works on any OS'],
     },
   ],
   investment: {
@@ -161,24 +166,34 @@ export const VALUE_CARDS = [
   },
 ];
 
-export const HOME_TESTIMONIALS = [
-  {
-    name: 'Anthony',
-    initials: 'A',
-    exam: 'GitHub-Foundations',
-    text: 'GitHub-Foundations test was a piece of cake for me when I prepared through BrainDumpsStore. It helped me a lot all the way. Thank you BrainDumpsStore!',
-  },
+export const CANDIDATE_REVIEWS = [
   {
     name: 'Maria',
     initials: 'M',
-    exam: 'GitHub-Foundations',
-    text: 'GitHub-Foundations exam test was very tough for me when I was unfamiliar with the BrainDumpsStore, but now it is easy for me. Thank you BrainDumpsStore for the guidance.',
+    stars: 5,
+    label: 'Verified certification candidate',
+    text: 'Once I logged on to BrainDumpsStore I felt tranquil and thankful since I knew this would assist me through my certification exam — and it really did.',
   },
   {
-    name: 'Steve',
-    initials: 'S',
-    exam: 'GitHub-Foundations',
-    text: 'When I got BrainDumpsStore on the internet while surfing than I decided to register myself on BrainDumpsStore and that was the best choice. I cruised all the way through my GitHub-Foundations exam and was capable to get a good score so thank you for the guidance.',
+    name: 'Ronny',
+    initials: 'R',
+    stars: 5,
+    label: 'Verified certification candidate',
+    text: 'I was able to get fully prepared with the help of BrainDumpsStore and I nailed my certification exam with their help. Thank you very much, BrainDumpsStore.',
+  },
+  {
+    name: 'Marten',
+    initials: 'M',
+    stars: 5,
+    label: 'Verified certification candidate',
+    text: 'I was afraid of my exam at first, but then I turned to BrainDumpsStore and now I am confident and well-prepared with the help of their study materials.',
+  },
+  {
+    name: 'Katherine',
+    initials: 'K',
+    stars: 5,
+    label: 'Verified certification candidate',
+    text: 'I logged on to BrainDumpsStore from home and a world of study materials became accessible to me. Thank you for supporting me in clearing my certification exam.',
   },
 ];
 
@@ -213,29 +228,6 @@ export const VENDOR_SEO = {
     },
   ],
 };
-
-export const EXAM_REVIEWS = [
-  {
-    name: 'Maria',
-    stars: 5,
-    text: 'Once I logged on to this BrainDumpsStore I felt tranquil and thankful since I knew this will assist me to get through my Databricks Context Engineer Associate exam tests and that it really did.',
-  },
-  {
-    name: 'Ronny',
-    stars: 5,
-    text: 'I was able to get fully prepared with the help of BrainDumpsStore and I nailed my Databricks Context Engineer Associate exam test with their help. Thank you very much BrainDumpsStore.',
-  },
-  {
-    name: 'Marten',
-    stars: 5,
-    text: 'I was afraid from the Databricks Context Engineer Associate exam test but then I turned to BrainDumpsStore and now I am very much confident as I am well-prepared with the help of BrainDumpsStore materials.',
-  },
-  {
-    name: 'Katherine',
-    stars: 5,
-    text: 'I logged on BrainDumpsStore while staying in my bed plus a world of studying materials was made accessible for me. Thank you for supporting me in clearing my Databricks Context Engineer Associate exam.',
-  },
-];
 
 export const PRODUCT_FORMATS = [
   {

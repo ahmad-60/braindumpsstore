@@ -358,12 +358,12 @@ check(
   'Home has no Microsoft-only CTA, featured-exam shortcut or Microsoft footer/menu link',
   !homeBodyText.includes('Explore Microsoft Exams') &&
     !homeBodyText.includes('Open featured exam') &&
-    (await page.locator('.formats-copy a[href="/vendor/microsoft"]').count()) === 0 &&
+    (await page.locator('.formats-section a[href="/vendor/microsoft"]').count()) === 0 &&
     (await page.locator('.footer-bottom-links a[href="/vendor/microsoft"]').count()) === 0 &&
     (await page.locator('.popular-card').count()) >= 3 &&
     (await page.locator('main a[href="/vendor/microsoft"]').count()) === 1
 );
-const formatActions = page.locator('.formats-copy .inline-actions');
+const formatActions = page.locator('.formats-head .inline-actions');
 check(
   'Home formats section CTA is generic Browse All Vendors → /vendors',
   (await formatActions.locator('a').getAttribute('href')) === '/vendors' &&
@@ -372,6 +372,72 @@ check(
 check(
   'Home formats section pairs Browse All Vendors with the global Free Quiz chooser',
   (await formatActions.locator('button').filter({ hasText: 'Start a Free Quiz' }).count()) === 1
+);
+const formatCardBoxes = await page.locator('.formats-row .format-card').evaluateAll((els) =>
+  els.map((el) => {
+    const rect = el.getBoundingClientRect();
+    return {
+      top: Math.round(rect.top),
+      left: Math.round(rect.left),
+      width: Math.round(rect.width),
+      height: Math.round(rect.height),
+    };
+  })
+);
+const formatsSectionHeight = await page
+  .locator('.formats-section')
+  .evaluate((el) => Math.round(el.getBoundingClientRect().height));
+const formatTags = await page
+  .locator('.format-tags li')
+  .evaluateAll((els) => els.map((el) => el.textContent.replace(/\s+/g, ' ').trim()));
+check(
+  'Home formats section is a compact horizontal 3-card bento row (no tall stack)',
+  formatCardBoxes.length === 3 &&
+    formatCardBoxes.every((box) => box.top === formatCardBoxes[0].top) &&
+    formatCardBoxes.every((box, index) => index === 0 || box.left > formatCardBoxes[index - 1].left) &&
+    formatsSectionHeight < 700 &&
+    (await page.locator('.format-stack-card').count()) === 0,
+  `section=${formatsSectionHeight}px cards=${JSON.stringify(formatCardBoxes)}`
+);
+check(
+  'Home format cards list their titles with quick-scan highlight chips',
+  (await page.locator('.format-card h3').allInnerTexts()).join('|') ===
+    'PDF File|Desktop Practice Exam Software|Web-Based Practice Test' &&
+    formatTags.length === 6 &&
+    formatTags.includes('Instant download') &&
+    formatTags.includes('Works on any OS') &&
+    (await page.locator('.format-tags li svg').count()) === 6,
+  formatTags.join(', ')
+);
+
+const homeReviewNames = await page
+  .locator('.candidate-review-card .testimonial-person strong')
+  .allInnerTexts();
+const homeReviewBoxes = await page.locator('.candidate-review-card').evaluateAll((els) =>
+  els.map((el) => {
+    const rect = el.getBoundingClientRect();
+    return { top: Math.round(rect.top), left: Math.round(rect.left) };
+  })
+);
+const homeReviewsText = await text(page.locator('.candidate-reviews-section'));
+check(
+  'Home shows the candidate reviews section once with 4 five-star cards',
+  (await page.locator('.candidate-reviews-section').count()) === 1 &&
+    homeReviewNames.join(',') === 'Maria,Ronny,Marten,Katherine' &&
+    (await page.locator('.candidate-review-card .stars').count()) === 4 &&
+    (await page.locator('.candidate-review-card .stars svg').count()) === 20 &&
+    /candidate reviews/i.test(homeReviewsText) &&
+    homeReviewsText.includes('What certified professionals say') &&
+    homeReviewsText.includes('Verified certification candidate') &&
+    (await page.locator('.testimonial-card').count()) === 0,
+  homeReviewNames.join(', ')
+);
+check(
+  'Home candidate reviews sit in one horizontal 4-column row on desktop',
+  homeReviewBoxes.length === 4 &&
+    homeReviewBoxes.every((box) => box.top === homeReviewBoxes[0].top) &&
+    homeReviewBoxes.every((box, index) => index === 0 || box.left > homeReviewBoxes[index - 1].left),
+  JSON.stringify(homeReviewBoxes)
 );
 
 // Global Free Quiz links open a chooser instead of jumping to one fixed exam
@@ -506,7 +572,7 @@ check(
 );
 await page.locator('.modal-close').click();
 await page.locator('.modal-card').waitFor({ state: 'detached' });
-await page.locator('.formats-copy .inline-actions button').filter({ hasText: 'Start a Free Quiz' }).click();
+await page.locator('.formats-head .inline-actions button').filter({ hasText: 'Start a Free Quiz' }).click();
 await page.locator('.modal-card').waitFor();
 check(
   'Home formats section "Start a Free Quiz" opens the global chooser',
@@ -1288,9 +1354,13 @@ check(
   relatedAb.length >= 3 && relatedAb.every((href) => indexMap.get(href.replace('/exam/', ''))?.v === 'microsoft'),
   relatedAb.join(', ')
 );
-check('AB-100 page shows 4 candidate reviews', (await page.locator('.exam-review-card').count()) === 4);
-const reviewText = await text(page.locator('.exam-review-grid'));
-check('Reviews are personalised with the current exam name', reviewText.includes(ab.fullName) && !reviewText.includes('Context Engineer Associate'));
+check(
+  'Exam page no longer renders the shared candidate reviews block',
+  (await page.locator('.exam-review-grid, .exam-review-card, .candidate-reviews-grid').count()) === 0 &&
+    !(await pageText(page)).includes('What certified professionals say') &&
+    (await page.locator('.exam-extra .exam-section h2').allInnerTexts()).join('|') ===
+      'BrainDumpsStore Exam Material Features|Related Microsoft exams'
+);
 check('Exam feature grid renders', (await page.locator('.feature-card').count()) >= 4);
 await page.locator('.main-nav button').filter({ hasText: 'Free Quiz' }).click();
 await page.locator('.modal-card').waitFor();
@@ -1390,6 +1460,19 @@ check(
 check(
   'FAQs page renders 26 answers in 5 category groups',
   (await page.locator('.faq-item').count()) === 26 && (await page.locator('.faq-group').count()) === 5
+);
+check(
+  'FAQs hero support icon renders a centered headset glyph (not the broken-looking lifebuoy)',
+  (await page.locator('.faq-page .lucide-headset').count()) === 2 &&
+    (await page.locator('.faq-page .lucide-life-buoy').count()) === 0 &&
+    (await page.locator('.hero-glass-icon').evaluate((el) => {
+      const style = getComputedStyle(el);
+      const tile = el.getBoundingClientRect();
+      const icon = el.querySelector('svg').getBoundingClientRect();
+      const dx = Math.abs(icon.left + icon.width / 2 - (tile.left + tile.width / 2));
+      const dy = Math.abs(icon.top + icon.height / 2 - (tile.top + tile.height / 2));
+      return ['flex', 'inline-flex'].includes(style.display) && style.color === 'rgb(255, 255, 255)' && dx <= 1 && dy <= 1;
+    }))
 );
 check(
   'FAQs page opens the first question by default and exposes ARIA state',
@@ -1809,6 +1892,26 @@ for (const [route] of mobileRoutes) {
   }));
   check(`Mobile no horizontal overflow: ${route}`, widths.scroll <= widths.inner + 1, JSON.stringify(widths));
 }
+await mpage.goto(`${BASE}/`, { waitUntil: 'networkidle' });
+await mpage.waitForTimeout(200);
+const mobileFormatTops = await mpage
+  .locator('.formats-row .format-card')
+  .evaluateAll((els) => els.map((el) => Math.round(el.getBoundingClientRect().top)));
+const mobileReviewTops = await mpage
+  .locator('.candidate-review-card')
+  .evaluateAll((els) => els.map((el) => Math.round(el.getBoundingClientRect().top)));
+const mobileFormatsRight = await mpage
+  .locator('.formats-row .format-card, .candidate-review-card')
+  .evaluateAll((els) => Math.max(...els.map((el) => el.getBoundingClientRect().right)));
+check(
+  'Mobile home stacks the 3 format cards and 4 candidate reviews in a single column',
+  mobileFormatTops.length === 3 &&
+    mobileFormatTops.every((top, index) => index === 0 || top > mobileFormatTops[index - 1]) &&
+    mobileReviewTops.length === 4 &&
+    mobileReviewTops.every((top, index) => index === 0 || top > mobileReviewTops[index - 1]) &&
+    mobileFormatsRight <= 390,
+  `formats=${mobileFormatTops.join(',')} reviews=${mobileReviewTops.join(',')} right=${mobileFormatsRight}`
+);
 await mpage.goto(`${BASE}/exam/ab-100`, { waitUntil: 'networkidle' });
 await mpage.locator('.quiz-options .quiz-option').first().waitFor();
 check('Mobile quiz option visible', await mpage.locator('.quiz-options .quiz-option').first().isVisible());

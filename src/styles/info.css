@@ -133,7 +133,7 @@
   font-weight: 800;
   line-height: 1.3;
 }
-.hero-glass-head span {
+.hero-glass-head div > span {
   display: block;
   margin-top: 1px;
   color: #cbd5e1;

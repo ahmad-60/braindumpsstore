@@ -20,10 +20,10 @@ quiz on every exam.
 
 | Page | Route | What is on it |
 | --- | --- | --- |
-| Home | `/` | Hero + dynamic **Find Your Exam** form (vendor → exam → free demo modal), live catalogue stats, New Releases / Recent Updates tickers, popular certifications, study formats, value cards, testimonials, final CTA |
+| Home | `/` | Hero + dynamic **Find Your Exam** form (vendor → exam → free demo modal), live catalogue stats, New Releases / Recent Updates tickers, popular certifications, compact horizontal 3-card study-formats section, value cards, one-time candidate reviews, final CTA |
 | All Vendors | `/vendors` | All 242 vendors from the live catalogue, vendor search, exam-title search results (`?search=`), A–Z sorting |
 | Vendor | `/vendor/:vendorSlug` | Vendor-specific hero and stats, every exam that belongs to that vendor (with **View Exam Info** and **Start Free Quiz** actions, no card pricing), in-page search + sort, empty-vendor state |
-| Exam Info | `/exam/:examSlug` | Exam hero with a merged compact proof strip (3 trust statistics + meta row), animated **Start Free N-Question Quiz** CTA, free demo quiz (5 questions wherever possible; partial live demos and generated fallbacks show their real count), answer review with explanations, feature grid, reviews, related exams. Quiz unlock card stays hidden until engagement, with a direct **Get Full Access Now** sidebar shortcut to skip straight to cart |
+| Exam Info | `/exam/:examSlug` | Exam hero with a merged compact proof strip (3 trust statistics + meta row), animated **Start Free N-Question Quiz** CTA, free demo quiz (5 questions wherever possible; partial live demos and generated fallbacks show their real count), answer review with explanations, feature grid, related exams. Candidate reviews live on the home page only. Quiz unlock card stays hidden until engagement, with a direct **Get Full Access Now** sidebar shortcut to skip straight to cart |
 | Add to Cart / Product | `/exam/:examSlug/cart` | Separate product page: PDF ($59), Web ($69), Desktop ($75) or Bundle ($99, preselected via `?format=bundle`), quantity, live order summary, coupon `NEWYEAR2027`, demo checkout modal, order confirmation |
 | FAQs | `/faqs` (alias `/faq`) | In-app Help Center: 26 answers in 5 categories, live search across questions/answers, category pills with counts, accessible accordion (first answer open, search auto-expands matches), empty state, Free Quiz + Contact CTAs |
 | About Us | `/about-us` (alias `/about`) | Story, live catalog stats, 4 quality pillars, 4 study formats with prices, 4-step content process, resource cards |
@@ -205,8 +205,10 @@ $env:BASE_URL='http://127.0.0.1:4173'; npm.cmd run test:e2e
 - data integrity (vendor/exam counts, unique slugs, chunk/index consistency, quiz shapes, empty
   vendors, price grid);
 - Home stats, tickers, popular chips, dynamic Find Your Exam flow (Microsoft → AB-100 → modal →
-  quiz), and the global **"Which exam's free quiz?"** chooser (header, hero, final CTA, footer,
-  mobile menu, exam-page preselection);
+  quiz), compact horizontal formats bento (3 cards in one row, highlight chips, section height
+  budget), one-time home candidate reviews (4 five-star cards in a row, absent from exam pages), and
+  the global **"Which exam's free quiz?"** chooser (header, hero, final CTA, footer, mobile menu,
+  exam-page preselection);
 - pre-submit gating with the animated quiz CTAs, merged hero trust strip and direct **Get Full Access Now** sidebar shortcut (Bundle preselected in cart),
   quiz pass/fail/retake, multi-answer quizzes, review explanations;
 - cart formats, quantity, persistence, coupon, demo checkout and order confirmation;
@@ -218,12 +220,14 @@ $env:BASE_URL='http://127.0.0.1:4173'; npm.cmd run test:e2e
   and a revived live-detail exam (`databricks-machine-learning-professional`), with zero on-demand
   UI, notify forms or special cart states;
 - in-app info pages: header/footer/exam links stay internal, FAQ search + category filter +
-  accordion + empty state + Free Quiz CTA, About pillars/formats/process, Guarantee steps and
+  accordion + empty state + Free Quiz CTA + centered headset support icon, About
+  pillars/formats/process, Guarantee steps and
   exclusions, DMCA checklist, contact form validation → success → reset (including scroll/focus
   behaviour), demo register/sign-in/sign-out + persistence + contact prefill, alias routes and zero
   outbound links to the old site;
 - mobile menu (FAQs, Contact, account links), quiz visibility and horizontal-overflow checks across
-  key routes including all six new pages.
+  key routes including all six new pages, plus single-column stacking of the home format cards and
+  candidate reviews on mobile.
 
 Screenshots from the last run are written to `.shots/flow/` (override with `SHOT_DIR`).
 
@@ -248,8 +252,8 @@ src/
     vendors.json          242 vendors
     catalog-index.json    2,072 compact exam rows
     catalog/*.json        239 per-vendor chunks (lazy loaded)
-    index.js              selectors, search routing, formatting, reviews
-    siteData.js           copy templates, formats, reviews, footer
+    index.js              selectors, search routing, formatting
+    siteData.js           copy templates, formats, candidate reviews, footer
     infoPages.js          FAQs, About, Guarantee, DMCA, Contact copy
     useVendorCatalog.js   per-vendor chunk loader
     useExam.js            index → chunk exam resolver
@@ -268,9 +272,10 @@ scripts/
 
 ## Notes and limitations
 
-- Copy templates written around the original Databricks prototype (vendor SEO block, reviews,
+- Exam-page copy templates written around the original Databricks prototype (vendor SEO block,
   hero, etc.) are personalised at render time with the current vendor/exam name; the underlying
-  templates remain in `src/data/siteData.js`.
+  templates remain in `src/data/siteData.js`. The four candidate reviews (Maria, Ronny, Marten,
+  Katherine) are intentionally generic and render once on the home page, not per exam.
 - The live site's prices, dates and question counts are snapshotted at crawl time; re-run `crawl`
   to refresh them.
 - FAQs, About, Guarantee, DMCA, Contact and Sign in / Register are now first-party in-app pages;

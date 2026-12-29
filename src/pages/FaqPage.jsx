@@ -7,8 +7,8 @@ import {
   Clock3,
   Compass,
   CreditCard,
+  Headset,
   Layers,
-  LifeBuoy,
   RefreshCw,
   Search,
   ShieldCheck,
@@ -120,7 +120,7 @@ export default function FaqPage() {
         <Breadcrumbs items={[{ label: 'FAQs' }]} />
 
         <PageHero
-          icon={LifeBuoy}
+          icon={Headset}
           eyebrow="Help Center"
           title="Frequently Asked"
           accent="Questions"
@@ -139,7 +139,7 @@ export default function FaqPage() {
             <div className="hero-glass">
               <div className="hero-glass-head">
                 <span className="hero-glass-icon">
-                  <LifeBuoy size={18} />
+                  <Headset size={19} />
                 </span>
                 <div>
                   <strong>Support at a glance</strong>

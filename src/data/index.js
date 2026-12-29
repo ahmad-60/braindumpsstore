@@ -1,6 +1,6 @@
 import vendorsData from './vendors.json';
 import catalogIndexData from './catalog-index.json';
-import { PRODUCT_FORMATS, EXAM_REVIEWS, POPULAR_CERTS } from './siteData.js';
+import { PRODUCT_FORMATS, POPULAR_CERTS } from './siteData.js';
 
 export const vendors = vendorsData;
 export const TOTAL_VENDORS = vendorsData.length;
@@ -176,14 +176,6 @@ export function getBundleSavings(exam) {
   const bundle = Number(exam?.prices?.bundle || 0);
   if (!pdf || !desktop || !bundle) return 0;
   return Math.max(0, pdf + desktop - bundle);
-}
-
-export function getExamReviews(exam) {
-  const label = exam?.fullName || '';
-  return EXAM_REVIEWS.map((review) => ({
-    ...review,
-    text: review.text.replaceAll('Databricks Context Engineer Associate', label),
-  }));
 }
 
 export function hasDemoQuiz(exam) {
