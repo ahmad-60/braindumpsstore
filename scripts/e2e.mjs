@@ -1,6 +1,12 @@
 import { chromium } from 'playwright-core';
 import fs from 'node:fs';
 import path from 'node:path';
+import {
+  isValidQuizQuestion,
+  detectDefects,
+  PLACEHOLDER_RE,
+  BARE_LINE_RE,
+} from './quiz-rules.mjs';
 
 const BASE = process.env.BASE_URL || 'http://127.0.0.1:5173';
 const OUT = process.env.SHOT_DIR || path.resolve('.shots', 'flow');
@@ -91,6 +97,18 @@ check(
   placeholderLogCount === 551 && summary.generatedQuiz >= placeholderLogCount,
   `${placeholderLogCount} placeholders, ${summary.generatedQuiz} generated`
 );
+check(
+  'Summary reports the repaired quiz cache with only isolated localisation drops',
+  summary.invalidLiveQuestions <= 5 &&
+    summary.toppedUpQuiz >= 40 &&
+    summary.partialQuiz >= 1 &&
+    summary.partialQuiz <= 40,
+  JSON.stringify({
+    invalidLiveQuestions: summary.invalidLiveQuestions,
+    toppedUpQuiz: summary.toppedUpQuiz,
+    partialQuiz: summary.partialQuiz,
+  })
+);
 
 const missingChunks = [...new Set(indexRows.map((row) => row.v))].filter((slug) => !catalogByVendor.has(slug));
 check('Every vendor with exams has a catalog chunk', missingChunks.length === 0, missingChunks.join(', '));
@@ -106,6 +124,10 @@ check(
 
 const chunkMismatches = [];
 const shapeProblems = [];
+const imageProblems = [];
+const defectProblems = [];
+let figureQuestions = 0;
+let imageOptionQuestions = 0;
 for (const [vendorSlug, catalog] of catalogByVendor) {
   for (const exam of catalog.exams) {
     const row = indexMap.get(exam.slug);
@@ -134,17 +156,53 @@ for (const [vendorSlug, catalog] of catalogByVendor) {
     if (exam.quiz.length > 5) shapeProblems.push(`${exam.slug}:too-many-questions`);
     for (const question of exam.quiz) {
       const keys = keysOf(question);
-      const optionTexts = (question.options || []).map((option) =>
-        String(option.text || '').trim().toLowerCase()
-      );
+      const signatures = new Set();
+      let duplicateOption = false;
+      for (const option of question.options || []) {
+        const signature = `${String(option.text || '').trim().toLowerCase()}\u0000${String(
+          option.image || ''
+        ).trim()}`;
+        if (signatures.has(signature)) duplicateOption = true;
+        signatures.add(signature);
+      }
       if (
         !question.question?.length ||
         question.options.length < 2 ||
         keys.length < 1 ||
         !keys.every((key) => question.options.some((option) => option.key === key)) ||
-        new Set(optionTexts).size !== optionTexts.length
+        duplicateOption ||
+        !isValidQuizQuestion(question)
       ) {
         shapeProblems.push(`${exam.slug}:bad-question`);
+      }
+      const defects = detectDefects(question);
+      if (defects.length) defectProblems.push(`${exam.slug}:${defects.join('+')}`);
+      if (
+        (question.options || []).some((option) =>
+          PLACEHOLDER_RE.test(String(option.text || '').trim())
+        )
+      ) {
+        defectProblems.push(`${exam.slug}:placeholder-option`);
+      }
+      if (
+        (question.question || []).some((line) => BARE_LINE_RE.test(String(line).trim()))
+      ) {
+        defectProblems.push(`${exam.slug}:bare-letter-line`);
+      }
+      if (question.images?.length) figureQuestions += 1;
+      if (question.options?.some((option) => option.image)) imageOptionQuestions += 1;
+      const imageRefs = [
+        ...(question.images || []),
+        ...(question.options || []).map((option) => option.image).filter(Boolean),
+      ];
+      for (const src of imageRefs) {
+        if (
+          typeof src !== 'string' ||
+          !/^\/quiz-images\/[A-Za-z0-9._\-\/]+\.webp$/i.test(src) ||
+          !fs.existsSync(path.join('public', src.replace(/^\/+/, '')))
+        ) {
+          imageProblems.push(`${exam.slug}:${src}`);
+        }
       }
     }
   }
@@ -154,6 +212,16 @@ check(
   'Every exam has 4 prices, an update date, a valid quiz and unique options',
   shapeProblems.length === 0,
   shapeProblems.slice(0, 5).join(', ')
+);
+check(
+  'No quiz question has placeholder options, bare letter lines, single-letter choices or missing figure cues',
+  defectProblems.length === 0,
+  defectProblems.slice(0, 5).join(', ')
+);
+check(
+  'All quiz figures and image choices are localized WebP assets present in public/quiz-images',
+  imageProblems.length === 0 && figureQuestions > 100 && imageOptionQuestions > 20,
+  `${imageProblems.length} problems; figures=${figureQuestions}; imageOptions=${imageOptionQuestions}`
 );
 
 const abRow = indexMap.get('ab-100');
@@ -183,6 +251,36 @@ const partialRow = demoRows.find((row) => {
 const partialExam = partialRow ? catalogExam(partialRow.s) : null;
 check('Found a partial demo quiz in the catalog', Boolean(partialExam), partialRow?.s || 'none');
 
+const repairedCodeRow = indexMap.get('4a0-c03') || null;
+const repairedCodeExam = repairedCodeRow ? catalogExam(repairedCodeRow.s) : null;
+const repairedFirst = repairedCodeExam?.quiz?.[0] || null;
+check(
+  'Nokia 4A0-C03 Q1 uses extracted lettered code choices instead of placeholder radios',
+  Boolean(repairedFirst) &&
+    repairedFirst.answer === 'D' &&
+    repairedFirst.options.length === 4 &&
+    repairedFirst.options.every((option, index) => option.key === 'ABCD'[index]) &&
+    repairedFirst.options.every(
+      (option) =>
+        option.text.includes('\n') && !/^Option [A-F][.):]?$/i.test(option.text.trim())
+    ) &&
+    repairedFirst.options[3].text.includes('vpn-ipv6'),
+  repairedFirst
+    ? repairedFirst.options.map((option) => option.text.replace(/\n/g, ' / ')).join(' | ')
+    : 'none'
+);
+
+const codeOptionRow = demoRows.find((row) => {
+  const exam = catalogExam(row.s);
+  return exam?.quiz?.[0]?.options?.some((option) => String(option.text || '').includes('\n'));
+});
+const codeOptionExam = codeOptionRow ? catalogExam(codeOptionRow.s) : null;
+check(
+  'Found a demo exam whose first question has multi-line code choices',
+  Boolean(codeOptionExam),
+  codeOptionRow?.s || 'none'
+);
+
 const placeholderRow = indexMap.get('h11-831') || null;
 const placeholderExam = placeholderRow ? catalogExam(placeholderRow.s) : null;
 check(
@@ -204,6 +302,23 @@ check(
     revivedExam.quiz.length >= 1 &&
     Boolean(revivedExam.intro),
   revivedExam ? `${revivedExam.slug} q${revivedExam.quiz.length} t${revivedExam.totalQuestions}` : 'none'
+);
+const revivedQ1 = revivedExam?.quiz?.[0] || null;
+check(
+  'Databricks ML Professional Q1 has a stem figure and five image answer choices',
+  Boolean(revivedQ1) &&
+    revivedQ1.images?.length === 1 &&
+    revivedQ1.answer === 'C' &&
+    revivedQ1.options.length === 5 &&
+    revivedQ1.options.every(
+      (option, index) =>
+        option.key === 'ABCDE'[index] &&
+        option.image?.startsWith('/quiz-images/') &&
+        !option.text
+    ),
+  revivedQ1
+    ? `${revivedQ1.images?.length} figure, ${revivedQ1.options.filter((option) => option.image).length} image options`
+    : 'none'
 );
 
 const pickerVendorSlug = ['cisco', 'amazon', 'oracle', 'sap'].find(
@@ -1286,6 +1401,61 @@ check(
   revivedTrust.valid,
   JSON.stringify(revivedTrust.strongs)
 );
+await page.waitForFunction(() => {
+  const imgs = [...document.querySelectorAll('.quiz-shell img')];
+  return imgs.length >= 6 && imgs.every((img) => img.complete && img.naturalWidth > 100);
+});
+const revivedFigureState = await page.locator('.quiz-shell img').evaluateAll((imgs) =>
+  imgs.map((img) => ({
+    cls: img.className,
+    src: img.getAttribute('src') || '',
+    w: img.naturalWidth,
+    h: img.naturalHeight,
+  }))
+);
+check(
+  'Databricks ML Professional Q1 renders its loaded code figure and five option images',
+  revivedFigureState.length === 6 &&
+    revivedFigureState.filter((img) => img.cls === 'quiz-option-image').length === 5 &&
+    revivedFigureState.every(
+      (img) => img.src.startsWith('/quiz-images/') && img.w > 100 && img.h > 30
+    ),
+  JSON.stringify(revivedFigureState.map((img) => [img.cls || 'figure', img.w, img.h]))
+);
+check(
+  'Databricks ML Professional Q1 shows answer keys A through E',
+  (await page.locator('.quiz-option .quiz-option-key').allInnerTexts())
+    .map((key) => key.trim())
+    .join(',') === 'A,B,C,D,E'
+);
+await shot(page, '09-databricks-q1.png');
+await page.locator('.quiz-option').nth(2).click();
+check(
+  'Databricks ML Professional image option C is selectable',
+  (await text(page.locator('.quiz-option.selected .quiz-option-key'))) === 'C'
+);
+await page.getByRole('button', { name: /Next Question/i }).click();
+await page.waitForFunction(() => {
+  const img = document.querySelector('.quiz-figure img');
+  return (
+    document.querySelector('.quiz-qnum')?.textContent.trim() === 'Q2' &&
+    img &&
+    img.complete &&
+    img.naturalWidth > 100
+  );
+});
+const q2Figure = await page.locator('.quiz-figure img').evaluateAll((imgs) =>
+  imgs.map((img) => ({ w: img.naturalWidth, h: img.naturalHeight }))
+);
+check(
+  'Databricks ML Professional Q2 shows its loaded code figure with text choices',
+  (await text(page.locator('.quiz-qnum'))) === 'Q2' &&
+    q2Figure.length === 1 &&
+    q2Figure[0].w > 100 &&
+    (await page.locator('.quiz-option .quiz-option-text').count()) === 5 &&
+    (await page.locator('.quiz-option-image').count()) === 0,
+  JSON.stringify(q2Figure)
+);
 await page.goto(`${BASE}/exam/${revivedExam.slug}/cart`, { waitUntil: 'networkidle' });
 await page.locator('.cart-heading h1').waitFor();
 check(
@@ -1338,6 +1508,29 @@ if (partialExam) {
     'Partial demo exam hero shows 3 valid merged trust statistics',
     partialTrust.valid,
     JSON.stringify(partialTrust.strongs)
+  );
+}
+
+console.log('\n--- 11b. Repaired code / multi-line options ---');
+if (codeOptionExam) {
+  console.log(`      using ${codeOptionExam.slug}`);
+  await page.goto(`${BASE}/exam/${codeOptionExam.slug}`, { waitUntil: 'networkidle' });
+  await page.locator('.quiz-options .quiz-option').first().waitFor();
+  const codeOptionState = await page.locator('.quiz-option-text').evaluateAll((els) =>
+    els.map((el) => ({ text: el.innerText, ws: getComputedStyle(el).whiteSpace }))
+  );
+  check(
+    'Multi-line code answer choices render with preserved line breaks (pre-wrap)',
+    codeOptionState.length >= 2 &&
+      codeOptionState.every((item) => item.ws === 'pre-wrap') &&
+      codeOptionState.some((item) => item.text.includes('\n')),
+    JSON.stringify(
+      codeOptionState.map((item) => [item.ws, item.text.replace(/\n/g, ' / ').slice(0, 40)])
+    )
+  );
+  check(
+    'Repaired code-choice exam shows no placeholder Option A-D labels',
+    !codeOptionState.some((item) => /^Option [A-F][.):]?$/i.test(item.text.trim()))
   );
 }
 

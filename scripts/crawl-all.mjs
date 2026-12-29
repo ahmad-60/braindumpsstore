@@ -12,6 +12,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { buildGeneratedQuiz, stableHash } from './generated-quizzes.mjs';
+import { buildQuestionFromRaw, extractRawQuestion } from './quiz-html.mjs';
+import { isValidQuizQuestion } from './quiz-rules.mjs';
 
 const BASE = 'https://www.braindumpsstore.com';
 const UA =
@@ -20,6 +22,7 @@ const ROOT = process.cwd();
 const CRAWL = path.join(ROOT, 'scripts', 'crawl');
 const DATA = path.join(ROOT, 'src', 'data');
 const CATALOG = path.join(DATA, 'catalog');
+const PUBLIC_DIR = path.join(ROOT, 'public');
 fs.mkdirSync(CRAWL, { recursive: true });
 fs.mkdirSync(CATALOG, { recursive: true });
 
@@ -461,99 +464,10 @@ async function stageDetails() {
 /* --------------------------- stage 3: demo quizzes --------------------------- */
 
 function parseQuestionHtml(html) {
-  const qStart = html.indexOf('<p class="question_text">');
-  const boxStart = html.indexOf('<div class="answerBox">', qStart);
-  if (qStart === -1) return null;
-  const qEnd = boxStart === -1 ? html.indexOf('<div class="correctAnswers', qStart) : boxStart;
-  if (qEnd === -1) return null;
-  const questionHtml = html.slice(qStart + '<p class="question_text">'.length, qEnd);
-  let question = htmlToParagraphs(questionHtml);
-
-  // Options from radio blocks
-  const options = [];
-  const radioBlocks = html.split('<div class="radio">').slice(1);
-  for (const block of radioBlocks) {
-    const letter = (block.match(/value="([A-Z])"/) || [])[1];
-    const textMatch = block.match(/<span class="checkmark">[^<]*<\/span>\s*<span>([\s\S]*?)<\/span>\s*(?:<!--|<\/label>)/);
-    if (!letter) continue;
-    if (!textMatch) continue;
-    if (options.find((o) => o.key === letter)) continue;
-    let optHtml = textMatch[1];
-    // Some legacy questions embed the rationale inside the option span after <br />.
-    const rationaleAt = optHtml.search(
-      /<br\s*\/?>\s*(?:Correct\.|Incorrect\.|Business benefits|Expert reasoning|Why (?:this|the)|This is (?:correct|incorrect))/i
-    );
-    if (rationaleAt !== -1) optHtml = optHtml.slice(0, rationaleAt);
-    const clean = htmlToParagraphs(optHtml)
-      .join(' ')
-      .replace(/\s+/g, ' ')
-      .trim();
-    if (clean) options.push({ key: letter, text: clean });
-  }
-
-  // Answer keys
-  const rawAnswer =
-    (html.match(/id="correctAnswer"\s+value="([^"]+)"/) || [])[1] ||
-    htmlToParagraphs((html.match(/class="mainAnswer"[^>]*>\s*<span class="AnsTxt">Answer:<\/span>\s*([\s\S]*?)<\/div>/) || [])[1] || '')
-      .join(' ')
-      .trim() ||
-    htmlToParagraphs((html.match(/<span class="AnsTxt">Answer:<\/span>\s*<span>([^<]+)<\/span>/) || [])[1] || '')
-      .join(' ')
-      .trim();
-  const keys = [...new Set((rawAnswer.toUpperCase().match(/[A-F]/g) || []))].sort();
-
-  // Fallback: some legacy questions embed "A. ... B. ... C. ... D. ..." inside the question text.
-  if (options.length < 2 || !keys.every((k) => options.some((o) => o.key === k))) {
-    const lineOptions = [];
-    const stem = [];
-    for (const para of question) {
-      const m = para.match(/^([A-F])[.)]\s+(.+)$/);
-      if (m) lineOptions.push({ key: m[1], text: m[2].trim() });
-      else stem.push(para);
-    }
-    let parsed = lineOptions;
-    let parsedStem = stem;
-    if (parsed.length < 2) {
-      // Options may be concatenated in one paragraph: "A. foo B. bar C. baz D. qux"
-      const joined = question.join('\n');
-      const markRe = /(?:^|\s)([A-F])[.)]\s+/g;
-      const marks = [];
-      let mm;
-      while ((mm = markRe.exec(joined))) marks.push({ key: mm[1], start: mm.index, end: mm.index + mm[0].length });
-      if (marks.length >= 2) {
-        parsed = marks.map((mark, idx) => ({
-          key: mark.key,
-          text: joined.slice(mark.end, idx + 1 < marks.length ? marks[idx + 1].start : joined.length).replace(/\s+/g, ' ').trim(),
-        }));
-        parsedStem = [joined.slice(0, marks[0].start).replace(/\s+/g, ' ').trim()].filter(Boolean);
-      }
-    }
-    if (parsed.length >= 2 && keys.length && keys.every((k) => parsed.some((o) => o.key === k))) {
-      options.length = 0;
-      options.push(...parsed);
-      question = parsedStem;
-    }
-  }
-
-  // Explanation
-  let explanation = [];
-  const expStart = html.indexOf('<div class="explainarea">');
-  if (expStart !== -1) {
-    const expEnd = html.indexOf('</div>', expStart);
-    const inner = html.slice(expStart, expEnd === -1 ? expStart + 16000 : expEnd);
-    explanation = htmlToParagraphs(
-      inner.replace(/<span class="AnsTxt">Explanation:<\/span>/, '').replace(/<div class="explainarea">/, '')
-    );
-  }
-
-  if (!question.length || options.length < 2 || !keys.length) return null;
-  if (!keys.every((k) => options.some((o) => o.key === k))) return null;
-  return {
-    question,
-    options,
-    answer: keys.join(','),
-    explanation,
-  };
+  const raw = extractRawQuestion(html);
+  if (!raw) return null;
+  const { question } = buildQuestionFromRaw(raw);
+  return question;
 }
 
 async function scrapeDemoQuiz(demoCode, referer) {
@@ -588,12 +502,16 @@ async function scrapeDemoQuiz(demoCode, referer) {
 
   const questions = [];
   const first = parseQuestionHtml(firstHtml);
-  if (first) questions.push(first);
+  const cur0 = (firstHtml.match(/id="current_qid" value="([^"]+)"/) || [])[1];
+  if (!first || !cur0) throw new Error('no question parsed in first page');
+  questions.push(first);
 
-  let cur = (firstHtml.match(/id="current_qid" value="([^"]+)"/) || [])[1];
-  let next = (firstHtml.match(new RegExp(`id="NXT_${cur}" value="([^"]*)"`)) || [])[1];
+  let cur = cur0;
+  const firstNext = firstHtml.match(new RegExp(`id="NXT_${cur}"\\s+value="([^"]*)"`));
+  let next = firstNext ? firstNext[1] : '';
   let step = 1;
-  while (next && step < 9) {
+  while (next && step < 6) {
+    await sleep(240 + Math.floor(Math.random() * 140));
     const r = await fetch(`${BASE}/opt_demo/getQuestion.php`, {
       method: 'POST',
       headers: {
@@ -614,15 +532,17 @@ async function scrapeDemoQuiz(demoCode, referer) {
       signal: AbortSignal.timeout(35000),
     });
     const part = await r.text();
+    if (!r.ok) throw new Error(`getQuestion.php HTTP ${r.status}`);
     const parsed = parseQuestionHtml(part);
-    if (parsed) questions.push(parsed);
     const qid = (part.match(/id="current_qid" value="([^"]+)"/) || [])[1];
-    const nxt = (part.match(/id="NXT_[^"]+" value="([^"]*)"/) || [])[1];
-    if (!qid || !nxt || qid === cur) break;
+    if (!qid || !parsed) throw new Error(`no question parsed at step ${step}`);
+    if (qid === cur) throw new Error(`question id did not advance at step ${step}`);
+    questions.push(parsed);
+    const nxtMatch = part.match(new RegExp(`id="NXT_${qid}"\\s+value="([^"]*)"`));
+    if (!nxtMatch) throw new Error(`missing NXT token at step ${step}`);
     cur = qid;
-    next = nxt;
+    next = nxtMatch[1];
     step += 1;
-    await sleep(90);
   }
   return questions;
 }
@@ -710,26 +630,45 @@ function normalizePrices(detailPrices) {
   );
 }
 
-function isValidQuizQuestion(question) {
-  if (!question || !Array.isArray(question.question)) return false;
-  if (!question.question.some((part) => typeof part === 'string' && part.trim())) return false;
-  if (!Array.isArray(question.options) || question.options.length < 2) return false;
-
-  const keys = new Set();
-  const texts = new Set();
-  for (const option of question.options) {
-    if (!option || typeof option.key !== 'string' || typeof option.text !== 'string') return false;
-    const key = option.key.trim();
-    const text = option.text.trim().toLowerCase();
-    if (!/^[A-Z]$/.test(key) || !text || keys.has(key) || texts.has(text)) return false;
-    keys.add(key);
-    texts.add(text);
+function localizeImage(src, manifest) {
+  if (typeof src !== 'string' || !src.trim()) return null;
+  if (src.startsWith('/quiz-images/')) {
+    const rel = src.replace(/^\/+/, '');
+    return fs.existsSync(path.join(PUBLIC_DIR, rel)) ? src : null;
   }
+  if (/^https?:\/\//i.test(src)) {
+    const hit = manifest.images?.[src];
+    if (!hit?.local) return null;
+    const rel = hit.local.replace(/^\/+/, '');
+    return fs.existsSync(path.join(PUBLIC_DIR, rel)) ? hit.local : null;
+  }
+  return null;
+}
 
-  const letters = String(question.answer || '')
-    .toUpperCase()
-    .replace(/[^A-Z]/g, '');
-  return letters.length > 0 && [...letters].every((letter) => keys.has(letter));
+function localizeQuestion(question, manifest) {
+  if (!question || typeof question !== 'object') return null;
+  const out = { ...question };
+  if (Array.isArray(question.images)) {
+    const mapped = question.images.map((src) => localizeImage(src, manifest));
+    if (mapped.some((src) => !src)) return null;
+    if (mapped.length) out.images = mapped;
+    else delete out.images;
+  }
+  if (Array.isArray(question.options)) {
+    const options = [];
+    for (const option of question.options) {
+      if (!option || typeof option !== 'object') return null;
+      const next = { ...option };
+      if (option.image !== undefined) {
+        const local = localizeImage(option.image, manifest);
+        if (!local) return null;
+        next.image = local;
+      }
+      options.push(next);
+    }
+    out.options = options;
+  }
+  return isValidQuizQuestion(out) ? out : null;
 }
 
 function stageBuild() {
@@ -738,6 +677,10 @@ function stageBuild() {
   const rowsByVendor = JSON.parse(fs.readFileSync(FILES.rows, 'utf8'));
   const details = readNdjson(FILES.details);
   const quizzes = readNdjson(FILES.quizzes);
+  const imageManifestPath = path.join(CRAWL, 'quiz-images.json');
+  const imageManifest = fs.existsSync(imageManifestPath)
+    ? JSON.parse(fs.readFileSync(imageManifestPath, 'utf8'))
+    : { images: {} };
   fs.mkdirSync(CATALOG, { recursive: true });
   for (const name of fs.readdirSync(CATALOG)) {
     if (name.endsWith('.json')) fs.unlinkSync(path.join(CATALOG, name));
@@ -768,7 +711,9 @@ function stageBuild() {
       const detail = details.get(key);
       const quizRec = quizzes.get(key);
       const rawCrawledQuiz = quizRec && Array.isArray(quizRec.quiz) ? quizRec.quiz : [];
-      const crawledQuiz = rawCrawledQuiz.filter(isValidQuizQuestion);
+      const crawledQuiz = rawCrawledQuiz
+        .map((question) => localizeQuestion(question, imageManifest))
+        .filter(Boolean);
       const droppedQuestions = rawCrawledQuiz.length - crawledQuiz.length;
 
       let fullName = '';
@@ -799,14 +744,17 @@ function stageBuild() {
       const generated = crawledQuiz.length === 0;
       let quiz = generated ? buildGeneratedQuiz(baseExam, 5) : crawledQuiz;
       let toppedUp = 0;
-      if (!generated && droppedQuestions > 0) {
-        const target = Math.min(5, rawCrawledQuiz.length);
+      if (!generated) {
+        const declaredTarget = Math.min(5, Number(quizRec?.target) || 0);
+        const legacyTarget =
+          droppedQuestions > 0 ? Math.min(5, rawCrawledQuiz.length) : quiz.length;
+        const target = Math.min(5, Math.max(declaredTarget, legacyTarget));
         const needed = Math.max(0, target - quiz.length);
         if (needed > 0) {
           const seen = new Set(
             quiz.map((item) => item.question.join(' ').trim().toLowerCase())
           );
-          const fillers = buildGeneratedQuiz(baseExam, 8).filter(
+          const fillers = buildGeneratedQuiz(baseExam, 10).filter(
             (item) => !seen.has(item.question.join(' ').trim().toLowerCase())
           );
           const fill = fillers.slice(0, needed);

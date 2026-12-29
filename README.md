@@ -49,14 +49,17 @@ The entire live catalogue has been migrated, not just a sample vendor:
   compact row per exam (`{ s, v, n, c, u, t, p, d }`) so search, counts and navigation never need
   to load the full catalogue.
 - **Free demo quizzes:** every exam has a working demo quiz (up to 5 multiple-choice questions,
-  including multi-answer questions with explanations). Live practice-test content was crawled for
-  the in-stock exams; 22 invalid live questions (empty questions, fewer than 2 options, duplicate
-  option text or invalid answer keys) were dropped and those quizzes topped back up to 5 with
-  generated questions. For the 612 exams without usable live quiz content (including the 551 live
-  pages that only render a placeholder), `scripts/generated-quizzes.mjs` produces deterministic
-  5-question banks matched to the exam subject. Final result: **2,072 exams with a quiz** — 2,043
-  full 5-question quizzes and 29 partial live demos (1–4 questions), **10,291 questions** in
-  total. Exact counts live in `scripts/crawl/summary.json`.
+  including multi-answer questions with explanations). Live practice-test content was recrawled
+  with a richer parser that keeps figures, code exhibits and image choices as local WebP assets
+  under `public/quiz-images/` (609 images, ~11 MB), strips placeholder `Option A` radios and
+  repairs lettered image/text choice blocks. Unrecoverable raw questions (duplicate or
+  placeholder-only options, 0-byte images, missing exhibits) are dropped and quizzes topped back
+  up to 5; only 1 cached question was lost during image localisation. For the 613 exams without
+  usable live quiz content (including the 551 live pages that only render a placeholder),
+  `scripts/generated-quizzes.mjs` produces deterministic 5-question banks matched to the exam
+  subject. Final result: **2,072 exams with a quiz** — 2,044 full 5-question quizzes and 28
+  partial live demos (1–4 questions), **10,293 questions** in total (438 with figures, 36 with
+  image choices). Exact counts live in `scripts/crawl/summary.json`.
 - **Formerly on-demand exams:** the 733 old on-demand rows were recrawled (`crawl-all.mjs revive`).
   182 now resolve to normal live detail pages and keep their real details/prices/demo quiz; the
   remaining 551 live pages are placeholders, so they get a derived title, a fallback update date
@@ -104,10 +107,13 @@ Build-stage normalisations worth knowing:
 - `databricks-certified-data-engineer-associate` has a soft-404 detail heading on the live site;
   its name is normalised to **Databricks Certified Data Engineer Associate**.
 - Former on-demand exam names are prefixed with the vendor name when the live title omits it.
-- Live quiz questions are sanitised: questions missing text, with fewer than 2 options, duplicate
-  option keys/texts or invalid answer keys are dropped. Valid live questions stay first and are
-  topped up to 5 with generated questions; exams with no valid live questions get a complete
-  5-question generated quiz. `onDemand` is never written.
+- Live quiz questions are parsed by `scripts/quiz-html.mjs` and validated by
+  `scripts/quiz-rules.mjs`: questions with placeholder options, duplicate option text/image
+  signatures, invalid answer keys, unresolved visual/code exhibits or remote/missing images are
+  dropped, and quizzes are topped up to 5 with generated questions. Exams with no valid live
+  questions get a complete 5-question generated quiz. Quiz figures are downloaded and converted by
+  `scripts/fetch-quiz-images.mjs` (manifest in `scripts/crawl/quiz-images.json`). `onDemand` is
+  never written.
 - `stageBuild` clears `src/data/catalog/*.json` first, so removed exams never leave stale chunks
   behind.
 
@@ -202,15 +208,16 @@ $env:BASE_URL='http://127.0.0.1:4173'; npm.cmd run test:e2e
 `scripts/e2e.mjs` uses `playwright-core` with the locally installed Chrome (override with
 `CHROME_PATH`). It derives expectations dynamically from the built catalogue and covers:
 
-- data integrity (vendor/exam counts, unique slugs, chunk/index consistency, quiz shapes, empty
-  vendors, price grid);
+- data integrity (vendor/exam counts, unique slugs, chunk/index consistency, quiz shapes,
+  defect/placeholder detection, localized WebP quiz figures, empty vendors, price grid);
 - Home stats, tickers, popular chips, dynamic Find Your Exam flow (Microsoft → AB-100 → modal →
   quiz), compact horizontal formats bento (3 cards in one row, highlight chips, section height
   budget), one-time home candidate reviews (4 five-star cards in a row, absent from exam pages), and
   the global **"Which exam's free quiz?"** chooser (header, hero, final CTA, footer, mobile menu,
   exam-page preselection);
 - pre-submit gating with the animated quiz CTAs, merged hero trust strip and direct **Get Full Access Now** sidebar shortcut (Bundle preselected in cart),
-  quiz pass/fail/retake, multi-answer quizzes, review explanations;
+  quiz pass/fail/retake, multi-answer quizzes, review explanations, loaded figure/option images
+  (Databricks ML Professional) and pre-wrap multi-line code choices (Nokia 4A0-C03);
 - cart formats, quantity, persistence, coupon, demo checkout and order confirmation;
 - search routing, All Vendors, Microsoft isolation (53 cards, all Microsoft-owned, no Databricks
   vendor exams, no card pricing, no price sort), vendor search/sort, empty vendors, partial demo
@@ -261,10 +268,15 @@ src/
   styles.css              base styles + stylesheet imports
   styles/info.css         info pages, contact form, account styles
   styles/catalog.css      catalogue/quiz/unlock styles
+public/
+  quiz-images/            localized WebP quiz figures and image choices
 scripts/
   crawl-all.mjs           resumable vendor → details → quizzes → revive → build crawler
   generated-quizzes.mjs   deterministic subject-based fallback MCQ banks
-  crawl/                  crawl checkpoints and logs
+  quiz-html.mjs           raw question HTML → structured stem/options/images parser
+  quiz-rules.mjs          shared quiz validation and defect detector
+  fetch-quiz-images.mjs   downloads and converts remote quiz images to local WebP
+  crawl/                  crawl checkpoints, image manifest and logs
   e2e.mjs                 browser end-to-end checks
   shots.mjs               desktop/mobile screenshots
   smoke.mjs               quick ad-hoc smoke checks
@@ -283,5 +295,5 @@ scripts/
 - Checkout, the `NEWYEAR2027` discount, the contact form and the account area are design previews —
   no payment, email or account requests are sent to a backend. The contact form prepares a `mailto:`
   message and the demo account is stored only in the browser.
-- Generated fallback quizzes (612 exams fully generated, plus top-ups on 21 more) are
+- Generated fallback quizzes (613 exams fully generated, plus top-ups on 60 exams) are
   deterministic study questions based on the exam's subject; they are not official exam content.

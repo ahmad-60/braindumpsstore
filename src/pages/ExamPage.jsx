@@ -40,6 +40,10 @@ import { useExam } from '../data/useExam.js';
 
 const PASS_PERCENT = 70;
 const QUIZ_LENGTH = 5;
+const BASE_PATH = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+const quizAsset = (src) => `${BASE_PATH}${String(src || '').replace(/^\/+/, '')}`;
 
 function fillTemplate(text, exam) {
   return text
@@ -336,6 +340,19 @@ function ExamQuiz({ exam, onSubmittedChange, onUnlockRequest, unlockRevealed = f
                   {question.question.map((paragraph, pIndex) => (
                     <p key={pIndex}>{paragraph}</p>
                   ))}
+                  {question.images?.length ? (
+                    <div className="quiz-figures">
+                      {question.images.map((src, imageIndex) => (
+                        <figure className="quiz-figure" key={src}>
+                          <img
+                            src={quizAsset(src)}
+                            alt={`Question ${index + 1} figure ${imageIndex + 1}`}
+                            loading="lazy"
+                          />
+                        </figure>
+                      ))}
+                    </div>
+                  ) : null}
                 </div>
 
                 <div className="review-options">
@@ -346,7 +363,17 @@ function ExamQuiz({ exam, onSubmittedChange, onUnlockRequest, unlockRevealed = f
                     return (
                       <div className={`review-option ${stateClass}`} key={option.key}>
                         <span className="ro-key">{option.key}</span>
-                        <span className="ro-text">{option.text}</span>
+                        <span className="ro-text">
+                          {option.text}
+                          {option.image ? (
+                            <img
+                              className="ro-image"
+                              src={quizAsset(option.image)}
+                              alt={`Option ${option.key}`}
+                              loading="lazy"
+                            />
+                          ) : null}
+                        </span>
                         {isCorrect ? (
                           <span className="ro-tag">
                             <Check size={13} /> Correct answer
@@ -466,6 +493,18 @@ function ExamQuiz({ exam, onSubmittedChange, onUnlockRequest, unlockRevealed = f
           {current.question.map((paragraph, index) => (
             <p key={index}>{paragraph}</p>
           ))}
+          {current.images?.length ? (
+            <div className="quiz-figures">
+              {current.images.map((src, imageIndex) => (
+                <figure className="quiz-figure" key={src}>
+                  <img
+                    src={quizAsset(src)}
+                    alt={`Question ${step + 1} figure ${imageIndex + 1}`}
+                  />
+                </figure>
+              ))}
+            </div>
+          ) : null}
         </div>
 
         <div
@@ -485,7 +524,16 @@ function ExamQuiz({ exam, onSubmittedChange, onUnlockRequest, unlockRevealed = f
                 onClick={() => choose(option.key)}
               >
                 <span className="quiz-option-key">{option.key}</span>
-                <span className="quiz-option-text">{option.text}</span>
+                <span className="quiz-option-text">
+                  {option.text}
+                  {option.image ? (
+                    <img
+                      className="quiz-option-image"
+                      src={quizAsset(option.image)}
+                      alt={`Option ${option.key}`}
+                    />
+                  ) : null}
+                </span>
                 <span className="quiz-option-mark" aria-hidden="true">
                   {isMulti ? (
                     <span className={`quiz-check-box ${active ? 'checked' : ''}`}>
