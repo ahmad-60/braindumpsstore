@@ -41,9 +41,11 @@ function FreeQuizPickerModal({ open, onClose }) {
   const [quizLength, setQuizLength] = useState(null);
 
   // When opened from an exam page, start on that exam; otherwise ask the
-  // visitor to pick a vendor and an exam first.
-  useEffect(() => {
-    if (!open) return;
+  // visitor to pick a vendor and an exam first. Adjusting during render (rather
+  // than in an effect) avoids a first-frame flash of the empty selects.
+  const [pickerSource, setPickerSource] = useState({ open: false, pathname: location.pathname });
+  if (open !== pickerSource.open || (open && location.pathname !== pickerSource.pathname)) {
+    setPickerSource({ open, pathname: location.pathname });
     const match = location.pathname.match(/^\/exam\/([^/]+)\/?$/);
     const current = match ? getExamBySlug(decodeURIComponent(match[1])) : null;
     if (current && current.hasQuiz) {
@@ -53,7 +55,7 @@ function FreeQuizPickerModal({ open, onClose }) {
       setVendorSlug('');
       setExamSlug('');
     }
-  }, [open, location.pathname]);
+  }
 
   const selectedVendor = QUIZ_VENDORS.find((vendor) => vendor.slug === vendorSlug) || null;
   const vendorExams = selectedVendor?.exams || [];

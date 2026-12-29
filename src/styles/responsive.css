@@ -156,7 +156,15 @@
   .exam-hero-sub { font-size: 0.88rem; }
   .exam-hero-actions { flex-direction: column; align-items: stretch; }
   .exam-hero-actions .btn { width: 100%; }
-  .exam-hero-meta { gap: 8px 14px; padding-top: 15px; font-size: 0.78rem; }
+  .exam-hero-proof { margin-top: 18px; padding: 12px 12px 11px; border-radius: 16px; }
+  .exam-hero-trust { gap: 9px; margin-bottom: 10px; padding-bottom: 11px; }
+  .exam-trust-item { flex-direction: column; align-items: flex-start; gap: 5px; padding-left: 9px; }
+  .exam-trust-item:first-child { padding-left: 0; }
+  .exam-trust-icon { width: 27px; height: 27px; border-radius: 8px; }
+  .exam-trust-icon svg { width: 15px; height: 15px; }
+  .exam-trust-copy strong { font-size: 1.04rem; }
+  .exam-trust-copy span { font-size: 0.65rem; line-height: 1.32; }
+  .exam-hero-meta { gap: 7px 12px; font-size: 0.75rem; }
   .exam-main { gap: 16px; }
   .demo-callout { flex-wrap: wrap; gap: 13px; padding: 16px; border-radius: 18px; }
   .demo-callout > .btn { width: 100%; }
@@ -241,4 +249,8 @@
   .cart-steps li:not(:last-child)::after { width: 10px; }
   .review-top { flex-wrap: wrap; }
   .quiz-option-mark { display: none; }
+  .exam-trust-item { padding-left: 7px; }
+  .exam-trust-icon { display: none; }
+  .exam-trust-copy strong { font-size: 1rem; }
+  .exam-trust-copy span { font-size: 0.64rem; }
 }

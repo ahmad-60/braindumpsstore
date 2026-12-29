@@ -240,6 +240,39 @@ const shot = (page, name, fullPage = true) =>
   page.screenshot({ path: path.join(OUT, name), fullPage });
 const pageText = (page) => text(page.locator('body'));
 
+async function examTrustSnapshot(page) {
+  const proofVisible = await page.locator('.exam-hero .exam-hero-proof').isVisible();
+  const items = page.locator('.exam-hero-trust .exam-trust-item');
+  const snapshot = {
+    proofVisible,
+    count: await items.count(),
+    strongs: (await page.locator('.exam-hero-trust .exam-trust-copy strong').allInnerTexts()).map((t) =>
+      t.trim()
+    ),
+    texts: (await items.allInnerTexts()).map((t) => t.replace(/\s+/g, ' ').trim()),
+  };
+  const pct = /^(\d{2,3}(?:\.\d)?)%$/;
+  const [match, passed, score] = snapshot.strongs;
+  const matchPct = pct.exec(match || '');
+  const scorePct = pct.exec(score || '');
+  const passedNum = Number((passed || '').replace(/,/g, ''));
+  snapshot.valid =
+    proofVisible &&
+    snapshot.count === 3 &&
+    Boolean(matchPct && scorePct) &&
+    Number(matchPct?.[1]) >= 90 &&
+    Number(matchPct?.[1]) <= 100 &&
+    Number(scorePct?.[1]) >= 90 &&
+    Number(scorePct?.[1]) <= 100 &&
+    Number.isFinite(passedNum) &&
+    passedNum >= 800 &&
+    passedNum <= 5000 &&
+    /students found/i.test(snapshot.texts[0] || '') &&
+    /students passed/i.test(snapshot.texts[1] || '') &&
+    /average score/i.test(snapshot.texts[2] || '');
+  return snapshot;
+}
+
 const context = await browser.newContext({ viewport: { width: 1366, height: 900 } });
 const page = await context.newPage();
 attach(page);
@@ -560,13 +593,39 @@ check(
   'AB-100 page has exam-specific title',
   (await page.title()).startsWith(`${ab.fullName} Practice Questions & Free Quiz`)
 );
+const abTrust = await examTrustSnapshot(page);
+check(
+  'AB-100 hero merges the 3 trust statistics into a compact proof strip',
+  abTrust.valid,
+  JSON.stringify(abTrust)
+);
 
 /* ====================== 2. Exam page: pre-submit gating ==================== */
 
 console.log('\n--- 2. Exam page pre-submit gating (AB-100) ---');
+const heroCta = page.locator('.exam-hero-actions .cta-animated');
 check(
   'Hero CTA is "Start Free 5-Question Quiz"',
   (await text(page.locator('.exam-hero-actions button'))).toLowerCase().includes('start free 5-question quiz')
+);
+const heroCtaIdle = await heroCta.evaluate((el) => ({
+  anim: getComputedStyle(el).animationName,
+  after: getComputedStyle(el, '::after').animationName,
+}));
+await heroCta.hover();
+await page.waitForTimeout(80);
+const heroCtaHover = await heroCta.evaluate((el) => ({
+  after: getComputedStyle(el, '::after').animationName,
+  hovered: el.matches(':hover'),
+  transform: getComputedStyle(el).transform,
+}));
+check(
+  'Hero quiz CTA has animated gradient and hover shine effect',
+  heroCtaIdle.anim !== 'none' &&
+    heroCtaHover.hovered &&
+    heroCtaHover.after !== 'none' &&
+    heroCtaHover.transform !== 'none',
+  JSON.stringify({ heroCtaIdle, heroCtaHover })
 );
 check('Sidebar shows free demo card before submit', await page.locator('.exam-side .free-demo-card').isVisible());
 check(
@@ -575,11 +634,32 @@ check(
 );
 const directBundleBtn = page.locator('.exam-side .free-demo-skip-btn');
 check(
-  'Sidebar shows direct "Buy Bundle" button before submit',
+  'Sidebar shows direct "Get Full Access Now" button before submit',
   (await directBundleBtn.isVisible()) &&
-    (await text(directBundleBtn)).includes('Buy Bundle') &&
-    (await text(directBundleBtn)).includes('$99.00') &&
+    (await text(directBundleBtn)).includes('Get Full Access Now') &&
+    !(await text(directBundleBtn)).includes('Buy Bundle') &&
     (await directBundleBtn.getAttribute('href')) === '/exam/ab-100/cart?format=bundle'
+);
+const accessCss = await directBundleBtn.evaluate((el) => {
+  const style = getComputedStyle(el);
+  return {
+    anim: style.animationName,
+    before: getComputedStyle(el, '::before').animationName,
+    transition: style.transitionProperty,
+  };
+});
+check(
+  'Sidebar "Get Full Access Now" button has idle pulse, sheen and hover transition',
+  accessCss.anim !== 'none' &&
+    accessCss.before !== 'none' &&
+    /transform/.test(accessCss.transition),
+  JSON.stringify(accessCss)
+);
+await directBundleBtn.hover();
+await page.waitForTimeout(60);
+check(
+  'Sidebar "Get Full Access Now" button responds to hover',
+  await directBundleBtn.evaluate((el) => el.matches(':hover'))
 );
 const preSubmitUnlock = await page
   .locator('a, button')
@@ -743,8 +823,9 @@ check('Retake returns to Q1', (await text(page.locator('.quiz-qnum'))) === 'Q1')
 check('Retake clears previous selections', (await page.locator('.quiz-option.selected').count()) === 0);
 check('Retake re-locks the sidebar (free demo card back)', await page.locator('.exam-side .free-demo-card').isVisible());
 check(
-  'Retake hides the unlock card and keeps direct Buy Bundle link',
+  'Retake hides the unlock card and keeps direct Get Full Access Now link',
   (await page.locator('.exam-side #unlock').count()) === 0 &&
+    (await text(page.locator('.exam-side .free-demo-skip-btn'))).includes('Get Full Access Now') &&
     (await page.locator('.exam-side .free-demo-skip-btn').getAttribute('href')) === '/exam/ab-100/cart?format=bundle'
 );
 
@@ -993,12 +1074,15 @@ if (ciscoDemoRow) {
   await page.locator('.quiz-options .quiz-option').first().waitFor();
   check('Cisco Free Quiz card link opens its exam quiz', (await text(page.locator('.exam-hero h1'))) === ciscoExam.fullName);
   check(
-    'Cisco exam page sidebar shows free demo card + direct Buy Bundle link before quiz',
+    'Cisco exam page sidebar shows free demo card + direct Get Full Access Now link before quiz',
     (await page.locator('.exam-side .free-demo-card').isVisible()) &&
       (await page.locator('.exam-side #unlock').count()) === 0 &&
+      (await text(page.locator('.exam-side .free-demo-skip-btn'))).includes('Get Full Access Now') &&
       (await page.locator('.exam-side .free-demo-skip-btn').getAttribute('href')) ===
         `/exam/${ciscoDemoRow.s}/cart?format=bundle`
   );
+  const ciscoTrust = await examTrustSnapshot(page);
+  check('Cisco exam hero shows the 3 merged trust statistics', ciscoTrust.valid, JSON.stringify(ciscoTrust.strongs));
 }
 
 /* ======== 10. Formerly on-demand exams are normal products + empty vendors ======== */
@@ -1022,12 +1106,25 @@ check(
   (await text(page.locator('.exam-hero-actions button'))).toLowerCase().includes('start free 5-question quiz')
 );
 check(
-  'Former placeholder exam sidebar shows free demo card + direct Buy Bundle link',
+  'Former placeholder exam sidebar shows free demo card + direct Get Full Access Now link',
   (await page.locator('.exam-side .free-demo-card').isVisible()) &&
     (await page.locator('.exam-side #unlock').count()) === 0 &&
-    (await text(page.locator('.exam-side .free-demo-skip-btn'))).includes('$99.00') &&
+    (await text(page.locator('.exam-side .free-demo-skip-btn'))).includes('Get Full Access Now') &&
+    !/Buy Bundle/i.test(await text(page.locator('.exam-side .free-demo-skip-btn'))) &&
     (await page.locator('.exam-side .free-demo-skip-btn').getAttribute('href')) ===
       `/exam/${placeholderExam.slug}/cart?format=bundle`
+);
+const placeholderTrust = await examTrustSnapshot(page);
+check(
+  'Generated-quiz exam hero shows 3 valid merged trust statistics',
+  placeholderTrust.valid,
+  JSON.stringify(placeholderTrust.strongs)
+);
+check(
+  'Hero quiz CTA is animated on generated-quiz exam',
+  (await page
+    .locator('.exam-hero-actions .cta-animated')
+    .evaluate((el) => getComputedStyle(el).animationName)) !== 'none'
 );
 check(
   'Generated quiz renders 5 questions with valid answer options',
@@ -1113,8 +1210,15 @@ check(
 );
 check(
   'Former on-demand Databricks exam sidebar links directly to bundle cart',
-  (await page.locator('.exam-side .free-demo-skip-btn').getAttribute('href')) ===
-    `/exam/${revivedExam.slug}/cart?format=bundle`
+  (await text(page.locator('.exam-side .free-demo-skip-btn'))).includes('Get Full Access Now') &&
+    (await page.locator('.exam-side .free-demo-skip-btn').getAttribute('href')) ===
+      `/exam/${revivedExam.slug}/cart?format=bundle`
+);
+const revivedTrust = await examTrustSnapshot(page);
+check(
+  'Revived Databricks exam hero shows 3 valid merged trust statistics',
+  revivedTrust.valid,
+  JSON.stringify(revivedTrust.strongs)
 );
 await page.goto(`${BASE}/exam/${revivedExam.slug}/cart`, { waitUntil: 'networkidle' });
 await page.locator('.cart-heading h1').waitFor();
@@ -1157,10 +1261,17 @@ if (partialExam) {
     (await text(page.locator('.demo-callout'))).toLowerCase().includes(`${qn} real exam question`)
   );
   check(
-    'Partial quiz keeps unlock card hidden and shows direct Buy Bundle link',
+    'Partial quiz keeps unlock card hidden and shows direct Get Full Access Now link',
     (await page.locator('.exam-side #unlock').count()) === 0 &&
+      (await text(page.locator('.exam-side .free-demo-skip-btn'))).includes('Get Full Access Now') &&
       (await page.locator('.exam-side .free-demo-skip-btn').getAttribute('href')) ===
         `/exam/${partialExam.slug}/cart?format=bundle`
+  );
+  const partialTrust = await examTrustSnapshot(page);
+  check(
+    'Partial demo exam hero shows 3 valid merged trust statistics',
+    partialTrust.valid,
+    JSON.stringify(partialTrust.strongs)
   );
 }
 
@@ -1183,6 +1294,15 @@ check('Reviews are personalised with the current exam name', reviewText.includes
 check('Exam feature grid renders', (await page.locator('.feature-card').count()) >= 4);
 await page.locator('.main-nav button').filter({ hasText: 'Free Quiz' }).click();
 await page.locator('.modal-card').waitFor();
+await page
+  .waitForFunction(
+    () => {
+      const selects = document.querySelectorAll('.quiz-picker-form select');
+      return selects.length >= 2 && selects[0].value === 'microsoft' && selects[1].value === 'ab-100';
+    },
+    { timeout: 2500 }
+  )
+  .catch(() => {});
 check(
   'Header Free Quiz preselects the current exam in the chooser and starts its quiz',
   (await page.locator('.quiz-picker-form select').nth(0).inputValue()) === 'microsoft' &&
@@ -1195,12 +1315,12 @@ check('Header cart link points at AB-100 cart when cart is empty', (await page.l
 check('Footer lists updated exam dumps with real links', (await page.locator('.footer-updates a[href^="/exam/"]').count()) === 5);
 await shot(page, '01-exam-start.png', false);
 
-// Direct Buy Bundle shortcut from Exam Info sidebar -> Cart with Bundle preselected
+// Direct Get Full Access Now shortcut from Exam Info sidebar -> Cart with Bundle preselected
 await page.locator('.exam-side .free-demo-skip-btn').click();
 await page.waitForURL('**/exam/ab-100/cart?format=bundle');
 await page.locator('.cart-heading h1').waitFor();
 check(
-  'Direct "Buy Bundle" button opens Cart with Bundle preselected',
+  'Direct "Get Full Access Now" button opens Cart with Bundle preselected',
   (await text(page.locator('.format-option.selected'))).includes('Bundle (PDF') &&
     (await text(page.locator('.cart-add-btn'))).includes(`$${prices.bundle.toFixed(2)}`)
 );
@@ -1274,9 +1394,23 @@ await mpage.goto(`${BASE}/exam/ab-100`, { waitUntil: 'networkidle' });
 await mpage.locator('.quiz-options .quiz-option').first().waitFor();
 check('Mobile quiz option visible', await mpage.locator('.quiz-options .quiz-option').first().isVisible());
 check(
-  'Mobile quiz page keeps unlock card hidden and shows direct Buy Bundle link',
+  'Mobile quiz page keeps unlock card hidden and shows direct Get Full Access Now link',
   (await mpage.locator('.exam-side #unlock').count()) === 0 &&
-    (await mpage.locator('.exam-side .free-demo-skip-btn').getAttribute('href')) === '/exam/ab-100/cart?format=bundle'
+    (await text(mpage.locator('.exam-side .free-demo-skip-btn'))).includes('Get Full Access Now') &&
+    (await mpage.locator('.exam-side .free-demo-skip-btn').getAttribute('href')) ===
+      '/exam/ab-100/cart?format=bundle'
+);
+const mobileTrust = await examTrustSnapshot(mpage);
+check(
+  'Mobile exam hero shows 3 valid merged trust statistics',
+  mobileTrust.valid,
+  JSON.stringify(mobileTrust.strongs)
+);
+const mobileCta = mpage.locator('.exam-hero-actions .cta-animated');
+check(
+  'Mobile hero quiz CTA keeps its hover animation styles',
+  (await mobileCta.evaluate((el) => getComputedStyle(el).animationName)) !== 'none' &&
+    (await mobileCta.evaluate((el) => getComputedStyle(el).overflow)) === 'hidden'
 );
 await shot(mpage, '11-mobile-exam.png');
 await mobile.close();

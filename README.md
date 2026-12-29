@@ -23,7 +23,7 @@ quiz on every exam.
 | Home | `/` | Hero + dynamic **Find Your Exam** form (vendor → exam → free demo modal), live catalogue stats, New Releases / Recent Updates tickers, popular certifications, study formats, value cards, testimonials, final CTA |
 | All Vendors | `/vendors` | All 242 vendors from the live catalogue, vendor search, exam-title search results (`?search=`), A–Z sorting |
 | Vendor | `/vendor/:vendorSlug` | Vendor-specific hero and stats, every exam that belongs to that vendor (with **View Exam Info** and **Start Free Quiz** actions, no card pricing), in-page search + sort, empty-vendor state |
-| Exam Info | `/exam/:examSlug` | Exam hero, free demo quiz (5 questions wherever possible; partial live demos and generated fallbacks show their real count), answer review with explanations, feature grid, reviews, related exams. Quiz unlock card stays hidden until engagement, with a direct **Buy Bundle** sidebar shortcut to skip straight to cart |
+| Exam Info | `/exam/:examSlug` | Exam hero with a merged compact proof strip (3 trust statistics + meta row), animated **Start Free N-Question Quiz** CTA, free demo quiz (5 questions wherever possible; partial live demos and generated fallbacks show their real count), answer review with explanations, feature grid, reviews, related exams. Quiz unlock card stays hidden until engagement, with a direct **Get Full Access Now** sidebar shortcut to skip straight to cart |
 | Add to Cart / Product | `/exam/:examSlug/cart` | Separate product page: PDF ($59), Web ($69), Desktop ($75) or Bundle ($99, preselected via `?format=bundle`), quantity, live order summary, coupon `NEWYEAR2027`, demo checkout modal, order confirmation |
 | 404 | `*` | Friendly fallback with links back into the flow |
 
@@ -120,10 +120,16 @@ The rebuild deliberately avoids pushing a paid product before the visitor engage
 
 1. **Global Free Quiz chooser:** clicking **Free Quiz** in the header, **Try a free quiz** / **Start a Free Quiz** on the home page, or **Free Demo Quiz** in the mobile menu / footer opens the **"Which exam's free quiz?"** picker (Vendor → Exam) rather than jumping straight to one hardcoded exam.
 2. **Pre-submit (all exams):** the hero CTA is **Start Free N-Question Quiz**, where N is the
-   real number of demo questions (5 for full and generated quizzes; fewer for partial live demos).
-   The sidebar shows a neutral "free demo" card (no **Unlock More Practice Questions** unlock card
-   yet) plus a secondary **Buy Bundle — $99.00** button linking directly to
-   `/exam/:examSlug/cart?format=bundle` for visitors who want to skip the MCQs.
+   real number of demo questions (5 for full and generated quizzes; fewer for partial live demos),
+   with a soft animated gradient and a shine sweep on hover. Inside the same hero, a compact glass
+   proof strip merges three per-exam trust statistics (students who found the real exam almost the
+   same, students who passed after prep, average score at the testing centre) with the existing
+   question-count/updated/formats/updates meta row. The sidebar shows a neutral "free demo" card
+   (no **Unlock More Practice Questions** unlock card yet) plus a secondary **Get Full Access Now**
+   button with a subtle idle pulse/sheen and hover fill, linking directly to
+   `/exam/:examSlug/cart?format=bundle` for visitors who want to skip the MCQs. The trust figures
+   are illustrative demo values derived deterministically from each exam's slug (not live survey
+   data).
 3. **Quiz:** N questions (up to 5; 1–4 for partial live demos), single-answer radio buttons or
    "Select all that apply" checkboxes, progress dots, validation for unanswered questions, an
    instant score ring, pass/fail badge and per-question review (correct answer, your answer,
@@ -174,14 +180,14 @@ $env:BASE_URL='http://127.0.0.1:4173'; npm.cmd run test:e2e
 - Home stats, tickers, popular chips, dynamic Find Your Exam flow (Microsoft → AB-100 → modal →
   quiz), and the global **"Which exam's free quiz?"** chooser (header, hero, final CTA, footer,
   mobile menu, exam-page preselection);
-- pre-submit gating with the direct **Buy Bundle** sidebar shortcut (Bundle preselected in cart),
+- pre-submit gating with the animated quiz CTAs, merged hero trust strip and direct **Get Full Access Now** sidebar shortcut (Bundle preselected in cart),
   quiz pass/fail/retake, multi-answer quizzes, review explanations;
 - cart formats, quantity, persistence, coupon, demo checkout and order confirmation;
 - search routing, All Vendors, Microsoft isolation (53 cards, all Microsoft-owned, no Databricks
   vendor exams, no card pricing, no price sort), vendor search/sort, empty vendors, partial demo
   counts, 404s;
 - normal-product treatment for old on-demand exams: a placeholder-served exam (`h11-831`) with a
-  generated 5-question quiz (complete quiz, score, review, paywall CTA, buy bundle, 4-format cart)
+  generated 5-question quiz (complete quiz, score, review, paywall CTA, Get Full Access Now, 4-format cart)
   and a revived live-detail exam (`databricks-machine-learning-professional`), with zero on-demand
   UI, notify forms or special cart states;
 - mobile menu, quiz visibility and horizontal-overflow checks across key routes.
