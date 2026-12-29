@@ -12,17 +12,24 @@ import {
 } from 'lucide-react';
 import Logo from './Logo.jsx';
 import { useFreeQuizPicker } from './FreeQuizPicker.jsx';
+import { useAuth } from '../context/AuthContext.jsx';
 import { useCart } from '../context/CartContext.jsx';
 import { PROMO, TOP_VENDOR_LINKS } from '../data/siteData.js';
 import { resolveSearchTarget } from '../data/index.js';
+
+const navClass = ({ isActive }) => (isActive ? 'nav-link active' : 'nav-link');
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [query, setQuery] = useState('');
   const navigate = useNavigate();
   const openQuizPicker = useFreeQuizPicker();
+  const { user } = useAuth();
   const { count, lastExamSlug } = useCart();
   const cartPath = `/exam/${lastExamSlug}/cart`;
+  const firstName = user?.name?.split(/\s+/)[0] || '';
+  const accountLabel = user ? `Hi, ${firstName}` : 'Sign in / Register';
+  const mobileAccountLabel = user ? `Hi, ${firstName} — My Account` : 'Sign in / Register';
 
   const onSearch = (event) => {
     event.preventDefault();
@@ -80,10 +87,10 @@ export default function Header() {
           <Logo onClick={closeMenu} />
 
           <nav className="main-nav" aria-label="Main navigation">
-            <NavLink to="/" end className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}>
+            <NavLink to="/" end className={navClass}>
               Home
             </NavLink>
-            <NavLink to="/vendors" className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}>
+            <NavLink to="/vendors" className={navClass}>
               All Vendors
             </NavLink>
             <button
@@ -93,22 +100,12 @@ export default function Header() {
             >
               <BookOpen size={15} /> Free Quiz
             </button>
-            <a
-              className="nav-link"
-              href="https://www.braindumpsstore.com/faqs"
-              target="_blank"
-              rel="noreferrer"
-            >
+            <NavLink to="/faqs" className={navClass}>
               FAQs
-            </a>
-            <a
-              className="nav-link"
-              href="https://www.braindumpsstore.com/contact"
-              target="_blank"
-              rel="noreferrer"
-            >
+            </NavLink>
+            <NavLink to="/contact" className={navClass}>
               Contact Us
-            </a>
+            </NavLink>
           </nav>
 
           <div className="header-actions">
@@ -117,15 +114,14 @@ export default function Header() {
               <span className="cart-label">My Cart</span>
               <span className="cart-count">{count}</span>
             </Link>
-            <a
-              className="signin-link"
-              href="https://www.braindumpsstore.com/register"
-              target="_blank"
-              rel="noreferrer"
+            <Link
+              to="/register"
+              className={`signin-link${user ? ' is-user' : ''}`}
+              aria-label={user ? `My account, signed in as ${user.name}` : 'Sign in or register'}
             >
               <UserRound size={16} />
-              <span>Sign in / Register</span>
-            </a>
+              <span>{accountLabel}</span>
+            </Link>
             <button
               type="button"
               className="menu-toggle"
@@ -156,14 +152,23 @@ export default function Header() {
               >
                 Free Demo Quiz <ChevronRight size={16} />
               </button>
-              <a href="https://www.braindumpsstore.com/faqs" target="_blank" rel="noreferrer">
+              <Link to="/faqs" onClick={closeMenu}>
                 FAQs <ChevronRight size={16} />
-              </a>
-              <a href="https://www.braindumpsstore.com/contact" target="_blank" rel="noreferrer">
+              </Link>
+              <Link to="/contact" onClick={closeMenu}>
                 Contact Us <ChevronRight size={16} />
-              </a>
+              </Link>
+              <Link to="/register" onClick={closeMenu} className="mobile-account-link">
+                <span>
+                  <UserRound size={16} /> {mobileAccountLabel}
+                </span>
+                <ChevronRight size={16} />
+              </Link>
               <Link to={cartPath} onClick={closeMenu} className="mobile-cart-link">
-                <ShoppingCart size={16} /> My Cart ({count})
+                <span>
+                  <ShoppingCart size={16} /> My Cart ({count})
+                </span>
+                <ChevronRight size={16} />
               </Link>
             </nav>
           </div>

@@ -38,6 +38,18 @@
 
   .cart-layout { grid-template-columns: 1fr; }
   .cart-side { position: static; }
+
+  .info-hero { grid-template-columns: 1fr; gap: 24px; padding: 36px 32px; }
+  .info-hero-aside { max-width: 640px; }
+  .about-story { grid-template-columns: 1fr; }
+  .about-pillar-grid,
+  .about-format-grid,
+  .about-process-grid { grid-template-columns: repeat(2, 1fr); }
+  .guarantee-claim-grid { grid-template-columns: 1fr; }
+  .guarantee-promise { grid-template-columns: auto minmax(0, 1fr); }
+  .guarantee-promise-tags { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; }
+  .dmca-overview-card,
+  .dmca-process-grid { grid-template-columns: 1fr; gap: 22px; }
 }
 
 @media (max-width: 900px) {
@@ -50,6 +62,10 @@
   .cta-actions { flex-direction: row; flex-wrap: wrap; min-width: 0; }
   .vendor-exam-card { flex-direction: column; align-items: stretch; gap: 16px; }
   .vendor-exam-side { justify-content: flex-end; width: 100%; }
+
+  .contact-layout { grid-template-columns: 1fr; }
+  .auth-layout { grid-template-columns: 1fr; }
+  .dmca-checklist-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
 @media (max-width: 760px) {
@@ -232,6 +248,95 @@
   .empty-state { padding: 40px 18px; border-radius: 20px; }
   .notfound-card { padding: 48px 18px; }
 
+  .info-page { padding: 14px 0 50px; }
+  .info-section, .info-cta-section { margin-top: 32px; }
+  .info-cta-section { padding-top: 8px; }
+  .info-hero { gap: 20px; padding: 26px 20px; border-radius: 22px; }
+  .info-hero h1 { font-size: clamp(1.75rem, 7.5vw, 2.2rem); }
+  .info-hero-sub { font-size: 0.9rem; }
+  .info-hero-actions { flex-direction: column; align-items: stretch; }
+  .info-hero-actions .btn { width: 100%; white-space: normal; }
+  .hero-glass { padding: 16px; border-radius: 18px; }
+  .hero-stat strong { font-size: 1.24rem; }
+
+  .faq-board { padding: 16px 14px; border-radius: 18px; }
+  .faq-search-row { gap: 10px; }
+  .faq-search { flex-basis: 100%; }
+  .faq-search input { font-size: 0.88rem; }
+  .faq-result-count { font-size: 0.8rem; }
+  .faq-tabs {
+    flex-wrap: nowrap;
+    margin: 14px -14px 0;
+    padding: 14px 14px 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .faq-tabs::-webkit-scrollbar { display: none; }
+  .faq-tab { flex-shrink: 0; }
+  .faq-groups { gap: 24px; margin-top: 22px; }
+  .faq-group-head { flex-wrap: wrap; align-items: flex-start; gap: 10px; }
+  .faq-group-copy { flex: 1 1 200px; }
+  .faq-group-head .count-pill { margin-left: 54px; }
+  .faq-q { gap: 10px; padding: 14px 13px; }
+  .faq-q-text { font-size: 0.9rem; }
+  .faq-q-badge, .faq-a-badge { width: 26px; height: 26px; }
+  .faq-a { gap: 10px; padding: 0 13px 15px; }
+  .faq-a-body p { font-size: 0.87rem; }
+
+  .about-story { margin-top: 16px; gap: 14px; }
+  .about-story-copy { padding: 24px 20px; border-radius: 20px; }
+  .about-story-copy h2 { font-size: 1.4rem; }
+  .about-commit-card { padding: 24px 20px 22px; border-radius: 20px; }
+  .about-section { margin-top: 32px; }
+  .about-section-head { margin-bottom: 20px; }
+  .about-pillar-grid,
+  .about-format-grid,
+  .about-process-grid,
+  .about-resource-grid { grid-template-columns: 1fr; gap: 12px; }
+  .about-formats-panel { padding: 20px 16px; border-radius: 20px; }
+  .about-formats-panel .section-head { margin-bottom: 18px; }
+  .about-format-card { padding: 18px 16px 15px; }
+
+  .guarantee-promise { grid-template-columns: 1fr; gap: 14px; padding: 22px 18px; border-radius: 20px; }
+  .guarantee-promise-icon { width: 48px; height: 48px; border-radius: 15px; }
+  .guarantee-promise-tags { flex-direction: column; align-items: flex-start; }
+  .guarantee-steps-grid { grid-template-columns: 1fr; gap: 12px; }
+  .guarantee-step-card { padding: 18px 16px; }
+  .claim-docs-card { padding: 22px 18px; border-radius: 20px; }
+  .policy-grid { grid-template-columns: 1fr; gap: 14px; }
+  .policy-card { padding: 20px 16px; border-radius: 20px; }
+  .guarantee-legal-note { padding: 13px 14px; }
+
+  .dmca-overview-card { padding: 22px 18px; border-radius: 20px; gap: 18px; }
+  .dmca-checklist-grid { grid-template-columns: 1fr; gap: 12px; }
+  .dmca-check-card { padding: 18px 16px; }
+  .dmca-process-grid { gap: 18px; }
+  .dmca-agent-panel { padding: 22px 18px; border-radius: 20px; }
+  .dmca-warning-card { gap: 12px; padding: 18px 16px; border-radius: 18px; }
+
+  .contact-layout { margin-top: 16px; gap: 14px; }
+  .contact-channels-card { padding: 20px 16px; border-radius: 20px; }
+  .contact-channel { padding: 12px; gap: 10px; }
+  .contact-form-card { padding: 20px 16px 18px; border-radius: 20px; }
+  .contact-fields { grid-template-columns: 1fr; }
+  .contact-success-meta { grid-template-columns: 1fr; gap: 10px; padding: 14px; }
+  .contact-success-actions { flex-direction: column; align-items: stretch; }
+  .contact-success-actions .btn { width: 100%; }
+
+  .auth-layout { gap: 14px; }
+  .auth-showcase { padding: 26px 20px 22px; border-radius: 22px; }
+  .auth-showcase-copy h1 { font-size: clamp(1.75rem, 7.5vw, 2.2rem); }
+  .auth-card { padding: 22px 18px 20px; border-radius: 22px; }
+  .auth-tab { gap: 6px; padding: 10px 6px; font-size: 0.8rem; white-space: nowrap; }
+  .auth-fields-row { grid-template-columns: 1fr; }
+  .auth-welcome { align-items: flex-start; gap: 12px; }
+  .auth-avatar { width: 54px; height: 54px; border-radius: 16px; font-size: 1.1rem; }
+  .auth-quick-grid { grid-template-columns: 1fr; gap: 10px; }
+  .auth-signed-foot { flex-direction: column; align-items: stretch; }
+  .auth-signed-foot .btn { width: 100%; }
+  .auth-help-strip { flex-direction: column; align-items: stretch; padding: 18px 16px; border-radius: 18px; }
+  .auth-help-strip .btn { width: 100%; }
+
   .site-footer { padding-top: 44px; }
   .footer-grid { grid-template-columns: 1fr; gap: 26px; padding-bottom: 32px; }
   .footer-bottom { flex-direction: column; align-items: flex-start; padding: 18px 0 24px; }
@@ -253,4 +358,15 @@
   .exam-trust-icon { display: none; }
   .exam-trust-copy strong { font-size: 1rem; }
   .exam-trust-copy span { font-size: 0.64rem; }
+
+  .info-hero { padding: 24px 16px; }
+  .hero-stat-grid { gap: 8px; }
+  .hero-stat { padding: 10px 11px; }
+  .hero-stat strong { font-size: 1.16rem; }
+  .faq-tab { padding: 8px 11px; font-size: 0.78rem; }
+  .guarantee-seal { align-items: flex-start; }
+  .guarantee-seal-icon { width: 46px; height: 46px; border-radius: 14px; }
+  .dmca-step { gap: 11px; }
+  .dmca-step:not(:last-child)::before { left: 15px; }
+  .dmca-step-number { width: 32px; height: 32px; }
 }

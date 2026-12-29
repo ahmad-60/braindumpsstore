@@ -4,8 +4,14 @@ import Footer from './components/Footer.jsx';
 import { FreeQuizPickerProvider } from './components/FreeQuizPicker.jsx';
 import Header from './components/Header.jsx';
 import ScrollManager from './components/ScrollManager.jsx';
+import AboutPage from './pages/AboutPage.jsx';
+import AccountPage from './pages/AccountPage.jsx';
 import CartPage from './pages/CartPage.jsx';
+import ContactPage from './pages/ContactPage.jsx';
+import DmcaPage from './pages/DmcaPage.jsx';
 import ExamPage from './pages/ExamPage.jsx';
+import FaqPage from './pages/FaqPage.jsx';
+import GuaranteePage from './pages/GuaranteePage.jsx';
 import HomePage from './pages/HomePage.jsx';
 import NotFoundPage from './pages/NotFoundPage.jsx';
 import VendorPage from './pages/VendorPage.jsx';
@@ -19,8 +25,21 @@ import {
 
 const DEFAULT_TITLE = 'BrainDumpsStore — Try Free Demo Before Purchase | Exam Dumps & Practice Tests';
 
+const STATIC_TITLES = [
+  [/^\/faqs?\/?$/, 'FAQs — Help Center & Support Answers | BrainDumpsStore'],
+  [/^\/about(?:-us)?\/?$/, 'About Us — Exam Prep Experts Since 2012 | BrainDumpsStore'],
+  [/^\/(?:guarantee|refund-policy)\/?$/, 'Guarantee & Refund Policy | BrainDumpsStore'],
+  [/^\/dmca\/?$/, 'DMCA & Copyright Policy | BrainDumpsStore'],
+  [/^\/contact(?:-us)?\/?$/, 'Contact Us — 24/7 Support | BrainDumpsStore'],
+  [/^\/(?:register|login|signup)\/?$/, 'Sign In or Create Account | BrainDumpsStore'],
+];
+
 function titleForPath(pathname) {
   if (/^\/$/.test(pathname)) return DEFAULT_TITLE;
+
+  const staticTitle = STATIC_TITLES.find(([pattern]) => pattern.test(pathname));
+  if (staticTitle) return staticTitle[1];
+
   if (/^\/vendors\/?$/.test(pathname)) {
     return `All Vendors — ${TOTAL_VENDORS} Certification Vendors | BrainDumpsStore`;
   }
@@ -74,6 +93,18 @@ export default function App() {
             <Route path="/vendor/:vendorSlug" element={<VendorPage />} />
             <Route path="/exam/:examSlug" element={<ExamPage />} />
             <Route path="/exam/:examSlug/cart" element={<CartPage />} />
+            <Route path="/faqs" element={<FaqPage />} />
+            <Route path="/faq" element={<FaqPage />} />
+            <Route path="/about-us" element={<AboutPage />} />
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="/guarantee" element={<GuaranteePage />} />
+            <Route path="/refund-policy" element={<GuaranteePage />} />
+            <Route path="/dmca" element={<DmcaPage />} />
+            <Route path="/contact" element={<ContactPage />} />
+            <Route path="/contact-us" element={<ContactPage />} />
+            <Route path="/register" element={<AccountPage />} />
+            <Route path="/login" element={<AccountPage />} />
+            <Route path="/signup" element={<AccountPage />} />
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </main>

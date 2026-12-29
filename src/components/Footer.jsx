@@ -64,9 +64,9 @@ export default function Footer() {
             </p>
             <p className="footer-support">
               <strong>Support:</strong>{' '}
-              <a href="https://www.braindumpsstore.com/contact" target="_blank" rel="noreferrer">
+              <Link to="/contact">
                 <Mail size={14} /> Contact now
-              </a>
+              </Link>
             </p>
             <p>{FOOTER.supportText}</p>
           </div>

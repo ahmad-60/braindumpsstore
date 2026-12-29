@@ -340,10 +340,10 @@ export const EXAM_FEATURE_SECTIONS = [
 export const FOOTER = {
   usefulLinks: [
     { label: 'ALL PRODUCTS', to: '/vendors' },
-    { label: 'FREQUENTLY ASKED QUESTIONS', href: 'https://www.braindumpsstore.com/faqs' },
-    { label: 'GUARANTEE & REFUND POLICY', href: 'https://www.braindumpsstore.com/guarantee' },
-    { label: 'ABOUT US', href: 'https://www.braindumpsstore.com/about-us' },
-    { label: 'DMCA', href: 'https://www.braindumpsstore.com/dmca' },
+    { label: 'FREQUENTLY ASKED QUESTIONS', to: '/faqs' },
+    { label: 'GUARANTEE & REFUND POLICY', to: '/guarantee' },
+    { label: 'ABOUT US', to: '/about-us' },
+    { label: 'DMCA', to: '/dmca' },
   ],
   workingTime: '(GMT 0:00-15:00) From Monday to Saturday',
   supportText:

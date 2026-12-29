@@ -1337,6 +1337,407 @@ await page.goto(`${BASE}/totally-random-route`, { waitUntil: 'networkidle' });
 check('Unknown route shows 404 page', (await text(page.locator('.empty-state h1'))).includes('different exam'));
 check('Unknown route has 404 title', (await page.title()) === 'Page Not Found | BrainDumpsStore');
 
+/* ================= 12b. In-app info pages & account flow ================== */
+
+console.log('\n--- In-app info pages, contact form & account ---');
+
+const oldSiteHrefs = (target) =>
+  target.evaluate(() =>
+    [...document.querySelectorAll('a[href]')]
+      .map((a) => a.getAttribute('href'))
+      .filter((href) => href.includes('www.braindumpsstore.com'))
+  );
+
+// Header / footer now route internally
+await page.goto(`${BASE}/`, { waitUntil: 'networkidle' });
+check(
+  'Header nav links FAQs, Contact Us and account internally (no old-site tabs)',
+  (await page.locator('.main-nav a').filter({ hasText: /^FAQs$/ }).getAttribute('href')) === '/faqs' &&
+    (await page.locator('.main-nav a').filter({ hasText: 'Contact Us' }).getAttribute('href')) === '/contact' &&
+    (await page.locator('.signin-link').getAttribute('href')) === '/register' &&
+    (await text(page.locator('.signin-link'))) === 'Sign in / Register' &&
+    (await page.locator('.signin-link').getAttribute('target')) === null
+);
+const footerLinkMap = await page
+  .locator('.footer-col')
+  .filter({ hasText: 'Useful Links' })
+  .locator('a')
+  .evaluateAll((els) => els.map((el) => `${el.textContent.trim()}=${el.getAttribute('href')}`));
+check(
+  'Footer useful links all point to in-app pages',
+  footerLinkMap.length === 5 &&
+    footerLinkMap.join('|') ===
+      'ALL PRODUCTS=/vendors|FREQUENTLY ASKED QUESTIONS=/faqs|GUARANTEE & REFUND POLICY=/guarantee|ABOUT US=/about-us|DMCA=/dmca',
+  footerLinkMap.join(', ')
+);
+check(
+  'Footer "Contact now" link routes to /contact',
+  (await page.locator('.footer-support a').getAttribute('href')) === '/contact' &&
+    (await page.locator('.footer-support a').getAttribute('target')) === null
+);
+check('Home has zero old-site links', (await oldSiteHrefs(page)).length === 0);
+
+await page.locator('.main-nav a').filter({ hasText: /^FAQs$/ }).click();
+await page.waitForURL('**/faqs');
+await page.locator('.faq-board').waitFor();
+check(
+  'Header FAQs opens the in-app FAQs page',
+  page.url().endsWith('/faqs') &&
+    (await page.title()) === 'FAQs — Help Center & Support Answers | BrainDumpsStore'
+);
+
+// FAQs page
+check(
+  'FAQs page renders 26 answers in 5 category groups',
+  (await page.locator('.faq-item').count()) === 26 && (await page.locator('.faq-group').count()) === 5
+);
+check(
+  'FAQs page opens the first question by default and exposes ARIA state',
+  (await page.locator('.faq-item.open').count()) === 1 &&
+    (await page.locator('.faq-q').first().getAttribute('aria-expanded')) === 'true' &&
+    (await page.locator('.faq-q').nth(1).getAttribute('aria-expanded')) === 'false'
+);
+const secondFaq = page.locator('.faq-q').nth(1);
+await secondFaq.click();
+check(
+  'FAQs accordion toggles answers on click',
+  (await secondFaq.getAttribute('aria-expanded')) === 'true' &&
+    (await page.locator('.faq-a').count()) === 2
+);
+await page.locator('.faq-tab').filter({ hasText: 'Payment & Downloads' }).click();
+check(
+  'FAQs category pill filters to 7 Payment & Downloads answers',
+  (await page.locator('.faq-item').count()) === 7 &&
+    (await page.locator('.faq-group').count()) === 1 &&
+    (await text(page.locator('.faq-group-copy h2'))) === 'Payment & Downloads'
+);
+await page.locator('.faq-search input').fill('refund');
+await page.waitForTimeout(80);
+check(
+  'FAQs search narrows within the active category and shows the empty state',
+  (await page.locator('.faq-item').count()) === 0 && (await page.locator('.faq-empty').isVisible())
+);
+await page.locator('.faq-tab').filter({ hasText: 'All topics' }).click();
+await page.waitForTimeout(80);
+check(
+  'FAQs search across all topics finds 2 refund answers, both expanded',
+  (await page.locator('.faq-item').count()) === 2 && (await page.locator('.faq-item.open').count()) === 2
+);
+await shot(page, '12-faqs-search.png');
+await page.locator('.faq-search input').fill('zzzz-no-answer');
+await page.waitForTimeout(80);
+check(
+  'FAQs no-match search shows friendly empty state with reset actions',
+  (await page.locator('.faq-empty').isVisible()) &&
+    (await page.locator('.faq-empty h2').innerText()).includes('zzzz-no-answer')
+);
+await page.locator('.faq-empty button').filter({ hasText: 'Clear search' }).click();
+check(
+  'FAQs clear search restores all 26 answers and first-open state',
+  (await page.locator('.faq-item').count()) === 26 && (await page.locator('.faq-item.open').count()) === 1
+);
+check('FAQs page has zero old-site links', (await oldSiteHrefs(page)).length === 0);
+await page.locator('.info-cta-section button').filter({ hasText: 'Start a Free Quiz' }).click();
+await page.locator('.modal-card').waitFor();
+check(
+  'FAQs CTA opens the global Free Quiz chooser',
+  (await text(page.locator('.modal-title'))) === "Which exam's free quiz?"
+);
+await page.locator('.modal-close').click();
+await page.locator('.modal-card').waitFor({ state: 'detached' });
+
+// About page
+await page.goto(`${BASE}/about-us`, { waitUntil: 'networkidle' });
+check(
+  'About page hero shows the brand story and live catalog stats',
+  (await text(page.locator('.info-hero h1'))).includes('Helping professionals pass') &&
+    (await page.title()) === 'About Us — Exam Prep Experts Since 2012 | BrainDumpsStore' &&
+    (await page.locator('.about-page .hero-stat').count()) === 4 &&
+    (await page.locator('.about-page .hero-stat strong').nth(0).innerText()) === String(vendors.length) &&
+    (await page.locator('.about-page .hero-stat strong').nth(1).innerText()) === indexRows.length.toLocaleString('en-US')
+);
+const aboutFormatPrices = await page
+  .locator('.about-format-card .about-format-price strong')
+  .allInnerTexts();
+check(
+  'About page explains 4 pillars, 4 formats with prices, 4 process steps and 3 resource links',
+  (await page.locator('.about-pillar-card').count()) === 4 &&
+    aboutFormatPrices.map((p) => p.trim()).join(',') === '$59,$75,$69,$99' &&
+    (await page.locator('.about-process-card').count()) === 4 &&
+    (await page.locator('.about-resource-card').count()) === 3 &&
+    (await page.locator('.about-resource-card[href="/faqs"]').count()) === 1 &&
+    (await page.locator('.about-resource-card[href="/guarantee"]').count()) === 1 &&
+    (await page.locator('.about-resource-card[href="/contact"]').count()) === 1
+);
+check('About page has zero old-site links', (await oldSiteHrefs(page)).length === 0);
+await page.locator('.info-hero-actions button').filter({ hasText: 'Start a Free Quiz' }).click();
+await page.locator('.modal-card').waitFor();
+check(
+  'About page Start a Free Quiz opens the global chooser and closes cleanly',
+  (await page.locator('.modal-title').innerText()) === "Which exam's free quiz?"
+);
+await page.locator('.modal-close').click();
+await page.locator('.modal-card').waitFor({ state: 'detached' });
+
+// Guarantee page
+await page.goto(`${BASE}/guarantee`, { waitUntil: 'networkidle' });
+check(
+  'Guarantee page renders promise, 4 claim steps, 4 requirements and 7 exclusions',
+  (await page.title()) === 'Guarantee & Refund Policy | BrainDumpsStore' &&
+    (await page.locator('.guarantee-promise').isVisible()) &&
+    (await page.locator('.guarantee-step-card').count()) === 4 &&
+    (await page.locator('.policy-card.is-covered .policy-list li').count()) === 4 &&
+    (await page.locator('.policy-card.is-excluded .policy-list li').count()) === 7 &&
+    (await page.locator('.claim-docs-list li').count()) === 4
+);
+check(
+  'Guarantee page claim email button targets sales@braindumpsstore.com',
+  (await page.locator('.claim-docs-card a.btn').getAttribute('href')).startsWith(
+    'mailto:sales@braindumpsstore.com'
+  ) && (await page.locator('.claim-docs-card a.btn').getAttribute('href')).includes('Refund%20Claim')
+);
+check(
+  'Guarantee page notes BrainDumpsStore reserves rights and lists policy exclusions',
+  (await text(page.locator('.guarantee-legal-note'))).includes('reserves all rights') &&
+    (await text(page.locator('.policy-card.is-excluded'))).includes('Adobe, Slack, IIBA') &&
+    (await page.locator('.guarantee-page a[href^="https://www.braindumpsstore.com"]').count()) === 0
+);
+await page.locator('.guarantee-page a[href="#claim-steps"]').click();
+check('Guarantee page anchor CTA keeps the page route', page.url().endsWith('/guarantee#claim-steps'));
+
+// DMCA page
+await page.goto(`${BASE}/dmca`, { waitUntil: 'networkidle' });
+check(
+  'DMCA page lists 6 notice requirements, 4 process steps and the designated agent email',
+  (await page.title()) === 'DMCA & Copyright Policy | BrainDumpsStore' &&
+    (await page.locator('.dmca-check-card').count()) === 6 &&
+    (await page.locator('.dmca-step').count()) === 4 &&
+    (await page.locator('.dmca-agent-email').getAttribute('href')) === 'mailto:dmca@braindumpsstore.com' &&
+    (await text(page.locator('.dmca-page'))).includes('17 U.S.C. § 512(f)') &&
+    (await page.locator('.dmca-page a[href^="https://www.braindumpsstore.com"]').count()) === 0
+);
+
+// Contact page
+await page.goto(`${BASE}/contact`, { waitUntil: 'networkidle' });
+check(
+  'Contact page lists all three support inboxes and working hours',
+  (await page.title()) === 'Contact Us — 24/7 Support | BrainDumpsStore' &&
+    (await page.locator('.contact-channel').count()) === 3 &&
+    (await page.locator('.contact-channel-email').evaluateAll((els) =>
+      els.map((el) => el.getAttribute('href')).join(',')
+    )) === 'mailto:support@braindumpsstore.com,mailto:sales@braindumpsstore.com,mailto:dmca@braindumpsstore.com' &&
+    (await text(page.locator('.contact-page'))).includes('Mon–Sat') &&
+    (await oldSiteHrefs(page)).length === 0
+);
+await page.locator('.contact-submit').click();
+await page.waitForTimeout(80);
+check(
+  'Contact empty submit shows 3 field errors + summary and focuses full name',
+  (await page.locator('.contact-form .field-error').count()) === 3 &&
+    (await text(page.locator('.contact-form .form-error'))).includes('3 fields') &&
+    (await page.evaluate(() => document.activeElement?.id)) === 'contact-name'
+);
+await page.locator('#contact-name').fill('Ayesha Khan');
+await page.locator('#contact-email').fill('not-an-email');
+await page.locator('#contact-message').fill('short');
+await page.locator('.contact-submit').click();
+await page.waitForTimeout(80);
+check(
+  'Contact form validates email format and minimum message length, focusing the first error',
+  (await page.locator('.contact-form .field-error').count()) === 2 &&
+    (await text(page.locator('#contact-email-error'))).includes('valid email') &&
+    (await text(page.locator('#contact-message-error'))).includes('at least 10 characters') &&
+    (await page.evaluate(() => document.activeElement?.id)) === 'contact-email'
+);
+check(
+  'Contact field errors clear as the user types',
+  (await (async () => {
+    await page.locator('#contact-email').fill('ayesha@example.com');
+    return (await page.locator('#contact-email-error').count()) === 0;
+  })())
+);
+await page.locator('#contact-topic').selectOption('refund');
+await page.locator('#contact-order').fill('BDS-10482');
+await page.locator('#contact-message').fill(
+  'I sat exam AB-100 last week and did not pass. Please guide me through the refund process and tell me which documents to send.'
+);
+await page.locator('.contact-submit').click();
+await page.waitForTimeout(250);
+const mailtoHref = await page.locator('.contact-success-actions a.btn').getAttribute('href');
+const successRect = await page.locator('.contact-form-card').evaluate((el) => {
+  const r = el.getBoundingClientRect();
+  return { top: r.top, bottom: r.bottom, height: window.innerHeight };
+});
+check(
+  'Contact valid submit shows a success panel with reference and mailto to the right inbox',
+  (await page.locator('.contact-success').isVisible()) &&
+    (await text(page.locator('.contact-success h2'))).includes('Thanks, Ayesha') &&
+    (await text(page.locator('.contact-success-meta'))).includes('Refund or guarantee claim') &&
+    (await text(page.locator('.contact-success-meta'))).includes('sales@braindumpsstore.com') &&
+    /mailto:sales@braindumpsstore\.com\?subject=/.test(mailtoHref) &&
+    /#BDS-/.test(await text(page.locator('.contact-success-meta')))
+);
+check(
+  'Contact success panel is scrolled into view and takes focus for assistive tech',
+  successRect.top >= 0 && successRect.top <= 60 && successRect.bottom <= successRect.height,
+  JSON.stringify(successRect)
+);
+check(
+  'Contact success heading is focused for screen readers',
+  (await page.evaluate(() => document.activeElement?.id)) === 'contact-form-title'
+);
+await page.locator('.contact-success-actions button').filter({ hasText: 'Send another message' }).click();
+check(
+  'Contact "Send another message" restores the blank form',
+  (await page.locator('.contact-form').isVisible()) &&
+    (await page.locator('#contact-name').inputValue()) === '' &&
+    (await page.locator('#contact-message').inputValue()) === ''
+);
+await page.locator('.contact-submit').click();
+await page.waitForTimeout(60);
+check('Contact reset form validates fresh (no stale success state)', (await page.locator('.contact-form .field-error').count()) === 3);
+
+// Account page: sign in / register / persistence / sign out
+await page.goto(`${BASE}/register`, { waitUntil: 'networkidle' });
+check(
+  'Register page shows split auth layout with tabs and demo notice',
+  (await page.title()) === 'Sign In or Create Account | BrainDumpsStore' &&
+    (await page.locator('.auth-showcase').isVisible()) &&
+    (await page.locator('.auth-tab').count()) === 2 &&
+    (await page.locator('.auth-tab[aria-selected="true"]').innerText()).includes('Sign In') &&
+    (await text(page.locator('.auth-demo-note'))).includes('Demo mode') &&
+    (await oldSiteHrefs(page)).length === 0
+);
+await page.locator('.auth-submit').click();
+await page.waitForTimeout(80);
+check(
+  'Sign In empty submit shows 2 field errors and focuses email',
+  (await page.locator('.auth-panel .field-error').count()) === 2 &&
+    (await page.evaluate(() => document.activeElement?.id)) === 'auth-signin-email'
+);
+await page.locator('.auth-field .auth-inline-link').filter({ hasText: 'Forgot password?' }).click();
+check('Forgot password reveals a helpful demo hint', await page.locator('.auth-hint').isVisible());
+await page.locator('.auth-tab').filter({ hasText: 'Create Account' }).click();
+await page.waitForTimeout(80);
+check(
+  'Create Account tab shows 4 registration fields',
+  (await page.locator('.auth-tab[aria-selected="true"]').innerText()).includes('Create Account') &&
+    (await page.locator('#auth-register-name').isVisible()) &&
+    (await page.locator('#auth-register-confirm').isVisible())
+);
+await page.locator('.auth-submit').click();
+await page.waitForTimeout(80);
+check(
+  'Register empty submit shows 4 field errors and focuses full name',
+  (await page.locator('.auth-panel .field-error').count()) === 4 &&
+    (await page.evaluate(() => document.activeElement?.id)) === 'auth-register-name'
+);
+await page.locator('#auth-register-name').fill('Ayesha Khan');
+await page.locator('#auth-register-email').fill('ayesha.khan@example.com');
+await page.locator('#auth-register-password').fill('secret12');
+await page.locator('#auth-register-confirm').fill('secret13');
+await page.locator('.auth-submit').click();
+await page.waitForTimeout(80);
+check(
+  'Register detects mismatched passwords and focuses the confirm field',
+  (await page.locator('.auth-panel .field-error').count()) === 1 &&
+    (await text(page.locator('#auth-register-confirm-error'))).includes('do not match') &&
+    (await page.evaluate(() => document.activeElement?.id)) === 'auth-register-confirm'
+);
+await page.locator('[aria-label="Show password"]').click();
+check(
+  'Register password visibility toggle switches inputs to text',
+  (await page.locator('#auth-register-password').getAttribute('type')) === 'text' &&
+    (await page.locator('#auth-register-confirm').getAttribute('type')) === 'text'
+);
+await page.locator('#auth-register-confirm').fill('secret12');
+await page.locator('.auth-submit').click();
+await page.waitForTimeout(200);
+check(
+  'Register success shows signed-in panel with initials, notice and 4 quick links',
+  (await page.locator('.auth-signed-in').isVisible()) &&
+    (await text(page.locator('.auth-welcome h2'))) === 'Welcome back, Ayesha!' &&
+    (await page.locator('.auth-avatar').innerText()) === 'AK' &&
+    (await text(page.locator('.auth-notice'))).includes('Account created') &&
+    (await page.locator('.auth-quick-card').count()) === 4 &&
+    (await page.locator('.auth-signed-foot a[href="/contact"]').count()) === 1 &&
+    (await page.locator('.auth-signed-foot a[href="/guarantee"]').count()) === 1
+);
+check(
+  'Header reflects the signed-in user with first-name greeting and links to account',
+  (await text(page.locator('.signin-link'))) === 'Hi, Ayesha' &&
+    (await page.locator('.signin-link').getAttribute('href')) === '/register' &&
+    (await page.locator('.signin-link').getAttribute('aria-label')) === 'My account, signed in as Ayesha Khan'
+);
+const storedAccount = await page.evaluate(() => localStorage.getItem('bds-redesign-account-v1'));
+check(
+  'Demo account is persisted in localStorage and survives reload',
+  storedAccount && storedAccount.includes('ayesha.khan@example.com')
+);
+await page.reload({ waitUntil: 'networkidle' });
+check(
+  'After reload the account panel and header greeting persist',
+  (await page.locator('.auth-signed-in').isVisible()) &&
+    (await text(page.locator('.auth-welcome h2'))) === 'Welcome back, Ayesha!' &&
+    (await text(page.locator('.signin-link'))) === 'Hi, Ayesha'
+);
+await page.goto(`${BASE}/contact`, { waitUntil: 'networkidle' });
+check(
+  'Contact form prefills name and email from the signed-in account',
+  (await page.locator('#contact-name').inputValue()) === 'Ayesha Khan' &&
+    (await page.locator('#contact-email').inputValue()) === 'ayesha.khan@example.com'
+);
+await page.goto(`${BASE}/register`, { waitUntil: 'networkidle' });
+await page.locator('.auth-signed-foot button').filter({ hasText: 'Sign out' }).click();
+await page.waitForTimeout(120);
+check(
+  'Sign out clears the session, restores header CTA and shows auth tabs',
+  (await text(page.locator('.signin-link'))) === 'Sign in / Register' &&
+    (await page.locator('.auth-tab').count()) === 2 &&
+    (await page.evaluate(() => localStorage.getItem('bds-redesign-account-v1'))) === null
+);
+await page.locator('#auth-signin-email').fill('bilal.ahmed@example.com');
+await page.locator('#auth-signin-password').fill('secret12');
+await page.locator('.auth-submit').click();
+await page.waitForTimeout(200);
+check(
+  'Sign In success greets the user by name derived from email and updates header',
+  (await text(page.locator('.auth-welcome h2'))) === 'Welcome back, Bilal!' &&
+    (await text(page.locator('.auth-notice'))).includes('Signed in successfully') &&
+    (await text(page.locator('.signin-link'))) === 'Hi, Bilal'
+);
+await page.locator('.auth-quick-card').filter({ hasText: 'Start a free quiz' }).click();
+await page.locator('.modal-card').waitFor();
+check('Signed-in quick action opens the global Free Quiz chooser', (await page.locator('.modal-card').isVisible()));
+await page.locator('.modal-close').click();
+await page.locator('.modal-card').waitFor({ state: 'detached' });
+await page.locator('.auth-signed-foot button').filter({ hasText: 'Sign out' }).click();
+await page.waitForTimeout(100);
+
+// Alias routes and exam-page contact link
+const aliasChecks = [
+  ['/faq', '.faq-board', 'FAQs — Help Center & Support Answers | BrainDumpsStore'],
+  ['/about', '.about-story', 'About Us — Exam Prep Experts Since 2012 | BrainDumpsStore'],
+  ['/refund-policy', '.guarantee-claim-section', 'Guarantee & Refund Policy | BrainDumpsStore'],
+  ['/contact-us', '.contact-form-card', 'Contact Us — 24/7 Support | BrainDumpsStore'],
+  ['/login', '.auth-card', 'Sign In or Create Account | BrainDumpsStore'],
+  ['/signup', '.auth-card', 'Sign In or Create Account | BrainDumpsStore'],
+];
+for (const [route, selector, title] of aliasChecks) {
+  await page.goto(`${BASE}${route}`, { waitUntil: 'networkidle' });
+  check(
+    `Alias route ${route} renders its page with the right title`,
+    (await page.locator(selector).isVisible()) && (await page.title()) === title
+  );
+}
+await page.goto(`${BASE}/exam/ab-100`, { waitUntil: 'networkidle' });
+check(
+  'Exam page sidebar "Contact support" link now routes to /contact in-app',
+  (await page.locator('.side-help-card a').getAttribute('href')) === '/contact' &&
+    (await page.locator('.side-help-card a').getAttribute('target')) === null
+);
+check('Exam page has zero old-site links', (await oldSiteHrefs(page)).length === 0);
+
 await context.close();
 
 /* ============================== 13. Mobile checks =========================== */
@@ -1354,6 +1755,18 @@ check(
   (await mobileQuizBtn.count()) === 1 &&
     (await mpage.locator('.mobile-nav a').filter({ hasText: /Microsoft/i }).count()) === 0 &&
     (await mpage.locator('.mobile-nav a[href="/vendors"]').count()) === 1
+);
+const mobileMenuHrefs = await mpage
+  .locator('.mobile-nav a')
+  .evaluateAll((els) => els.map((el) => el.getAttribute('href')));
+check(
+  'Mobile menu links FAQs, Contact, account and cart internally (no old-site links)',
+  mobileMenuHrefs.includes('/faqs') &&
+    mobileMenuHrefs.includes('/contact') &&
+    mobileMenuHrefs.includes('/register') &&
+    mobileMenuHrefs.some((href) => href.endsWith('/cart')) &&
+    !mobileMenuHrefs.some((href) => href.includes('www.braindumpsstore.com')) &&
+    (await text(mpage.locator('.mobile-nav .mobile-account-link'))).includes('Sign in / Register')
 );
 await shot(mpage, '10-mobile-menu.png', false);
 await mobileQuizBtn.click();
@@ -1380,6 +1793,12 @@ const mobileRoutes = [
   ['/exam/ab-100/cart', 'cart-ab-100'],
   [`/exam/${placeholderExam.slug}`, 'exam-generated-quiz'],
   [`/exam/${revivedExam.slug}`, 'exam-revived'],
+  ['/faqs', 'faqs'],
+  ['/about-us', 'about-us'],
+  ['/guarantee', 'guarantee'],
+  ['/dmca', 'dmca'],
+  ['/contact', 'contact'],
+  ['/register', 'register'],
 ];
 for (const [route] of mobileRoutes) {
   await mpage.goto(BASE + route, { waitUntil: 'networkidle' });

@@ -25,10 +25,18 @@ quiz on every exam.
 | Vendor | `/vendor/:vendorSlug` | Vendor-specific hero and stats, every exam that belongs to that vendor (with **View Exam Info** and **Start Free Quiz** actions, no card pricing), in-page search + sort, empty-vendor state |
 | Exam Info | `/exam/:examSlug` | Exam hero with a merged compact proof strip (3 trust statistics + meta row), animated **Start Free N-Question Quiz** CTA, free demo quiz (5 questions wherever possible; partial live demos and generated fallbacks show their real count), answer review with explanations, feature grid, reviews, related exams. Quiz unlock card stays hidden until engagement, with a direct **Get Full Access Now** sidebar shortcut to skip straight to cart |
 | Add to Cart / Product | `/exam/:examSlug/cart` | Separate product page: PDF ($59), Web ($69), Desktop ($75) or Bundle ($99, preselected via `?format=bundle`), quantity, live order summary, coupon `NEWYEAR2027`, demo checkout modal, order confirmation |
+| FAQs | `/faqs` (alias `/faq`) | In-app Help Center: 26 answers in 5 categories, live search across questions/answers, category pills with counts, accessible accordion (first answer open, search auto-expands matches), empty state, Free Quiz + Contact CTAs |
+| About Us | `/about-us` (alias `/about`) | Story, live catalog stats, 4 quality pillars, 4 study formats with prices, 4-step content process, resource cards |
+| Guarantee & Refund Policy | `/guarantee` (alias `/refund-policy`) | Money-back promise, 4 claim steps, document checklist, covered requirements, exclusions, reserve-of-rights note, `mailto:` claim button |
+| DMCA | `/dmca` | Copyright policy overview, 6-point notice checklist, 4-step resolution process, designated agent card, 17 U.S.C. § 512(f) warning |
+| Contact Us | `/contact` (alias `/contact-us`) | Support inbox cards, response-time facts and a validated contact form (name, email, topic, optional order, message) that prepares a `mailto:` message with a reference number and pre-fills for signed-in users |
+| Sign in / Register | `/register` (aliases `/login`, `/signup`) | Split auth layout with Sign In / Create Account tabs, validation, password show/hide, forgot-password hint, demo account panel with quick links and sign-out; header greets the user by first name |
 | 404 | `*` | Friendly fallback with links back into the flow |
 
 The core flow requested is kept: **Home → All Vendors → Vendor → Exam Info → Add to Cart**.
 Vendor and exam URLs use the clean patterns `/vendor/:vendorSlug` and `/exam/:examSlug`.
+Header, footer and exam-page support links now route to the in-app pages above — there are no
+outbound links to the old `braindumpsstore.com` site anywhere in the app.
 
 ## Catalogue data
 
@@ -153,6 +161,25 @@ The rebuild deliberately avoids pushing a paid product before the visitor engage
 - The cart (items, quantity, format, coupon in checkout) persists in `localStorage` under
   `bds-redesign-cart-v1`.
 
+## Info pages and demo account
+
+- **Content:** FAQs, About, Guarantee and DMCA copy lives in `src/data/infoPages.js` and is aligned
+  with the rebuild (standard price grid, formats, coupon `NEWYEAR2027`, 90-day updates, support
+  inboxes). All six pages share the dark gradient hero from `src/components/PageHero.jsx` and the
+  styles in `src/styles/info.css`.
+- **Contact form:** validates name, email, topic, optional order number and message (10–1,200
+  characters), focuses the first invalid field, and on success shows a reference (`#BDS-…`) plus an
+  **Open in email app** `mailto:` button addressed to the right inbox (`support@`, `sales@` for
+  refunds, `dmca@` for copyright). No email is sent from the page itself.
+- **Demo account:** `src/context/AuthContext.jsx` stores a browser-only demo account in
+  `localStorage` (`bds-redesign-account-v1`, plus `bds-redesign-account-profile-v1` for the display
+  name). Any valid email with a 6+ character password works; no server request is made and no
+  password is stored. Signing in updates the header placeholder to **Hi, {firstName}**, prefills
+  the contact form and unlocks the account panel with quick links to vendors, the Free Quiz chooser,
+  the cart and the Help Center. Signing out clears the session.
+- **Aliases:** `/faq`, `/about`, `/refund-policy`, `/contact-us`, `/login` and `/signup` render the
+  same pages and document titles as their primary routes.
+
 ## Search rules
 
 `resolveSearchTarget` in `src/data/index.js` routes the header search:
@@ -190,7 +217,13 @@ $env:BASE_URL='http://127.0.0.1:4173'; npm.cmd run test:e2e
   generated 5-question quiz (complete quiz, score, review, paywall CTA, Get Full Access Now, 4-format cart)
   and a revived live-detail exam (`databricks-machine-learning-professional`), with zero on-demand
   UI, notify forms or special cart states;
-- mobile menu, quiz visibility and horizontal-overflow checks across key routes.
+- in-app info pages: header/footer/exam links stay internal, FAQ search + category filter +
+  accordion + empty state + Free Quiz CTA, About pillars/formats/process, Guarantee steps and
+  exclusions, DMCA checklist, contact form validation → success → reset (including scroll/focus
+  behaviour), demo register/sign-in/sign-out + persistence + contact prefill, alias routes and zero
+  outbound links to the old site;
+- mobile menu (FAQs, Contact, account links), quiz visibility and horizontal-overflow checks across
+  key routes including all six new pages.
 
 Screenshots from the last run are written to `.shots/flow/` (override with `SHOT_DIR`).
 
@@ -207,19 +240,22 @@ Screenshots from the last run are written to `.shots/flow/` (override with `SHOT
 
 ```text
 src/
-  App.jsx                 routes + dynamic document titles
-  components/             Header, Footer, Layout, FreeQuizPicker (global chooser modal)
+  App.jsx                 routes, aliases + dynamic document titles
+  components/             Header, Footer, Logo, PageHero, Breadcrumbs, FreeQuizPicker (global chooser modal)
   context/CartContext.jsx cart state + localStorage
+  context/AuthContext.jsx browser-only demo account (localStorage)
   data/
     vendors.json          242 vendors
     catalog-index.json    2,072 compact exam rows
     catalog/*.json        239 per-vendor chunks (lazy loaded)
     index.js              selectors, search routing, formatting, reviews
     siteData.js           copy templates, formats, reviews, footer
+    infoPages.js          FAQs, About, Guarantee, DMCA, Contact copy
     useVendorCatalog.js   per-vendor chunk loader
     useExam.js            index → chunk exam resolver
-  pages/                  Home, Vendors, Vendor, Exam, Cart, NotFound
-  styles.css              base styles
+  pages/                  Home, Vendors, Vendor, Exam, Cart, Faq, About, Guarantee, Dmca, Contact, Account, NotFound
+  styles.css              base styles + stylesheet imports
+  styles/info.css         info pages, contact form, account styles
   styles/catalog.css      catalogue/quiz/unlock styles
 scripts/
   crawl-all.mjs           resumable vendor → details → quizzes → revive → build crawler
@@ -237,8 +273,10 @@ scripts/
   templates remain in `src/data/siteData.js`.
 - The live site's prices, dates and question counts are snapshotted at crawl time; re-run `crawl`
   to refresh them.
-- FAQs, About, DMCA, Guarantee and Sign in still link to the live site pages in a new tab.
-- Checkout and the `NEWYEAR2027` discount are design previews — no payment or backend requests are
-  made.
+- FAQs, About, Guarantee, DMCA, Contact and Sign in / Register are now first-party in-app pages;
+  their copy is adapted from the old site and no longer links out to it.
+- Checkout, the `NEWYEAR2027` discount, the contact form and the account area are design previews —
+  no payment, email or account requests are sent to a backend. The contact form prepares a `mailto:`
+  message and the demo account is stored only in the browser.
 - Generated fallback quizzes (612 exams fully generated, plus top-ups on 21 more) are
   deterministic study questions based on the exam's subject; they are not official exam content.

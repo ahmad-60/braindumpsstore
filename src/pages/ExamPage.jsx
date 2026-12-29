@@ -914,13 +914,9 @@ function ExamContent({ exam }) {
               <div>
                 <strong>Need help choosing?</strong>
                 <p>Our support team replies to product questions within 4 business hours.</p>
-                <a
-                  href="https://www.braindumpsstore.com/contact"
-                  target="_blank"
-                  rel="noreferrer"
-                >
+                <Link to="/contact">
                   Contact support <ArrowRight size={14} />
-                </a>
+                </Link>
               </div>
             </div>
           </aside>
