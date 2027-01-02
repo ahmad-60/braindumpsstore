@@ -2,7 +2,7 @@
  * Lazy loader for the per-vendor catalog chunks.
  *
  * Vite turns every JSON file matched by import.meta.glob into its own
- * code-split chunk, so the initial bundle only carries the 2,000-row index.
+ * code-split chunk, so the initial bundle only carries the compact exam index.
  */
 const catalogModules = import.meta.glob('./catalog/*.json');
 

@@ -103,6 +103,9 @@ export default function Header() {
             <NavLink to="/faqs" className={navClass}>
               FAQs
             </NavLink>
+            <NavLink to="/request-exam" className={navClass}>
+              Request an Exam
+            </NavLink>
             <NavLink to="/contact" className={navClass}>
               Contact Us
             </NavLink>
@@ -154,6 +157,9 @@ export default function Header() {
               </button>
               <Link to="/faqs" onClick={closeMenu}>
                 FAQs <ChevronRight size={16} />
+              </Link>
+              <Link to="/request-exam" onClick={closeMenu}>
+                Request an Exam <ChevronRight size={16} />
               </Link>
               <Link to="/contact" onClick={closeMenu}>
                 Contact Us <ChevronRight size={16} />

@@ -1,6 +1,6 @@
 /* ================================= Responsive ================================= */
 
-@media (max-width: 1120px) {
+@media (max-width: 1279px) {
   .main-nav { display: none; }
   .menu-toggle { display: inline-flex; }
 }
@@ -379,4 +379,21 @@
   .dmca-step { gap: 11px; }
   .dmca-step:not(:last-child)::before { left: 15px; }
   .dmca-step-number { width: 32px; height: 32px; }
+}
+
+/* Request an Exam additions */
+@media (max-width: 900px) {
+  .request-exam-panel { grid-template-columns: 1fr; gap: 24px; padding: 36px 32px; }
+}
+@media (max-width: 760px) {
+  .request-exam-panel { padding: 28px 22px; border-radius: 24px; }
+  .request-exam-actions { flex-direction: column; align-items: stretch; }
+  .request-exam-actions .btn { width: 100%; }
+  .request-exam-collect-card { padding: 18px; border-radius: 18px; }
+  .request-exam-points { margin: 14px 0 18px; }
+  .request-info-card { padding: 20px 16px; border-radius: 20px; }
+  .request-privacy-note { padding: 12px; border-radius: 14px; }
+  .request-consent-error { margin-left: 0; }
+  .empty-state-actions { flex-direction: column; align-items: stretch; width: 100%; }
+  .empty-state-actions .btn { width: 100%; }
 }

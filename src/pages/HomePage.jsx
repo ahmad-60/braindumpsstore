@@ -4,6 +4,7 @@ import {
   ArrowRight,
   Check,
   CheckCircle2,
+  ClipboardList,
   Download,
   LoaderCircle,
   Mail,
@@ -513,6 +514,56 @@ export default function HomePage() {
                 </div>
               </article>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Request an Exam */}
+      <section className="section request-exam-section" aria-labelledby="request-exam-title">
+        <div className="container">
+          <div className="request-exam-panel">
+            <div className="request-exam-copy">
+              <span className="eyebrow eyebrow-light">Missing an exam?</span>
+              <h2 id="request-exam-title">Can&apos;t find the exam you&apos;re preparing for?</h2>
+              <p>
+                Tell us the exam name or code and the certification body. We review each request
+                against the official blueprint and follow up by email with next steps so we can add
+                the right exam content to the catalog.
+              </p>
+              <ul className="request-exam-points">
+                <li>
+                  <CheckCircle2 size={16} /> Share your email, exam and vendor details
+                </li>
+                <li>
+                  <CheckCircle2 size={16} /> Get a reference number and a prepared email to send
+                </li>
+                <li>
+                  <CheckCircle2 size={16} /> Optional timeline and official blueprint link
+                </li>
+              </ul>
+              <div className="request-exam-actions">
+                <Link to="/request-exam" className="btn btn-accent btn-lg">
+                  <ClipboardList size={17} /> Request an Exam <ArrowRight size={17} />
+                </Link>
+                <Link to="/vendors" className="btn btn-ghost-light">
+                  Browse All Vendors
+                </Link>
+              </div>
+            </div>
+            <div className="request-exam-collect-card">
+              <span className="request-exam-collect-icon">
+                <Mail size={20} />
+              </span>
+              <h3>What we collect</h3>
+              <ul>
+                <li>Full name and email address</li>
+                <li>Exam name or code</li>
+                <li>Vendor or certification body</li>
+                <li>Preferred exam date or urgency</li>
+                <li>Optional blueprint URL and notes</li>
+              </ul>
+              <p>We use these details only to review and respond to your request.</p>
+            </div>
           </div>
         </div>
       </section>

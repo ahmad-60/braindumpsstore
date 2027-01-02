@@ -14,6 +14,7 @@ import FaqPage from './pages/FaqPage.jsx';
 import GuaranteePage from './pages/GuaranteePage.jsx';
 import HomePage from './pages/HomePage.jsx';
 import NotFoundPage from './pages/NotFoundPage.jsx';
+import RequestExamPage from './pages/RequestExamPage.jsx';
 import VendorPage from './pages/VendorPage.jsx';
 import VendorsPage from './pages/VendorsPage.jsx';
 import {
@@ -32,6 +33,7 @@ const STATIC_TITLES = [
   [/^\/dmca\/?$/, 'DMCA & Copyright Policy | BrainDumpsStore'],
   [/^\/contact(?:-us)?\/?$/, 'Contact Us — 24/7 Support | BrainDumpsStore'],
   [/^\/(?:register|login|signup)\/?$/, 'Sign In or Create Account | BrainDumpsStore'],
+  [/^\/request-(?:an-)?exam\/?$/, "Request an Exam — Can't Find Your Exam? | BrainDumpsStore"],
 ];
 
 function titleForPath(pathname) {
@@ -102,6 +104,8 @@ export default function App() {
             <Route path="/dmca" element={<DmcaPage />} />
             <Route path="/contact" element={<ContactPage />} />
             <Route path="/contact-us" element={<ContactPage />} />
+            <Route path="/request-exam" element={<RequestExamPage />} />
+            <Route path="/request-an-exam" element={<RequestExamPage />} />
             <Route path="/register" element={<AccountPage />} />
             <Route path="/login" element={<AccountPage />} />
             <Route path="/signup" element={<AccountPage />} />

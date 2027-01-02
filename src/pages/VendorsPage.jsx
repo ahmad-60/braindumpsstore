@@ -298,11 +298,21 @@ export default function VendorsPage() {
             <h2>No matches found</h2>
             <p>
               We couldn&apos;t find a vendor or exam matching your search. Try another exam code,
-              vendor name or clear the filters.
+              vendor name or clear the filters - or ask us to add the exam you need.
             </p>
-            <button type="button" className="btn btn-primary" onClick={resetFilters}>
-              Reset filters
-            </button>
+            <div className="inline-actions empty-state-actions">
+              <Link
+                className="btn btn-accent"
+                to={`/request-exam${
+                  trimmedQuery ? `?exam=${encodeURIComponent(trimmedQuery)}` : ''
+                }`}
+              >
+                Request an Exam <ArrowRight size={16} />
+              </Link>
+              <button type="button" className="btn btn-outline" onClick={resetFilters}>
+                Reset filters
+              </button>
+            </div>
           </div>
         ) : null}
 

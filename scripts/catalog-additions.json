@@ -1,0 +1,1909 @@
+{
+  "source": "Public CertsHero exam listings (snapshot captured 2027-01-02)",
+  "vendors": [
+    {
+      "slug": "aapc",
+      "name": "AAPC",
+      "certifications": 1,
+      "exams": 1
+    },
+    {
+      "slug": "comptia",
+      "name": "CompTIA",
+      "certifications": 17,
+      "exams": 19
+    },
+    {
+      "slug": "giac",
+      "name": "GIAC",
+      "certifications": 10,
+      "exams": 15
+    },
+    {
+      "slug": "iapp",
+      "name": "IAPP",
+      "certifications": 3,
+      "exams": 7
+    },
+    {
+      "slug": "iassc",
+      "name": "IASSC",
+      "certifications": 3,
+      "exams": 3
+    },
+    {
+      "slug": "iia",
+      "name": "IIA",
+      "certifications": 8,
+      "exams": 11
+    },
+    {
+      "slug": "isa",
+      "name": "ISA",
+      "certifications": 1,
+      "exams": 2
+    },
+    {
+      "slug": "isaca",
+      "name": "ISACA",
+      "certifications": 15,
+      "exams": 17
+    },
+    {
+      "slug": "isc2",
+      "name": "ISC2",
+      "certifications": 9,
+      "exams": 9
+    },
+    {
+      "slug": "pecb",
+      "name": "PECB",
+      "certifications": 18,
+      "exams": 21
+    },
+    {
+      "slug": "pmi",
+      "name": "PMI",
+      "certifications": 11,
+      "exams": 11
+    },
+    {
+      "slug": "prince2",
+      "name": "PRINCE2",
+      "certifications": 4,
+      "exams": 7
+    },
+    {
+      "slug": "splunk",
+      "name": "Splunk",
+      "certifications": 14,
+      "exams": 14
+    }
+  ],
+  "exams": {
+    "isaca": [
+      {
+        "slug": "ai-fundamentals",
+        "examCode": "AI-Fundamentals",
+        "fullName": "ISACA Artificial Intelligence (AI) Fundamentals",
+        "updated": "Dec 20, 2026",
+        "totalQuestions": 60,
+        "quizCategory": "data"
+      },
+      {
+        "slug": "data-science-fundamentals",
+        "examCode": "Data Science Fundamentals",
+        "fullName": "ISACA Data Science Fundamentals",
+        "updated": "Dec 20, 2026",
+        "totalQuestions": 60,
+        "quizCategory": "data"
+      },
+      {
+        "slug": "aair",
+        "examCode": "AAIR",
+        "fullName": "ISACA Advanced in AI Risk",
+        "updated": "Dec 20, 2026",
+        "totalQuestions": 180,
+        "quizCategory": "governance"
+      },
+      {
+        "slug": "aaism",
+        "examCode": "AAISM",
+        "fullName": "ISACA Advanced in AI Security Management Exam",
+        "updated": "Dec 26, 2026",
+        "totalQuestions": 255,
+        "quizCategory": "security"
+      },
+      {
+        "slug": "aaia",
+        "examCode": "AAIA",
+        "fullName": "ISACA Advanced in AI Audit",
+        "updated": "Dec 30, 2026",
+        "totalQuestions": 5,
+        "quizCategory": "governance"
+      },
+      {
+        "slug": "ccoa",
+        "examCode": "CCOA",
+        "fullName": "ISACA Certified Cybersecurity Operations Analyst",
+        "updated": "Dec 19, 2026",
+        "totalQuestions": 139,
+        "quizCategory": "security"
+      },
+      {
+        "slug": "it-risk-fundamentals",
+        "examCode": "IT Risk Fundamentals",
+        "fullName": "ISACA IT Risk Fundamentals",
+        "updated": "Dec 20, 2026",
+        "totalQuestions": 118,
+        "quizCategory": "governance"
+      },
+      {
+        "slug": "nist-cobit-2019",
+        "examCode": "NIST-COBIT-2019",
+        "fullName": "ISACA Implementing the NIST Cybersecurity Framework using COBIT 2019",
+        "updated": "Dec 21, 2026",
+        "totalQuestions": 50,
+        "quizCategory": "governance"
+      },
+      {
+        "slug": "cobit-design-and-implementation",
+        "examCode": "COBIT Design and Implementation",
+        "fullName": "ISACA COBIT Design and Implementation",
+        "updated": "Dec 18, 2026",
+        "totalQuestions": 120,
+        "quizCategory": "governance"
+      },
+      {
+        "slug": "cybersecurity-audit-certificate",
+        "examCode": "Cybersecurity Audit Certificate",
+        "fullName": "ISACA Cybersecurity Audit Certificate",
+        "updated": "Dec 20, 2026",
+        "totalQuestions": 134,
+        "quizCategory": "governance"
+      },
+      {
+        "slug": "cdpse",
+        "examCode": "CDPSE",
+        "fullName": "ISACA Certified Data Privacy Solutions Engineer",
+        "updated": "Dec 21, 2026",
+        "totalQuestions": 247,
+        "quizCategory": "security"
+      },
+      {
+        "slug": "cobit-2019",
+        "examCode": "COBIT-2019",
+        "fullName": "ISACA COBIT 2019 Foundation Exam",
+        "updated": "Dec 25, 2026",
+        "totalQuestions": 194,
+        "quizCategory": "governance"
+      },
+      {
+        "slug": "crisc",
+        "examCode": "CRISC",
+        "fullName": "ISACA Certified in Risk and Information Systems Control",
+        "updated": "Dec 23, 2026",
+        "totalQuestions": 2002,
+        "quizCategory": "governance"
+      },
+      {
+        "slug": "cobit5",
+        "examCode": "COBIT5",
+        "fullName": "ISACA COBIT 5 Foundation",
+        "updated": "Dec 23, 2026",
+        "totalQuestions": 160,
+        "quizCategory": "governance"
+      },
+      {
+        "slug": "cism",
+        "examCode": "CISM",
+        "fullName": "ISACA Certified Information Security Manager",
+        "updated": "Dec 23, 2026",
+        "totalQuestions": 1191,
+        "quizCategory": "security"
+      },
+      {
+        "slug": "cisa",
+        "examCode": "CISA",
+        "fullName": "ISACA Certified Information Systems Auditor",
+        "updated": "Dec 26, 2026",
+        "totalQuestions": 1607,
+        "quizCategory": "governance"
+      },
+      {
+        "slug": "cgeit",
+        "examCode": "CGEIT",
+        "fullName": "ISACA Certified in the Governance of Enterprise IT (CGEIT-ISACA)",
+        "updated": "Dec 25, 2026",
+        "totalQuestions": 5,
+        "quizCategory": "governance"
+      }
+    ],
+    "aapc": [
+      {
+        "slug": "cpc",
+        "examCode": "CPC",
+        "fullName": "AAPC Certified Professional Coder (CPC) Exam",
+        "updated": "Dec 19, 2026",
+        "totalQuestions": 354,
+        "quizCategory": "healthcare"
+      }
+    ],
+    "salesforce": [
+      {
+        "slug": "aiforce-foundations",
+        "examCode": "AI-102",
+        "fullName": "Salesforce Certified AIforce Foundations (AI-102)",
+        "updated": "Dec 30, 2026",
+        "totalQuestions": 103,
+        "quizCategory": "data"
+      }
+    ],
+    "netapp": [
+      {
+        "slug": "ns0-094",
+        "examCode": "NS0-094",
+        "fullName": "NetApp Hardware Support Engineer Professional Exam",
+        "updated": "Dec 29, 2026",
+        "totalQuestions": 81,
+        "quizCategory": "cloud"
+      }
+    ],
+    "pecb": [
+      {
+        "slug": "lead-disaster-recovery-manager",
+        "examCode": "Lead Disaster Recovery Manager",
+        "fullName": "PECB Lead Disaster Recovery Manager",
+        "updated": "Dec 19, 2026",
+        "totalQuestions": 80,
+        "quizCategory": "governance"
+      },
+      {
+        "slug": "lead-implementer-42001",
+        "examCode": "Lead Implementer 42001",
+        "fullName": "PECB Lead Implementer 42001",
+        "updated": "Dec 26, 2026",
+        "totalQuestions": 80,
+        "quizCategory": "governance"
+      },
+      {
+        "slug": "transition-27001",
+        "examCode": "Transition 27001",
+        "fullName": "PECB Transition 27001",
+        "updated": "Dec 18, 2026",
+        "totalQuestions": 40,
+        "quizCategory": "governance"
+      },
+      {
+        "slug": "lead-soc-2-analyst",
+        "examCode": "Lead SOC 2 Analyst",
+        "fullName": "PECB Lead SOC 2 Analyst",
+        "updated": "Dec 21, 2026",
+        "totalQuestions": 79,
+        "quizCategory": "governance"
+      },
+      {
+        "slug": "iso-21502-lead-project-manager",
+        "examCode": "ISO 21502 Lead Project Manager",
+        "fullName": "PECB ISO 21502 Lead Project Manager",
+        "updated": "Dec 25, 2026",
+        "totalQuestions": 80,
+        "quizCategory": "project"
+      },
+      {
+        "slug": "iso-iec-27002-foundation",
+        "examCode": "ISO IEC 27002 Foundation",
+        "fullName": "PECB ISO IEC 27002 Foundation",
+        "updated": "Dec 27, 2026",
+        "totalQuestions": 40,
+        "quizCategory": "governance"
+      },
+      {
+        "slug": "iso-31000-lead-risk-manager",
+        "examCode": "ISO 31000 Lead Risk Manager",
+        "fullName": "PECB ISO 31000 Lead Risk Manager",
+        "updated": "Dec 19, 2026",
+        "totalQuestions": 80,
+        "quizCategory": "governance"
+      },
+      {
+        "slug": "nis-2-directive-lead-implementer",
+        "examCode": "NIS 2 Directive Lead Implementer",
+        "fullName": "PECB NIS 2 Directive Lead Implementer",
+        "updated": "Dec 19, 2026",
+        "totalQuestions": 80,
+        "quizCategory": "governance"
+      },
+      {
+        "slug": "iso-iec-27035-lead-incident-manager",
+        "examCode": "ISO IEC 27035 Lead Incident Manager",
+        "fullName": "PECB ISO IEC 27035 Lead Incident Manager",
+        "updated": "Dec 19, 2026",
+        "totalQuestions": 80,
+        "quizCategory": "security"
+      },
+      {
+        "slug": "iso-14001-lead-auditor",
+        "examCode": "ISO 14001 Lead Auditor",
+        "fullName": "PECB ISO 14001 Lead Auditor",
+        "updated": "Dec 25, 2026",
+        "totalQuestions": 96,
+        "quizCategory": "governance"
+      },
+      {
+        "slug": "iso-iec-42001-lead-auditor",
+        "examCode": "ISO IEC 42001 Lead Auditor",
+        "fullName": "PECB ISO IEC 42001 Lead Auditor",
+        "updated": "Dec 19, 2026",
+        "totalQuestions": 198,
+        "quizCategory": "governance"
+      },
+      {
+        "slug": "gdpr",
+        "examCode": "GDPR",
+        "fullName": "PECB Certified Data Protection Officer",
+        "updated": "Dec 27, 2026",
+        "totalQuestions": 80,
+        "quizCategory": "governance"
+      },
+      {
+        "slug": "iso-45001-lead-auditor",
+        "examCode": "ISO 45001 Lead Auditor",
+        "fullName": "PECB ISO 45001 Lead Auditor",
+        "updated": "Dec 23, 2026",
+        "totalQuestions": 119,
+        "quizCategory": "governance"
+      },
+      {
+        "slug": "iso-22301-lead-implementer",
+        "examCode": "ISO 22301 Lead Implementer",
+        "fullName": "PECB ISO 22301 Lead Implementer",
+        "updated": "Dec 25, 2026",
+        "totalQuestions": 80,
+        "quizCategory": "governance"
+      },
+      {
+        "slug": "iso-iec-20000-foundation",
+        "examCode": "ISO IEC 20000 Foundation",
+        "fullName": "PECB ISO IEC 20000 Foundation",
+        "updated": "Dec 21, 2026",
+        "totalQuestions": 53,
+        "quizCategory": "governance"
+      },
+      {
+        "slug": "iso-iec-27005-risk-manager",
+        "examCode": "ISO IEC 27005 Risk Manager",
+        "fullName": "PECB ISO IEC 27005 Risk Manager",
+        "updated": "Dec 18, 2026",
+        "totalQuestions": 60,
+        "quizCategory": "governance"
+      },
+      {
+        "slug": "lead-cybersecurity-manager",
+        "examCode": "Lead Cybersecurity Manager",
+        "fullName": "PECB Lead Cybersecurity Manager",
+        "updated": "Dec 19, 2026",
+        "totalQuestions": 80,
+        "quizCategory": "security"
+      },
+      {
+        "slug": "iso-9001-lead-auditor",
+        "examCode": "ISO 9001 Lead Auditor",
+        "fullName": "PECB ISO 9001 Lead Auditor",
+        "updated": "Dec 23, 2026",
+        "totalQuestions": 267,
+        "quizCategory": "governance"
+      },
+      {
+        "slug": "iso-iec-27001-lead-implementer",
+        "examCode": "ISO IEC 27001 Lead Implementer",
+        "fullName": "PECB ISO IEC 27001 Lead Implementer",
+        "updated": "Dec 29, 2026",
+        "totalQuestions": 346,
+        "quizCategory": "governance"
+      },
+      {
+        "slug": "iso-iec-27001-lead-auditor",
+        "examCode": "ISO IEC 27001 Lead Auditor",
+        "fullName": "PECB ISO IEC 27001 Lead Auditor",
+        "updated": "Dec 20, 2026",
+        "totalQuestions": 418,
+        "quizCategory": "governance"
+      },
+      {
+        "slug": "iso-22301-lead-auditor",
+        "examCode": "ISO 22301 Lead Auditor",
+        "fullName": "PECB ISO 22301 Lead Auditor",
+        "updated": "Dec 20, 2026",
+        "totalQuestions": 100,
+        "quizCategory": "governance"
+      }
+    ],
+    "bacb": [
+      {
+        "slug": "bcaba",
+        "examCode": "BCABA",
+        "fullName": "BACB Board Certified Assistant Behavior Analyst",
+        "updated": "Dec 20, 2026",
+        "totalQuestions": 272,
+        "quizCategory": "healthcare"
+      },
+      {
+        "slug": "bcba",
+        "examCode": "BCBA",
+        "fullName": "BACB Board Certified Behavior Analyst",
+        "updated": "Dec 19, 2026",
+        "totalQuestions": 180,
+        "quizCategory": "healthcare"
+      }
+    ],
+    "veeam": [
+      {
+        "slug": "vmce-v13",
+        "examCode": "VMCE_v13",
+        "fullName": "VEEAM Certified Engineer Plus",
+        "updated": "Dec 29, 2026",
+        "totalQuestions": 96,
+        "quizCategory": "cloud"
+      }
+    ],
+    "iapp": [
+      {
+        "slug": "aigp",
+        "examCode": "AIGP",
+        "fullName": "IAPP Artificial Intelligence Governance Professional",
+        "updated": "Dec 29, 2026",
+        "totalQuestions": 215,
+        "quizCategory": "governance"
+      },
+      {
+        "slug": "cipp-c",
+        "examCode": "CIPP/C",
+        "fullName": "IAPP CIPP/C",
+        "updated": "Dec 26, 2026",
+        "totalQuestions": 76,
+        "quizCategory": "governance"
+      },
+      {
+        "slug": "cipp-a",
+        "examCode": "CIPP/A",
+        "fullName": "IAPP CIPP/A",
+        "updated": "Dec 25, 2026",
+        "totalQuestions": 90,
+        "quizCategory": "governance"
+      },
+      {
+        "slug": "cipp-us",
+        "examCode": "CIPP/US",
+        "fullName": "IAPP CIPP/US",
+        "updated": "Jan 01, 2027",
+        "totalQuestions": 194,
+        "quizCategory": "governance"
+      },
+      {
+        "slug": "cipm",
+        "examCode": "CIPM",
+        "fullName": "IAPP Certified Information Privacy Manager",
+        "updated": "Jan 01, 2027",
+        "totalQuestions": 274,
+        "quizCategory": "governance"
+      },
+      {
+        "slug": "cipp-e",
+        "examCode": "CIPP/E",
+        "fullName": "IAPP CIPP/E",
+        "updated": "Dec 20, 2026",
+        "totalQuestions": 323,
+        "quizCategory": "governance"
+      },
+      {
+        "slug": "cipt",
+        "examCode": "CIPT",
+        "fullName": "IAPP Certified Information Privacy Technologist",
+        "updated": "Dec 22, 2026",
+        "totalQuestions": 220,
+        "quizCategory": "governance"
+      }
+    ],
+    "splunk": [
+      {
+        "slug": "splk-5003",
+        "examCode": "SPLK-5003",
+        "fullName": "Splunk Certified Cybersecurity Defense Architect",
+        "updated": "Dec 18, 2026",
+        "totalQuestions": 120,
+        "quizCategory": "security"
+      },
+      {
+        "slug": "splk-5002",
+        "examCode": "SPLK-5002",
+        "fullName": "Splunk Certified Cybersecurity Defense Engineer",
+        "updated": "Dec 19, 2026",
+        "totalQuestions": 105,
+        "quizCategory": "security"
+      },
+      {
+        "slug": "splk-5001",
+        "examCode": "SPLK-5001",
+        "fullName": "Splunk Certified Cybersecurity Defense Analyst",
+        "updated": "Dec 21, 2026",
+        "totalQuestions": 99,
+        "quizCategory": "security"
+      },
+      {
+        "slug": "splk-4001",
+        "examCode": "SPLK-4001",
+        "fullName": "Splunk O11y Cloud Certified Metrics User Exam",
+        "updated": "Dec 24, 2026",
+        "totalQuestions": 57,
+        "quizCategory": "cloud"
+      },
+      {
+        "slug": "splk-1005",
+        "examCode": "SPLK-1005",
+        "fullName": "Splunk Cloud Certified Admin",
+        "updated": "Dec 29, 2026",
+        "totalQuestions": 80,
+        "quizCategory": "cloud"
+      },
+      {
+        "slug": "splk-2003",
+        "examCode": "SPLK-2003",
+        "fullName": "Splunk SOAR Certified Automation Developer",
+        "updated": "Dec 27, 2026",
+        "totalQuestions": 110,
+        "quizCategory": "software"
+      },
+      {
+        "slug": "splk-3003",
+        "examCode": "SPLK-3003",
+        "fullName": "Splunk Core Certified Consultant",
+        "updated": "Dec 18, 2026",
+        "totalQuestions": 85,
+        "quizCategory": "management"
+      },
+      {
+        "slug": "splk-1004",
+        "examCode": "SPLK-1004",
+        "fullName": "Splunk Core Certified Advanced Power User",
+        "updated": "Dec 25, 2026",
+        "totalQuestions": 120,
+        "quizCategory": "data"
+      },
+      {
+        "slug": "splk-3002",
+        "examCode": "SPLK-3002",
+        "fullName": "Splunk IT Service Intelligence Certified Admin",
+        "updated": "Dec 24, 2026",
+        "totalQuestions": 96,
+        "quizCategory": "service"
+      },
+      {
+        "slug": "splk-3001",
+        "examCode": "SPLK-3001",
+        "fullName": "Splunk Enterprise Security Certified Admin",
+        "updated": "Dec 26, 2026",
+        "totalQuestions": 99,
+        "quizCategory": "security"
+      },
+      {
+        "slug": "splk-2002",
+        "examCode": "SPLK-2002",
+        "fullName": "Splunk Enterprise Certified Architect",
+        "updated": "Dec 19, 2026",
+        "totalQuestions": 205,
+        "quizCategory": "data"
+      },
+      {
+        "slug": "splk-1003",
+        "examCode": "SPLK-1003",
+        "fullName": "Splunk Enterprise Certified Admin",
+        "updated": "Dec 18, 2026",
+        "totalQuestions": 216,
+        "quizCategory": "data"
+      },
+      {
+        "slug": "splk-1002",
+        "examCode": "SPLK-1002",
+        "fullName": "Splunk Core Certified Power User",
+        "updated": "Dec 19, 2026",
+        "totalQuestions": 315,
+        "quizCategory": "data"
+      },
+      {
+        "slug": "splk-1001",
+        "examCode": "SPLK-1001",
+        "fullName": "Splunk Core Certified User",
+        "updated": "Dec 20, 2026",
+        "totalQuestions": 244,
+        "quizCategory": "data"
+      }
+    ],
+    "insurance-licensing": [
+      {
+        "slug": "life-and-accident-health-or-sickness-producer-combo",
+        "examCode": "Life and Accident and Health or Sickness Producer Combo",
+        "fullName": "Insurance Licensing Life and Accident and Health or Sickness Producer Combo",
+        "updated": "Dec 31, 2026",
+        "totalQuestions": 262,
+        "quizCategory": "insurance"
+      },
+      {
+        "slug": "inshi-life01",
+        "examCode": "InsHI_Life01",
+        "fullName": "Insurance Licensing Hawaii Life Producer Exam (OPLife01)",
+        "updated": "Dec 31, 2026",
+        "totalQuestions": 117,
+        "quizCategory": "insurance"
+      },
+      {
+        "slug": "accident-and-health-or-sickness-producer",
+        "examCode": "Accident and Health or Sickness Producer",
+        "fullName": "Insurance Licensing Accident and Health or Sickness Producer",
+        "updated": "Dec 28, 2026",
+        "totalQuestions": 90,
+        "quizCategory": "insurance"
+      },
+      {
+        "slug": "ca-life-accident-and-health",
+        "examCode": "CA Life Accident and Health",
+        "fullName": "Insurance Licensing CA Life Accident and Health",
+        "updated": "Dec 28, 2026",
+        "totalQuestions": 155,
+        "quizCategory": "insurance"
+      },
+      {
+        "slug": "oh-life-agent-series-11-44",
+        "examCode": "OH Life Agent Series 11-44",
+        "fullName": "Insurance Licensing OH Life Agent Series 11-44",
+        "updated": "Dec 28, 2026",
+        "totalQuestions": 188,
+        "quizCategory": "insurance"
+      },
+      {
+        "slug": "ny-life-accident-and-health",
+        "examCode": "NY Life Accident and Health",
+        "fullName": "Insurance Licensing NY Life Accident and Health",
+        "updated": "Dec 28, 2026",
+        "totalQuestions": 133,
+        "quizCategory": "insurance"
+      },
+      {
+        "slug": "ny-independent-general-adjuster",
+        "examCode": "NY Independent General Adjuster",
+        "fullName": "Insurance Licensing NY Independent General Adjuster",
+        "updated": "Dec 28, 2026",
+        "totalQuestions": 105,
+        "quizCategory": "insurance"
+      },
+      {
+        "slug": "nj-life-producer",
+        "examCode": "NJ Life Producer",
+        "fullName": "Insurance Licensing NJ Life Producer",
+        "updated": "Dec 28, 2026",
+        "totalQuestions": 93,
+        "quizCategory": "insurance"
+      },
+      {
+        "slug": "ok-life-accident-and-health-or-sickness-producer",
+        "examCode": "Ok Life Accident and Health or Sickness Producer",
+        "fullName": "Insurance Licensing Ok Life Accident and Health or Sickness Producer",
+        "updated": "Dec 28, 2026",
+        "totalQuestions": 155,
+        "quizCategory": "insurance"
+      },
+      {
+        "slug": "pa-life-accident-and-health",
+        "examCode": "PA Life Accident and Health",
+        "fullName": "Insurance Licensing PA Life Accident and Health",
+        "updated": "Dec 28, 2026",
+        "totalQuestions": 160,
+        "quizCategory": "insurance"
+      },
+      {
+        "slug": "pa-title-insurance-agent",
+        "examCode": "PA Title Insurance Agent",
+        "fullName": "Insurance Licensing PA Title Insurance Agent",
+        "updated": "Dec 28, 2026",
+        "totalQuestions": 65,
+        "quizCategory": "insurance"
+      }
+    ],
+    "giac": [
+      {
+        "slug": "gcfr",
+        "examCode": "GCFR",
+        "fullName": "GIAC Cloud Forensics Responder Exam",
+        "updated": "Dec 18, 2026",
+        "totalQuestions": 82,
+        "quizCategory": "security"
+      },
+      {
+        "slug": "gccc",
+        "examCode": "GCCC",
+        "fullName": "GIAC Critical Controls Certification",
+        "updated": "Dec 21, 2026",
+        "totalQuestions": 93,
+        "quizCategory": "governance"
+      },
+      {
+        "slug": "gpyc",
+        "examCode": "GPYC",
+        "fullName": "GIAC Python Coder",
+        "updated": "Dec 22, 2026",
+        "totalQuestions": 75,
+        "quizCategory": "software"
+      },
+      {
+        "slug": "gced",
+        "examCode": "GCED",
+        "fullName": "GIAC Certified Enterprise Defender",
+        "updated": "Dec 18, 2026",
+        "totalQuestions": 88,
+        "quizCategory": "security"
+      },
+      {
+        "slug": "gasf",
+        "examCode": "GASF",
+        "fullName": "GIAC Advanced Smartphone Forensics",
+        "updated": "Dec 22, 2026",
+        "totalQuestions": 75,
+        "quizCategory": "security"
+      },
+      {
+        "slug": "gpen",
+        "examCode": "GPEN",
+        "fullName": "GIAC Certified Penetration Tester",
+        "updated": "Dec 19, 2026",
+        "totalQuestions": 391,
+        "quizCategory": "security"
+      },
+      {
+        "slug": "gcpm",
+        "examCode": "GCPM",
+        "fullName": "GIAC Certified Project Manager",
+        "updated": "Dec 19, 2026",
+        "totalQuestions": 400,
+        "quizCategory": "project"
+      },
+      {
+        "slug": "gsna",
+        "examCode": "GSNA",
+        "fullName": "GIAC Systems and Network Auditor",
+        "updated": "Dec 22, 2026",
+        "totalQuestions": 416,
+        "quizCategory": "governance"
+      },
+      {
+        "slug": "gslc",
+        "examCode": "GSLC",
+        "fullName": "GIAC Security Leadership",
+        "updated": "Dec 29, 2026",
+        "totalQuestions": 567,
+        "quizCategory": "security"
+      },
+      {
+        "slug": "gsec",
+        "examCode": "GSEC",
+        "fullName": "GIAC Security Essentials",
+        "updated": "Dec 27, 2026",
+        "totalQuestions": 5,
+        "quizCategory": "security"
+      },
+      {
+        "slug": "gcih",
+        "examCode": "GCIH",
+        "fullName": "GIAC Certified Incident Handler",
+        "updated": "Dec 27, 2026",
+        "totalQuestions": 335,
+        "quizCategory": "security"
+      },
+      {
+        "slug": "gcfa",
+        "examCode": "GCFA",
+        "fullName": "GIAC Certified Forensics Analyst",
+        "updated": "Dec 26, 2026",
+        "totalQuestions": 330,
+        "quizCategory": "security"
+      },
+      {
+        "slug": "gcia",
+        "examCode": "GCIA",
+        "fullName": "GIAC Certified Intrusion Analyst v4",
+        "updated": "Dec 21, 2026",
+        "totalQuestions": 509,
+        "quizCategory": "security"
+      },
+      {
+        "slug": "gisp",
+        "examCode": "GISP",
+        "fullName": "GIAC Information Security Professional",
+        "updated": "Dec 24, 2026",
+        "totalQuestions": 670,
+        "quizCategory": "security"
+      },
+      {
+        "slug": "gisf",
+        "examCode": "GISF",
+        "fullName": "GIAC Information Security Fundamentals",
+        "updated": "Dec 18, 2026",
+        "totalQuestions": 451,
+        "quizCategory": "security"
+      }
+    ],
+    "isa": [
+      {
+        "slug": "isa-iec-62443-certificate-2",
+        "examCode": "ISA-IEC-62443-Certificate-2",
+        "fullName": "ISA/IEC 62443 Cybersecurity Risk Assessment Specialist",
+        "updated": "Dec 29, 2026",
+        "totalQuestions": 133,
+        "quizCategory": "security"
+      },
+      {
+        "slug": "isa-iec-62443",
+        "examCode": "ISA-IEC-62443",
+        "fullName": "ISA/IEC 62443 Cybersecurity Fundamentals Specialist",
+        "updated": "Dec 29, 2026",
+        "totalQuestions": 265,
+        "quizCategory": "security"
+      }
+    ],
+    "iia": [
+      {
+        "slug": "iia-iap",
+        "examCode": "IIA-IAP",
+        "fullName": "IIA Internal Audit Practitioner",
+        "updated": "Dec 20, 2026",
+        "totalQuestions": 100,
+        "quizCategory": "governance"
+      },
+      {
+        "slug": "iia-chal-qisa",
+        "examCode": "CHAL QISA",
+        "fullName": "IIA CHAL QISA",
+        "updated": "Dec 23, 2026",
+        "totalQuestions": 150,
+        "quizCategory": "governance"
+      },
+      {
+        "slug": "iia-cia-part3-3p",
+        "examCode": "IIA-CIA-Part3-3P",
+        "fullName": "IIA CIA Exam Part Three: Business Knowledge for Internal Auditing",
+        "updated": "Dec 22, 2026",
+        "totalQuestions": 488,
+        "quizCategory": "governance"
+      },
+      {
+        "slug": "iia-acca",
+        "examCode": "IIA-ACCA",
+        "fullName": "IIA ACCA CIA Challenge Exam",
+        "updated": "Dec 22, 2026",
+        "totalQuestions": 604,
+        "quizCategory": "governance"
+      },
+      {
+        "slug": "iia-crma",
+        "examCode": "IIA-CRMA",
+        "fullName": "IIA Certification in Risk Management Assurance (CRMA) Exam",
+        "updated": "Dec 25, 2026",
+        "totalQuestions": 283,
+        "quizCategory": "governance"
+      },
+      {
+        "slug": "cpea",
+        "examCode": "CPEA",
+        "fullName": "IIA Certified Professional Environmental Auditor",
+        "updated": "Dec 18, 2026",
+        "totalQuestions": 84,
+        "quizCategory": "governance"
+      },
+      {
+        "slug": "iia-cia-part3",
+        "examCode": "IIA-CIA-Part3",
+        "fullName": "IIA Certified Internal Auditor-Internal Audit Knowledge Elements",
+        "updated": "Dec 25, 2026",
+        "totalQuestions": 791,
+        "quizCategory": "governance"
+      },
+      {
+        "slug": "iia-cia-part2",
+        "examCode": "IIA-CIA-Part2",
+        "fullName": "IIA Practice of Internal Auditing",
+        "updated": "Dec 30, 2026",
+        "totalQuestions": 800,
+        "quizCategory": "governance"
+      },
+      {
+        "slug": "iia-cia-part1",
+        "examCode": "IIA-CIA-Part1",
+        "fullName": "IIA Certified Internal Auditor Exam",
+        "updated": "Dec 30, 2026",
+        "totalQuestions": 895,
+        "quizCategory": "governance"
+      },
+      {
+        "slug": "iia-cgap",
+        "examCode": "IIA-CGAP",
+        "fullName": "IIA Certified Government Auditing Professional (CGAP)",
+        "updated": "Jan 01, 2027",
+        "totalQuestions": 327,
+        "quizCategory": "governance"
+      },
+      {
+        "slug": "iia-ccsa",
+        "examCode": "IIA-CCSA",
+        "fullName": "IIA Control Self-Assessment (CCSA)",
+        "updated": "Dec 23, 2026",
+        "totalQuestions": 270,
+        "quizCategory": "governance"
+      }
+    ],
+    "huawei": [
+      {
+        "slug": "h35-651",
+        "examCode": "H35-651",
+        "fullName": "Huawei HCIP-5G-Core",
+        "updated": "Dec 30, 2026",
+        "totalQuestions": 60,
+        "quizCategory": "networking"
+      },
+      {
+        "slug": "h25-521-v1.0",
+        "examCode": "H25-521_V1.0",
+        "fullName": "Huawei HCSP-Presales-Datacom",
+        "updated": "Dec 30, 2026",
+        "totalQuestions": 105,
+        "quizCategory": "networking"
+      },
+      {
+        "slug": "h21-303-v1.0",
+        "examCode": "H21-303_V1.0",
+        "fullName": "Huawei HCSE-Presales-Service",
+        "updated": "Dec 30, 2026",
+        "totalQuestions": 60,
+        "quizCategory": "networking"
+      },
+      {
+        "slug": "h21-282-v2.0",
+        "examCode": "H21-282_V2.0",
+        "fullName": "Huawei HCSP-Presales-Service",
+        "updated": "Dec 30, 2026",
+        "totalQuestions": 59,
+        "quizCategory": "networking"
+      },
+      {
+        "slug": "h19-410-v1.0",
+        "examCode": "H19-410_V1.0",
+        "fullName": "Huawei HCSA-Presales-Transmission",
+        "updated": "Dec 30, 2026",
+        "totalQuestions": 50,
+        "quizCategory": "networking"
+      },
+      {
+        "slug": "h13-531-v3.0",
+        "examCode": "H13-531_V3.0",
+        "fullName": "Huawei HCIE-Cloud Computing",
+        "updated": "Dec 29, 2026",
+        "totalQuestions": 151,
+        "quizCategory": "cloud"
+      },
+      {
+        "slug": "h11-851-v4.0",
+        "examCode": "H11-851_V4.0",
+        "fullName": "Huawei HCIA-Collaboration",
+        "updated": "Dec 29, 2026",
+        "totalQuestions": 53,
+        "quizCategory": "networking"
+      }
+    ],
+    "isc2": [
+      {
+        "slug": "cc",
+        "examCode": "Certified in Cybersecurity",
+        "fullName": "ISC2 Certified in Cybersecurity",
+        "updated": "Dec 26, 2026",
+        "totalQuestions": 407,
+        "quizCategory": "security"
+      },
+      {
+        "slug": "hcispp",
+        "examCode": "HCISPP",
+        "fullName": "ISC2 HealthCare Information Security and Privacy Practitioner",
+        "updated": "Dec 30, 2026",
+        "totalQuestions": 305,
+        "quizCategory": "security"
+      },
+      {
+        "slug": "ccsp",
+        "examCode": "CCSP",
+        "fullName": "ISC2 Certified Cloud Security Professional",
+        "updated": "Dec 23, 2026",
+        "totalQuestions": 512,
+        "quizCategory": "security"
+      },
+      {
+        "slug": "csslp",
+        "examCode": "CSSLP",
+        "fullName": "ISC2 Certified Secure Software Lifecycle Professional",
+        "updated": "Dec 21, 2026",
+        "totalQuestions": 357,
+        "quizCategory": "security"
+      },
+      {
+        "slug": "issmp",
+        "examCode": "ISSMP",
+        "fullName": "ISC2 Information Systems Security Management Professional",
+        "updated": "Dec 20, 2026",
+        "totalQuestions": 218,
+        "quizCategory": "security"
+      },
+      {
+        "slug": "sscp",
+        "examCode": "SSCP",
+        "fullName": "ISC2 Systems Security Certified Practitioner",
+        "updated": "Dec 24, 2026",
+        "totalQuestions": 1074,
+        "quizCategory": "security"
+      },
+      {
+        "slug": "issap",
+        "examCode": "ISSAP",
+        "fullName": "ISC2 Information Systems Security Architecture Professional",
+        "updated": "Dec 28, 2026",
+        "totalQuestions": 237,
+        "quizCategory": "security"
+      },
+      {
+        "slug": "issep",
+        "examCode": "ISSEP",
+        "fullName": "ISC2 Information Systems Security Engineering Professional",
+        "updated": "Dec 30, 2026",
+        "totalQuestions": 214,
+        "quizCategory": "security"
+      },
+      {
+        "slug": "cissp",
+        "examCode": "CISSP",
+        "fullName": "ISC2 Certified Information Systems Security Professional",
+        "updated": "Dec 26, 2026",
+        "totalQuestions": 1486,
+        "quizCategory": "security"
+      }
+    ],
+    "comptia": [
+      {
+        "slug": "at0-001",
+        "examCode": "AT0-001",
+        "fullName": "CompTIA AutoOps+ Certification Exam",
+        "updated": "Dec 18, 2026",
+        "totalQuestions": 43,
+        "quizCategory": "operations"
+      },
+      {
+        "slug": "sy0-801",
+        "examCode": "SY0-801",
+        "fullName": "CompTIA Security+ Certification (New Version) Exam",
+        "updated": "Dec 20, 2026",
+        "totalQuestions": 129,
+        "quizCategory": "security"
+      },
+      {
+        "slug": "cs0-004",
+        "examCode": "CS0-004",
+        "fullName": "CompTIA Cybersecurity Analyst CySA+ V4 (New Version)",
+        "updated": "Dec 25, 2026",
+        "totalQuestions": 82,
+        "quizCategory": "security"
+      },
+      {
+        "slug": "cy0-001",
+        "examCode": "CY0-001",
+        "fullName": "CompTIA SecAI+ v1 Exam",
+        "updated": "Dec 19, 2026",
+        "totalQuestions": 159,
+        "quizCategory": "security"
+      },
+      {
+        "slug": "da0-002",
+        "examCode": "DA0-002",
+        "fullName": "CompTIA Data+ Exam (2025)",
+        "updated": "Dec 20, 2026",
+        "totalQuestions": 121,
+        "quizCategory": "data"
+      },
+      {
+        "slug": "cnx-001",
+        "examCode": "CNX-001",
+        "fullName": "CompTIA CloudNetX Certification Exam",
+        "updated": "Dec 21, 2026",
+        "totalQuestions": 84,
+        "quizCategory": "cloud"
+      },
+      {
+        "slug": "xk0-006",
+        "examCode": "XK0-006",
+        "fullName": "CompTIA Linux+ V8 Exam",
+        "updated": "Dec 27, 2026",
+        "totalQuestions": 149,
+        "quizCategory": "cloud"
+      },
+      {
+        "slug": "220-1202",
+        "examCode": "220-1202",
+        "fullName": "CompTIA A+ Certification Exam: Core 2",
+        "updated": "Dec 22, 2026",
+        "totalQuestions": 328,
+        "quizCategory": "operations"
+      },
+      {
+        "slug": "220-1201",
+        "examCode": "220-1201",
+        "fullName": "CompTIA A+ Certification Exam: Core 1 (2026)",
+        "updated": "Dec 30, 2026",
+        "totalQuestions": 522,
+        "quizCategory": "operations"
+      },
+      {
+        "slug": "cas-005",
+        "examCode": "CAS-005",
+        "fullName": "CompTIA SecurityX Certification Exam",
+        "updated": "Dec 24, 2026",
+        "totalQuestions": 362,
+        "quizCategory": "security"
+      },
+      {
+        "slug": "dy0-001",
+        "examCode": "DY0-001",
+        "fullName": "CompTIA DataAI Certification Exam",
+        "updated": "Dec 21, 2026",
+        "totalQuestions": 85,
+        "quizCategory": "data"
+      },
+      {
+        "slug": "fc0-u71",
+        "examCode": "FC0-U71",
+        "fullName": "CompTIA Tech+ Certification Exam",
+        "updated": "Dec 26, 2026",
+        "totalQuestions": 172,
+        "quizCategory": "management"
+      },
+      {
+        "slug": "pt0-003",
+        "examCode": "PT0-003",
+        "fullName": "CompTIA PenTest+ Exam",
+        "updated": "Dec 22, 2026",
+        "totalQuestions": 376,
+        "quizCategory": "security"
+      },
+      {
+        "slug": "n10-009",
+        "examCode": "N10-009",
+        "fullName": "CompTIA Network+ Certification",
+        "updated": "Dec 22, 2026",
+        "totalQuestions": 600,
+        "quizCategory": "networking"
+      },
+      {
+        "slug": "cv0-004",
+        "examCode": "CV0-004",
+        "fullName": "CompTIA Cloud+ (V4)",
+        "updated": "Dec 22, 2026",
+        "totalQuestions": 254,
+        "quizCategory": "cloud"
+      },
+      {
+        "slug": "sy0-701",
+        "examCode": "SY0-701",
+        "fullName": "CompTIA Security+ Certification Exam (2026)",
+        "updated": "Dec 20, 2026",
+        "totalQuestions": 913,
+        "quizCategory": "security"
+      },
+      {
+        "slug": "ds0-001",
+        "examCode": "DS0-001",
+        "fullName": "CompTIA DataSys+ Certification Exam",
+        "updated": "Dec 23, 2026",
+        "totalQuestions": 118,
+        "quizCategory": "data"
+      },
+      {
+        "slug": "pk0-005",
+        "examCode": "PK0-005",
+        "fullName": "CompTIA Project+ Certification (2026)",
+        "updated": "Dec 26, 2026",
+        "totalQuestions": 460,
+        "quizCategory": "project"
+      },
+      {
+        "slug": "sk0-005",
+        "examCode": "SK0-005",
+        "fullName": "CompTIA Server+ Certification Exam",
+        "updated": "Dec 27, 2026",
+        "totalQuestions": 493,
+        "quizCategory": "cloud"
+      }
+    ],
+    "iassc": [
+      {
+        "slug": "icyb",
+        "examCode": "ICYB",
+        "fullName": "IASSC Certified Lean Six Sigma Yellow Belt",
+        "updated": "Dec 30, 2026",
+        "totalQuestions": 120,
+        "quizCategory": "project"
+      },
+      {
+        "slug": "icgb",
+        "examCode": "ICGB",
+        "fullName": "IASSC Certified Lean Six Sigma Green Belt",
+        "updated": "Dec 28, 2026",
+        "totalQuestions": 200,
+        "quizCategory": "project"
+      },
+      {
+        "slug": "icbb",
+        "examCode": "ICBB",
+        "fullName": "IASSC Certified Lean Six Sigma Black Belt",
+        "updated": "Dec 19, 2026",
+        "totalQuestions": 300,
+        "quizCategory": "project"
+      }
+    ],
+    "pmi": [
+      {
+        "slug": "pmi-cp",
+        "examCode": "PMI-CP",
+        "fullName": "PMI Construction Professional",
+        "updated": "Dec 22, 2026",
+        "totalQuestions": 120,
+        "quizCategory": "project"
+      },
+      {
+        "slug": "pmi-pmocp",
+        "examCode": "PMI-PMOCP",
+        "fullName": "PMI Project Management Office Certified Professional",
+        "updated": "Dec 20, 2026",
+        "totalQuestions": 122,
+        "quizCategory": "project"
+      },
+      {
+        "slug": "pmi-cpmai",
+        "examCode": "PMI-CPMAI",
+        "fullName": "PMI Certified Professional in Managing AI",
+        "updated": "Dec 27, 2026",
+        "totalQuestions": 160,
+        "quizCategory": "project"
+      },
+      {
+        "slug": "pfmp",
+        "examCode": "PfMP",
+        "fullName": "PMI Portfolio Management Professional",
+        "updated": "Dec 19, 2026",
+        "totalQuestions": 494,
+        "quizCategory": "project"
+      },
+      {
+        "slug": "pmi-pba",
+        "examCode": "PMI-PBA",
+        "fullName": "PMI Professional in Business Analysis",
+        "updated": "Dec 20, 2026",
+        "totalQuestions": 200,
+        "quizCategory": "project"
+      },
+      {
+        "slug": "capm",
+        "examCode": "CAPM",
+        "fullName": "PMI Certified Associate in Project Management",
+        "updated": "Dec 26, 2026",
+        "totalQuestions": 1320,
+        "quizCategory": "project"
+      },
+      {
+        "slug": "pmi-acp",
+        "examCode": "PMI-ACP",
+        "fullName": "PMI Agile Certified Practitioner",
+        "updated": "Dec 19, 2026",
+        "totalQuestions": 481,
+        "quizCategory": "project"
+      },
+      {
+        "slug": "pmp",
+        "examCode": "PMP",
+        "fullName": "PMI Project Management Professional (PMBOK 8th Version)",
+        "updated": "Dec 28, 2026",
+        "totalQuestions": 194,
+        "quizCategory": "project"
+      },
+      {
+        "slug": "pmi-sp",
+        "examCode": "PMI-SP",
+        "fullName": "PMI Scheduling Professional",
+        "updated": "Dec 29, 2026",
+        "totalQuestions": 326,
+        "quizCategory": "project"
+      },
+      {
+        "slug": "pmi-rmp",
+        "examCode": "PMI-RMP",
+        "fullName": "PMI Risk Management Professional",
+        "updated": "Dec 19, 2026",
+        "totalQuestions": 289,
+        "quizCategory": "project"
+      },
+      {
+        "slug": "pgmp",
+        "examCode": "PgMP",
+        "fullName": "PMI Program Management Professional (PMI-PgMP)",
+        "updated": "Dec 18, 2026",
+        "totalQuestions": 453,
+        "quizCategory": "project"
+      }
+    ],
+    "sap": [
+      {
+        "slug": "c-cpe",
+        "examCode": "C_CPE",
+        "fullName": "SAP Certified - Backend Developer - SAP Cloud Application Programming Model (C_CPE_2601)",
+        "updated": "Dec 25, 2026",
+        "totalQuestions": 5,
+        "quizCategory": "software"
+      },
+      {
+        "slug": "c-bdcda",
+        "examCode": "C_BDCDA",
+        "fullName": "SAP Certified - Data Architect - SAP Business Data Cloud (C_BDCDA_2605)",
+        "updated": "Dec 19, 2026",
+        "totalQuestions": 5,
+        "quizCategory": "data"
+      },
+      {
+        "slug": "p-sapea",
+        "examCode": "P_SAPEA",
+        "fullName": "SAP Certified - SAP Enterprise Architect (P_SAPEA_2601)",
+        "updated": "Dec 21, 2026",
+        "totalQuestions": 5,
+        "quizCategory": "enterprise"
+      },
+      {
+        "slug": "c-fiord",
+        "examCode": "C_FIORD",
+        "fullName": "SAP Certified - SAP Fiori Application Developer (C_FIORD_2601)",
+        "updated": "Dec 24, 2026",
+        "totalQuestions": 5,
+        "quizCategory": "software"
+      },
+      {
+        "slug": "c-s43",
+        "examCode": "C_S43",
+        "fullName": "SAP Certified - Implementation Consultant for SAP S/4HANA Cloud Private Edition, Asset Management (C_S43_2601)",
+        "updated": "Jan 01, 2027",
+        "totalQuestions": 5,
+        "quizCategory": "enterprise"
+      },
+      {
+        "slug": "c-risme",
+        "examCode": "C_RISME",
+        "fullName": "SAP Certified - RISE with SAP Methodology and Experience (C_RISME_2511)",
+        "updated": "Dec 22, 2026",
+        "totalQuestions": 5,
+        "quizCategory": "enterprise"
+      },
+      {
+        "slug": "c-bcbdc",
+        "examCode": "C_BCBDC",
+        "fullName": "SAP Certified - SAP Business Data Cloud (C_BCBDC_2511)",
+        "updated": "Dec 18, 2026",
+        "totalQuestions": 5,
+        "quizCategory": "data"
+      },
+      {
+        "slug": "c-thr95",
+        "examCode": "C_THR95",
+        "fullName": "SAP Certified - SAP SuccessFactors Career Development Planning and Mentoring (C_THR95_2511)",
+        "updated": "Dec 22, 2026",
+        "totalQuestions": 5,
+        "quizCategory": "enterprise"
+      },
+      {
+        "slug": "c-arsor",
+        "examCode": "C_ARSOR",
+        "fullName": "SAP Certified - Implementation Consultant - SAP Ariba Sourcing (C_ARSOR_2601)",
+        "updated": "Dec 27, 2026",
+        "totalQuestions": 5,
+        "quizCategory": "enterprise"
+      },
+      {
+        "slug": "c-acdet",
+        "examCode": "C_ACDET",
+        "fullName": "SAP Certified - Configuring SAP Ariba Strategic Sourcing Suite (C_ACDET_2601)",
+        "updated": "Dec 26, 2026",
+        "totalQuestions": 5,
+        "quizCategory": "enterprise"
+      },
+      {
+        "slug": "c-arcig",
+        "examCode": "C_ARCIG",
+        "fullName": "SAP Certified - Implementation Consultant - Managed gateway for spend management and SAP Business Network (C_ARCIG_2601)",
+        "updated": "Dec 22, 2026",
+        "totalQuestions": 5,
+        "quizCategory": "enterprise"
+      },
+      {
+        "slug": "c-arcon",
+        "examCode": "C_ARCON",
+        "fullName": "SAP Certified - Implementation Consultant - SAP Ariba Contracts (C_ARCON_2601)",
+        "updated": "Dec 23, 2026",
+        "totalQuestions": 5,
+        "quizCategory": "enterprise"
+      },
+      {
+        "slug": "c-arp2p",
+        "examCode": "C_ARP2P",
+        "fullName": "SAP Certified - Implementation Consultant - SAP Ariba Procurement (C_ARP2P_2601)",
+        "updated": "Dec 18, 2026",
+        "totalQuestions": 5,
+        "quizCategory": "enterprise"
+      },
+      {
+        "slug": "c-arscc",
+        "examCode": "C_ARSCC",
+        "fullName": "SAP Certified - Implementation Consultant - SAP Business Network Supply Chain (C_ARSCC_2601)",
+        "updated": "Dec 22, 2026",
+        "totalQuestions": 5,
+        "quizCategory": "enterprise"
+      },
+      {
+        "slug": "c-arsum",
+        "examCode": "C_ARSUM",
+        "fullName": "SAP Certified Associate - Implementation Consultant - SAP Ariba Supplier Management (C_ARSUM_2601)",
+        "updated": "Dec 23, 2026",
+        "totalQuestions": 5,
+        "quizCategory": "enterprise"
+      },
+      {
+        "slug": "c-bcbai",
+        "examCode": "C_BCBAI",
+        "fullName": "SAP Certified - Positioning SAP Business AI Solutions as part of SAP Business Suite (C_BCBAI_2601)",
+        "updated": "Dec 26, 2026",
+        "totalQuestions": 5,
+        "quizCategory": "enterprise"
+      },
+      {
+        "slug": "c-bcbtm",
+        "examCode": "C_BCBTM",
+        "fullName": "SAP Certified - Positioning SAP Business Transformation Management Solutions (C_BCBTM_2601)",
+        "updated": "Dec 21, 2026",
+        "totalQuestions": 5,
+        "quizCategory": "enterprise"
+      },
+      {
+        "slug": "c-bcbtp",
+        "examCode": "C_BCBTP",
+        "fullName": "SAP Certified - Positioning SAP Business AI Platform (C_BCBTP_2601)",
+        "updated": "Dec 26, 2026",
+        "totalQuestions": 5,
+        "quizCategory": "enterprise"
+      },
+      {
+        "slug": "c-bcsbn",
+        "examCode": "C_BCSBN",
+        "fullName": "SAP Certified - Positioning SAP Business Suite via SAP Supply Chain Management Solutions (C_BCSBN_2601)",
+        "updated": "Dec 22, 2026",
+        "totalQuestions": 5,
+        "quizCategory": "enterprise"
+      },
+      {
+        "slug": "c-bcsbs",
+        "examCode": "C_BCSBS",
+        "fullName": "SAP Certified - Positioning SAP Business Suite (C_BCSBS_2601)",
+        "updated": "Dec 24, 2026",
+        "totalQuestions": 5,
+        "quizCategory": "enterprise"
+      },
+      {
+        "slug": "c-bcsss",
+        "examCode": "C_BCSSS",
+        "fullName": "SAP Certified - Positioning SAP Sustainability Solutions as part of SAP Business Suite (C_BCSSS_2601)",
+        "updated": "Dec 22, 2026",
+        "totalQuestions": 5,
+        "quizCategory": "enterprise"
+      },
+      {
+        "slug": "c-c4hcx",
+        "examCode": "C_C4HCX",
+        "fullName": "SAP Certified - Solution Architect - SAP Customer Experience (C_C4HCX_2601)",
+        "updated": "Dec 28, 2026",
+        "totalQuestions": 5,
+        "quizCategory": "enterprise"
+      },
+      {
+        "slug": "c-hcmp",
+        "examCode": "C_HCMP",
+        "fullName": "SAP Certified - SAP HCM Payroll for SAP S/4HANA (C_HCMP_2601)",
+        "updated": "Dec 26, 2026",
+        "totalQuestions": 5,
+        "quizCategory": "enterprise"
+      },
+      {
+        "slug": "c-hrhpc",
+        "examCode": "C_HRHPC",
+        "fullName": "SAP Certified - Implementation Consultant - SAP SuccessFactors Employee Central Payroll (C_HRHPC_2601)",
+        "updated": "Dec 29, 2026",
+        "totalQuestions": 5,
+        "quizCategory": "enterprise"
+      },
+      {
+        "slug": "c-lixea",
+        "examCode": "C_LIXEA",
+        "fullName": "SAP Certified - Enterprise Architecture Consultant - SAP LeanIX (C_LIXEA_2601)",
+        "updated": "Dec 31, 2026",
+        "totalQuestions": 5,
+        "quizCategory": "enterprise"
+      },
+      {
+        "slug": "c-s4pm",
+        "examCode": "C_S4PM",
+        "fullName": "SAP Certified - Managing SAP S/4HANA Cloud Public Edition Projects (C_S4PM_2601)",
+        "updated": "Dec 27, 2026",
+        "totalQuestions": 5,
+        "quizCategory": "enterprise"
+      },
+      {
+        "slug": "c-s4tm",
+        "examCode": "C_S4TM",
+        "fullName": "SAP Certified - SAP S/4HANA Cloud Private Edition, Transportation Management (C_S4TM_2601)",
+        "updated": "Dec 19, 2026",
+        "totalQuestions": 5,
+        "quizCategory": "enterprise"
+      },
+      {
+        "slug": "c-sac",
+        "examCode": "C_SAC",
+        "fullName": "SAP Certified - Data Analyst - SAP Analytics Cloud (C_SAC_2601)",
+        "updated": "Dec 23, 2026",
+        "totalQuestions": 5,
+        "quizCategory": "data"
+      },
+      {
+        "slug": "c-sigbt",
+        "examCode": "C_SIGBT",
+        "fullName": "SAP Certified - Business Transformation Consultant (C_SIGBT_2601)",
+        "updated": "Dec 21, 2026",
+        "totalQuestions": 5,
+        "quizCategory": "project"
+      },
+      {
+        "slug": "c-sigda",
+        "examCode": "C_SIGDA",
+        "fullName": "SAP Certified - Process Data Analyst - SAP Signavio (C_SIGDA_2601)",
+        "updated": "Dec 22, 2026",
+        "totalQuestions": 5,
+        "quizCategory": "data"
+      },
+      {
+        "slug": "c-sigpm",
+        "examCode": "C_SIGPM",
+        "fullName": "SAP Certified - Process Management Consultant - SAP Signavio (C_SIGPM_2601)",
+        "updated": "Dec 22, 2026",
+        "totalQuestions": 5,
+        "quizCategory": "project"
+      },
+      {
+        "slug": "c-sigvt",
+        "examCode": "C_SIGVT",
+        "fullName": "SAP Certified - Validating Business Transformation (C_SIGVT_2601)",
+        "updated": "Dec 20, 2026",
+        "totalQuestions": 5,
+        "quizCategory": "project"
+      },
+      {
+        "slug": "c-tb120",
+        "examCode": "C_TB120",
+        "fullName": "SAP Certified - SAP Business One (C_TB120_2601)",
+        "updated": "Dec 29, 2026",
+        "totalQuestions": 5,
+        "quizCategory": "enterprise"
+      },
+      {
+        "slug": "c-tfg51",
+        "examCode": "C_TFG51",
+        "fullName": "SAP Certified - Administrator - SAP Fieldglass Contingent Workforce Management (C_TFG51_2601)",
+        "updated": "Dec 19, 2026",
+        "totalQuestions": 5,
+        "quizCategory": "enterprise"
+      },
+      {
+        "slug": "c-tfg61",
+        "examCode": "C_TFG61",
+        "fullName": "SAP Certified - Administrator - SAP Fieldglass Services Procurement (C_TFG61_2601)",
+        "updated": "Dec 18, 2026",
+        "totalQuestions": 5,
+        "quizCategory": "enterprise"
+      },
+      {
+        "slug": "c-thr70",
+        "examCode": "C_THR70",
+        "fullName": "SAP Certified - SAP SuccessFactors Incentive Management and Embedded Analytics (C_THR70_2511)",
+        "updated": "Dec 20, 2026",
+        "totalQuestions": 5,
+        "quizCategory": "enterprise"
+      },
+      {
+        "slug": "c-thr84",
+        "examCode": "C_THR84",
+        "fullName": "SAP Certified - SAP SuccessFactors Recruiting: Candidate Experience (C_THR84_2511)",
+        "updated": "Dec 29, 2026",
+        "totalQuestions": 5,
+        "quizCategory": "enterprise"
+      },
+      {
+        "slug": "c-thr87",
+        "examCode": "C_THR87",
+        "fullName": "SAP Certified - SAP SuccessFactors Variable Pay (C_THR87_2511)",
+        "updated": "Dec 31, 2026",
+        "totalQuestions": 5,
+        "quizCategory": "enterprise"
+      },
+      {
+        "slug": "c-thr88",
+        "examCode": "C_THR88",
+        "fullName": "SAP Certified - SAP SuccessFactors Learning (C_THR88_2511)",
+        "updated": "Dec 28, 2026",
+        "totalQuestions": 5,
+        "quizCategory": "enterprise"
+      },
+      {
+        "slug": "c-thr92",
+        "examCode": "C_THR92",
+        "fullName": "SAP Certified - SAP SuccessFactors Platform: Reporting (C_THR92_2511)",
+        "updated": "Dec 28, 2026",
+        "totalQuestions": 5,
+        "quizCategory": "enterprise"
+      },
+      {
+        "slug": "c-thr94",
+        "examCode": "C_THR94",
+        "fullName": "SAP Certified - SAP SuccessFactors Time Management (C_THR94_2511)",
+        "updated": "Dec 19, 2026",
+        "totalQuestions": 5,
+        "quizCategory": "enterprise"
+      },
+      {
+        "slug": "c-wme",
+        "examCode": "C_WME",
+        "fullName": "SAP Certified - WalkMe Digital Adoption Consultant (C_WME_2601)",
+        "updated": "Dec 23, 2026",
+        "totalQuestions": 5,
+        "quizCategory": "enterprise"
+      },
+      {
+        "slug": "c-mdg",
+        "examCode": "C_MDG",
+        "fullName": "SAP Certified - SAP Master Data Governance (C_MDG_2601)",
+        "updated": "Dec 27, 2026",
+        "totalQuestions": 5,
+        "quizCategory": "data"
+      },
+      {
+        "slug": "c-bcfin",
+        "examCode": "C_BCFIN",
+        "fullName": "SAP Certified - Positioning SAP Business Suite via SAP Financial Management Solutions (C_BCFIN_2601)",
+        "updated": "Dec 30, 2026",
+        "totalQuestions": 5,
+        "quizCategory": "enterprise"
+      },
+      {
+        "slug": "c-bcspm",
+        "examCode": "C_BCSPM",
+        "fullName": "SAP Certified - Positioning SAP Business Suite via SAP Spend Management Solutions (C_BCSPM_2601)",
+        "updated": "Dec 19, 2026",
+        "totalQuestions": 5,
+        "quizCategory": "enterprise"
+      },
+      {
+        "slug": "c-bcscx",
+        "examCode": "C_BCSCX",
+        "fullName": "SAP Certified - Positioning SAP Business Suite via SAP Customer Experience Solutions (C_BCSCX_2601)",
+        "updated": "Dec 19, 2026",
+        "totalQuestions": 5,
+        "quizCategory": "enterprise"
+      },
+      {
+        "slug": "p-btpa",
+        "examCode": "P_BTPA",
+        "fullName": "SAP Certified - Solution Architect - SAP BTP (P_BTPA_2511)",
+        "updated": "Dec 22, 2026",
+        "totalQuestions": 5,
+        "quizCategory": "enterprise"
+      },
+      {
+        "slug": "c-act",
+        "examCode": "C_ACT",
+        "fullName": "SAP Certified - Project Manager - SAP Activate (C_ACT_2601)",
+        "updated": "Dec 23, 2026",
+        "totalQuestions": 5,
+        "quizCategory": "project"
+      },
+      {
+        "slug": "e-actai",
+        "examCode": "E_ACTAI",
+        "fullName": "SAP Certified - Project Manager - SAP Activate for Agile Implementation Management (E_ACTAI_2601)",
+        "updated": "Dec 28, 2026",
+        "totalQuestions": 5,
+        "quizCategory": "project"
+      },
+      {
+        "slug": "c-stc",
+        "examCode": "C_STC",
+        "fullName": "SAP Certified - Solution Transformation Consultant with SAP Cloud ALM (C_STC_2601)",
+        "updated": "Dec 18, 2026",
+        "totalQuestions": 5,
+        "quizCategory": "project"
+      },
+      {
+        "slug": "c-fsm",
+        "examCode": "C_FSM",
+        "fullName": "SAP Certified - SAP Field Service Management (C_FSM_2601)",
+        "updated": "Dec 23, 2026",
+        "totalQuestions": 5,
+        "quizCategory": "enterprise"
+      },
+      {
+        "slug": "c-cr125",
+        "examCode": "C_CR125",
+        "fullName": "SAP Certified - Configuration Administrator - Concur Request Professional Edition (C_CR125_2601)",
+        "updated": "Dec 31, 2026",
+        "totalQuestions": 5,
+        "quizCategory": "enterprise"
+      },
+      {
+        "slug": "c-ce325",
+        "examCode": "C_CE325",
+        "fullName": "SAP Certified - Configuration Consultant - Concur Expense Professional Edition (C_CE325_2601)",
+        "updated": "Dec 18, 2026",
+        "totalQuestions": 5,
+        "quizCategory": "enterprise"
+      },
+      {
+        "slug": "c-ocm",
+        "examCode": "C_OCM",
+        "fullName": "SAP Certified - Organizational Change Management (C_OCM_2601)",
+        "updated": "Dec 26, 2026",
+        "totalQuestions": 5,
+        "quizCategory": "project"
+      },
+      {
+        "slug": "c-c4h22",
+        "examCode": "C_C4H22",
+        "fullName": "SAP Certified - Implementation Consultant - SAP Engagement Cloud - Emarsys Edition (C_C4H22_2601)",
+        "updated": "Dec 21, 2026",
+        "totalQuestions": 5,
+        "quizCategory": "enterprise"
+      },
+      {
+        "slug": "c-thr83",
+        "examCode": "C_THR83",
+        "fullName": "SAP Certified - SAP SuccessFactors Recruiting: Recruiter Experience (C_THR83_2511)",
+        "updated": "Dec 28, 2026",
+        "totalQuestions": 5,
+        "quizCategory": "enterprise"
+      },
+      {
+        "slug": "c-thr86",
+        "examCode": "C_THR86",
+        "fullName": "SAP Certified - SAP SuccessFactors Compensation (C_THR86_2511)",
+        "updated": "Dec 26, 2026",
+        "totalQuestions": 5,
+        "quizCategory": "enterprise"
+      },
+      {
+        "slug": "c-thr97",
+        "examCode": "C_THR97",
+        "fullName": "SAP Certified - SAP SuccessFactors Onboarding (C_THR97_2511)",
+        "updated": "Dec 18, 2026",
+        "totalQuestions": 5,
+        "quizCategory": "enterprise"
+      },
+      {
+        "slug": "c-ct325",
+        "examCode": "C_CT325",
+        "fullName": "SAP Certified - Configuration Consultant - legacy Concur Travel Professional Edition (C_CT325_2601)",
+        "updated": "Dec 26, 2026",
+        "totalQuestions": 5,
+        "quizCategory": "enterprise"
+      },
+      {
+        "slug": "c-thr104",
+        "examCode": "C_THR104",
+        "fullName": "SAP Certified - SmartRecruiters for SAP SuccessFactors (C_THR104_2602)",
+        "updated": "Dec 19, 2026",
+        "totalQuestions": 5,
+        "quizCategory": "enterprise"
+      },
+      {
+        "slug": "c-s4pm2",
+        "examCode": "C_S4PM2",
+        "fullName": "SAP Certified - Managing SAP S/4HANA Cloud Private Edition Projects (C_S4PM2_2601)",
+        "updated": "Dec 19, 2026",
+        "totalQuestions": 5,
+        "quizCategory": "enterprise"
+      },
+      {
+        "slug": "c-s4cpb",
+        "examCode": "C_S4CPB",
+        "fullName": "SAP Certified - Implementation Consultant - SAP S/4HANA Cloud Public Edition (C_S4CPB_2602)",
+        "updated": "Dec 18, 2026",
+        "totalQuestions": 5,
+        "quizCategory": "enterprise"
+      },
+      {
+        "slug": "c-adbtp",
+        "examCode": "C_ADBTP",
+        "fullName": "SAP Certified - SAP BTP Administrator (C_ADBTP_2601)",
+        "updated": "Dec 23, 2026",
+        "totalQuestions": 5,
+        "quizCategory": "enterprise"
+      }
+    ],
+    "prince2": [
+      {
+        "slug": "msp-practitioner",
+        "examCode": "MSP Practitioner",
+        "fullName": "PRINCE2 MSP Practitioner",
+        "updated": "Dec 18, 2026",
+        "totalQuestions": 75,
+        "quizCategory": "project"
+      },
+      {
+        "slug": "prince2-agile-practitioner",
+        "examCode": "Agile Practitioner",
+        "fullName": "PRINCE2 Agile Practitioner",
+        "updated": "Dec 29, 2026",
+        "totalQuestions": 50,
+        "quizCategory": "project"
+      },
+      {
+        "slug": "prince2-agile-foundation",
+        "examCode": "Agile Foundation V2",
+        "fullName": "PRINCE2 Agile Foundation V2",
+        "updated": "Dec 18, 2026",
+        "totalQuestions": 162,
+        "quizCategory": "project"
+      },
+      {
+        "slug": "msp-foundation",
+        "examCode": "MSP Foundation",
+        "fullName": "PRINCE2 MSP Foundation",
+        "updated": "Dec 22, 2026",
+        "totalQuestions": 75,
+        "quizCategory": "project"
+      },
+      {
+        "slug": "prince2-practitioner",
+        "examCode": "Practitioner",
+        "fullName": "PRINCE2 Practitioner",
+        "updated": "Dec 24, 2026",
+        "totalQuestions": 293,
+        "quizCategory": "project"
+      },
+      {
+        "slug": "prince2-foundation",
+        "examCode": "PRINCE 2 Project Management Foundation (Version 7)",
+        "fullName": "PRINCE2 PRINCE 2 Project Management Foundation (Version 7)",
+        "updated": "Dec 20, 2026",
+        "totalQuestions": 120,
+        "quizCategory": "project"
+      },
+      {
+        "slug": "p3of",
+        "examCode": "P3O Foundation Exam",
+        "fullName": "PRINCE2 P3O Foundation Exam",
+        "updated": "Dec 28, 2026",
+        "totalQuestions": 75,
+        "quizCategory": "project"
+      }
+    ]
+  }
+}

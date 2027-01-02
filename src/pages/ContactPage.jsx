@@ -18,6 +18,7 @@ import Breadcrumbs from '../components/Breadcrumbs.jsx';
 import PageHero from '../components/PageHero.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 import { CONTACT_TOPICS, SUPPORT_CONTACTS } from '../data/infoPages.js';
+import { TOTAL_EXAMS, TOTAL_VENDORS } from '../data/index.js';
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -465,8 +466,8 @@ export default function ContactPage() {
               <span className="eyebrow eyebrow-light">While you wait</span>
               <h2>Try a free demo quiz or browse the full catalog</h2>
               <p>
-                Explore 2,000+ exam packs from 242 certification vendors — every exam includes a free
-                demo quiz and detailed explanations.
+                Explore {TOTAL_EXAMS.toLocaleString()} exam packs from {TOTAL_VENDORS} certification
+                vendors — every exam includes a free demo quiz and detailed explanations.
               </p>
             </div>
             <div className="cta-actions">

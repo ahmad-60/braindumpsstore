@@ -345,3 +345,59 @@
 .cta-actions .btn { white-space: normal; line-height: 1.3; }
 
 .vendor-cta-section { padding-top: 16px; }
+
+/* ========================== Home: Request an Exam ========================== */
+.request-exam-section { padding-top: 8px; }
+.request-exam-panel {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.65fr);
+  gap: 36px;
+  align-items: center;
+  overflow: hidden;
+  padding: 42px 46px;
+  border-radius: 28px;
+  background:
+    radial-gradient(560px 280px at 8% 0%, rgba(249, 115, 22, 0.3), transparent 62%),
+    linear-gradient(135deg, #07162e, #14305e);
+  color: #fff;
+  box-shadow: 0 24px 60px rgba(7, 22, 46, 0.25);
+}
+.request-exam-copy h2 { margin-bottom: 12px; color: #fff; font-size: clamp(1.5rem, 2.4vw, 2.05rem); line-height: 1.18; }
+.request-exam-copy p { max-width: 640px; color: #cbd5e1; font-size: 0.94rem; line-height: 1.7; }
+.request-exam-points { list-style: none; display: grid; gap: 8px; margin: 18px 0 22px; }
+.request-exam-points li { display: flex; align-items: flex-start; gap: 8px; color: #e2e8f0; font-size: 0.86rem; line-height: 1.5; }
+.request-exam-points svg { flex-shrink: 0; margin-top: 2px; color: var(--orange-300); }
+.request-exam-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.request-exam-collect-card {
+  padding: 22px 22px 20px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.08);
+}
+.request-exam-collect-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 12px;
+  border: 1px solid rgba(251, 146, 60, 0.3);
+  border-radius: 12px;
+  background: rgba(249, 115, 22, 0.2);
+  color: #fdba74;
+}
+.request-exam-collect-card h3 { color: #fff; font-size: 1rem; }
+.request-exam-collect-card ul { list-style: none; display: grid; gap: 7px; margin: 12px 0 14px; }
+.request-exam-collect-card li { position: relative; padding-left: 16px; color: #e2e8f0; font-size: 0.82rem; line-height: 1.45; }
+.request-exam-collect-card li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.5em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--orange-400);
+}
+.request-exam-collect-card p { color: #cbd5e1; font-size: 0.76rem; line-height: 1.55; }

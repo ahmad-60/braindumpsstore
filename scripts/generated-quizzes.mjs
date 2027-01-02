@@ -1353,6 +1353,274 @@ const BANKS = {
       e: 'SWOT organizes internal strengths and weaknesses alongside external opportunities and threats to inform planning and strategy.',
     },
   ],
+  insurance: [
+    {
+      q: 'What is the primary purpose of life insurance?',
+      o: [
+        'Provide a death benefit to named beneficiaries when the insured dies',
+        'Pay the policyowner a salary while they are alive',
+        'Replace health insurance for routine medical care',
+        'Guarantee approval for a mortgage',
+      ],
+      a: 0,
+      e: 'Life insurance protects the people who depend on the insured by paying a stated benefit to named beneficiaries when the insured dies.',
+    },
+    {
+      q: 'What does insurable interest require when applying for insurance?',
+      o: [
+        'A financial or legal interest in preserving the life or property being insured',
+        'A promise to buy the policy for at least ten years',
+        'Ownership of shares in the insurance company',
+        'Residence in the same state as the insurer',
+      ],
+      a: 0,
+      e: 'Insurable interest prevents speculative insurance by requiring that the applicant would suffer a genuine financial or legal loss if the insured event occurred.',
+    },
+    {
+      q: 'What is the main purpose of underwriting?',
+      o: [
+        'Assess risk and decide whether to insure an applicant and at what classification',
+        'Collect past-due premiums from existing policyholders',
+        'Invest the insurer reserves in the stock market',
+        'Market new policies to current customers',
+      ],
+      a: 0,
+      e: 'Underwriters evaluate health, lifestyle, occupation and other risk factors to classify applicants and set fair, consistent coverage terms.',
+    },
+    {
+      q: 'What does the grace period in an insurance policy provide?',
+      o: [
+        'A period after the premium due date during which coverage remains in force',
+        'A waiting period before a new claim can be submitted',
+        'Extra time for the insurer to deny a claim',
+        'A discount on the next premium payment',
+      ],
+      a: 0,
+      e: 'During the grace period the policy stays active even though the premium is late, giving the policyowner time to pay before coverage lapses.',
+    },
+    {
+      q: 'In a health insurance plan, what is a deductible?',
+      o: [
+        'The amount the insured pays out of pocket before the plan begins sharing covered costs',
+        'The monthly amount paid to keep the policy active',
+        'The total amount the insurer will pay for a lifetime of care',
+        'A penalty charged for cancelling a policy early',
+      ],
+      a: 0,
+      e: 'A deductible is the initial share of covered medical expenses the insured must pay each period before the insurer begins paying its share.',
+    },
+    {
+      q: 'Which duty does an insurance producer owe when handling premiums for an insurer?',
+      o: [
+        'Hold premiums in trust and remit them promptly to the insurer',
+        'Keep premiums in a personal account until a claim is filed',
+        'Use premiums to pay agency expenses before remitting what remains',
+        'Return premiums only after the policy term ends',
+      ],
+      a: 0,
+      e: 'Producers act in a fiduciary capacity with premium funds, which must be kept separate and remitted according to the insurer agreement and state rules.',
+    },
+    {
+      q: 'What is the role of a claims adjuster?',
+      o: [
+        'Investigate the loss, evaluate coverage and recommend a fair settlement',
+        'Sell new policies to the claimant',
+        'Set the premium rates for the insurer',
+        'Write the policy wording used by underwriters',
+      ],
+      a: 0,
+      e: 'Adjusters examine evidence, verify coverage and damages, and determine an appropriate claim payment under the policy terms.',
+    },
+    {
+      q: 'Which statement best compares whole life and term life insurance?',
+      o: [
+        'Whole life provides lifetime coverage and cash value, while term life covers a set period with no cash value',
+        'Term life lasts a lifetime, while whole life covers only ten years',
+        'Both policies last for one year and have no cash value',
+        'Whole life is always cheaper than term life for the same death benefit',
+      ],
+      a: 0,
+      e: 'Whole life is permanent coverage with a savings component, while term insurance provides pure protection for a specified number of years.',
+    },
+    {
+      q: 'Why must an applicant receive disclosures when replacing an existing life insurance policy?',
+      o: [
+        'Replacement may involve new surrender charges, a new contestability period and higher costs',
+        'State law requires the old policy to be cancelled before a new one can be discussed',
+        'Insurers are required to refund all past premiums on the old policy',
+        'The new policy automatically keeps the old policy cash value',
+      ],
+      a: 0,
+      e: 'Replacement disclosures help consumers compare the new policy with the existing one and understand costs, surrender charges and loss of benefits.',
+    },
+    {
+      q: 'How does a coinsurance clause usually work in a health insurance policy?',
+      o: [
+        'The insurer and insured split covered costs according to a stated percentage after the deductible',
+        'The insured pays the full cost of all covered services until the annual limit is reached',
+        'The insurer pays a fixed dollar amount for every medical visit',
+        'The insured receives a refund when claims are lower than expected',
+      ],
+      a: 0,
+      e: 'Coinsurance is cost sharing stated as percentages, such as the insurer paying 80% and the insured paying 20% of covered charges after the deductible.',
+    },
+    {
+      q: 'Who is the beneficiary of a life insurance policy?',
+      o: [
+        'The person or entity named to receive the policy proceeds',
+        'The licensed producer who sold the policy',
+        'The underwriter who approved the application',
+        'The state insurance department that regulates the insurer',
+      ],
+      a: 0,
+      e: 'The beneficiary is designated by the policyowner and receives the death benefit directly, outside the insured estate unless the estate is named.',
+    },
+    {
+      q: 'What is a material misrepresentation on an insurance application?',
+      o: [
+        'A false or misleading statement that could affect the insurer decision to issue or rate the policy',
+        'A harmless typo in the spelling of the applicant street name',
+        'A request to change the beneficiary after the policy is issued',
+        'A payment made one day after the premium due date',
+      ],
+      a: 0,
+      e: 'Material misrepresentations concern facts the insurer relies on when underwriting and may allow the insurer to rescind coverage or deny a claim.',
+    },
+  ],
+  governance: [
+    {
+      q: 'What is the primary purpose of internal audit?',
+      o: [
+        'Provide independent, objective assurance and advice that adds value and improves operations',
+        'Prepare the organization financial statements for external filing',
+        'Approve every business transaction before it is executed',
+        'Manage the organization day-to-day information technology systems',
+      ],
+      a: 0,
+      e: 'Internal audit evaluates risk management, control and governance processes and gives independent assurance to the board and management.',
+    },
+    {
+      q: 'How does the Three Lines Model describe risk and control responsibilities?',
+      o: [
+        'Management owns risk, oversight functions monitor it, and internal audit provides independent assurance',
+        'Internal audit owns all risks, management monitors them, and the board executes controls',
+        'External auditors run daily operations and management provides assurance',
+        'Only the compliance team is responsible for risk and controls',
+      ],
+      a: 0,
+      e: 'The model separates operational ownership, risk and compliance oversight, and independent assurance so responsibilities are clear and effective.',
+    },
+    {
+      q: 'What is the main objective of IT governance?',
+      o: [
+        'Ensure information technology supports business objectives while balancing risk and resource use',
+        'Maximize the number of software features delivered each quarter',
+        'Replace executive management in technology purchasing decisions',
+        'Eliminate all technology risk from the organization',
+      ],
+      a: 0,
+      e: 'IT governance establishes direction, accountability and oversight so technology investments and risks align with enterprise goals.',
+    },
+    {
+      q: 'What is COBIT used for?',
+      o: [
+        'A framework that helps enterprises govern and manage information and technology',
+        'A programming language for building financial reporting systems',
+        'A certification exam for database administrators only',
+        'A pricing model for cloud computing services',
+      ],
+      a: 0,
+      e: 'COBIT provides globally accepted principles, practices and tools for governing and managing enterprise information and technology.',
+    },
+    {
+      q: 'What is the purpose of a risk assessment?',
+      o: [
+        'Identify, analyze and prioritize risks before selecting controls',
+        'Confirm that every identified risk has been eliminated',
+        'Document past losses so they can be reimbursed by insurance',
+        'Replace internal controls with management judgment',
+      ],
+      a: 0,
+      e: 'Risk assessment helps an organization understand which uncertainties matter most and where controls should be designed and tested.',
+    },
+    {
+      q: 'What is residual risk?',
+      o: [
+        'The risk that remains after controls have been implemented',
+        'The risk that exists before any controls are considered',
+        'The total cost of all controls in the risk register',
+        'The risk transferred completely to an external insurer',
+      ],
+      a: 0,
+      e: 'Residual risk is what remains after management applies controls or other risk responses, and it should be accepted or addressed by management.',
+    },
+    {
+      q: 'What does the principle of data minimization require?',
+      o: [
+        'Collect and retain only personal data needed for a specified lawful purpose',
+        'Store all available customer data indefinitely in case it becomes useful',
+        'Share personal data with every department to improve efficiency',
+        'Use anonymous data only when required by an auditor',
+      ],
+      a: 0,
+      e: 'Data minimization limits collection and retention to what is necessary for the stated purpose, reducing privacy risk and regulatory exposure.',
+    },
+    {
+      q: 'What does a SOC 2 examination report on?',
+      o: [
+        'Controls relevant to security, availability, processing integrity, confidentiality or privacy',
+        'The accuracy of a company income tax return',
+        'The market value of a company intellectual property portfolio',
+        'Compliance with local fire and building safety codes',
+      ],
+      a: 0,
+      e: 'SOC 2 reports are independent examinations of a service organization controls against trust services criteria selected for the engagement.',
+    },
+    {
+      q: 'Which quality makes audit evidence reliable enough to support an audit conclusion?',
+      o: [
+        'It is sufficient in amount and appropriate in relevance and reliability',
+        'It comes only from management verbal explanations',
+        'It is collected after the audit report is published',
+        'It is limited to documents created by the auditor',
+      ],
+      a: 0,
+      e: 'Auditors need sufficient appropriate evidence, meaning enough quantity and the right quality, to support their conclusions and report.',
+    },
+    {
+      q: 'Why is segregation of duties an important internal control?',
+      o: [
+        'It divides tasks so no single person can initiate, authorize and record a transaction',
+        'It allows one trusted employee to handle all cash receipts and recordkeeping',
+        'It reduces the number of employees needed in the finance department',
+        'It guarantees that fraud can never occur in an organization',
+      ],
+      a: 0,
+      e: 'Separating incompatible duties reduces the opportunity for errors or fraud by ensuring that more than one person is involved in a transaction.',
+    },
+    {
+      q: 'What is a key risk indicator?',
+      o: [
+        'A metric that signals increasing exposure to a risk so management can act early',
+        'A password used to access the risk management system',
+        'A financial ratio required by external auditors every year',
+        'A list of every incident that occurred in the previous year',
+      ],
+      a: 0,
+      e: 'Key risk indicators are forward-looking measures that help management spot rising risk exposure before losses occur.',
+    },
+    {
+      q: 'What is the main purpose of a privacy impact assessment?',
+      o: [
+        'Identify and reduce privacy risks in a project or system that handles personal data',
+        'Calculate the market value of a company customer database',
+        'Replace the need for a data protection officer',
+        'Audit the financial statements of a technology vendor',
+      ],
+      a: 0,
+      e: 'A privacy impact assessment reviews how personal data is collected, used, shared and protected, and recommends controls to address identified risks.',
+    },
+  ],
 };
 
 const RULES = [
@@ -1415,6 +1683,7 @@ const RULES = [
 ];
 
 export function categoryForExam(exam) {
+  if (exam?.quizCategory && BANKS[exam.quizCategory]) return exam.quizCategory;
   const haystack = [
     exam.fullName,
     exam.examCode,

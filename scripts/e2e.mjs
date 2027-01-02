@@ -69,8 +69,8 @@ function check(name, condition, detail = '') {
 /* ========================= 0. data integrity checks ======================== */
 
 console.log('\n--- Catalog data integrity ---');
-check('Catalog has 242 vendors', vendors.length === 242, `got ${vendors.length}`);
-check('Catalog index has 2,072 exams', indexRows.length === 2072, `got ${indexRows.length}`);
+check('Catalog has 255 vendors', vendors.length === 255, `got ${vendors.length}`);
+check('Catalog index has 2,295 exams', indexRows.length === 2295, `got ${indexRows.length}`);
 check('Exam slugs are unique', indexMap.size === indexRows.length);
 const orphanRows = indexRows.filter((row) => !vendorNameBySlug.has(row.v));
 check('Every exam maps to a known vendor', orphanRows.length === 0, orphanRows.slice(0, 3).map((r) => r.s).join(', '));
@@ -82,11 +82,11 @@ const onDemandLog = fs
   .map((line) => JSON.parse(line));
 const placeholderLogCount = onDemandLog.filter((record) => !record.liveNormal).length;
 check('No on-demand flags remain in the catalog index', indexRows.every((row) => !('o' in row)));
-check('All 2,072 exams are normal in-stock products with quizzes', indexRows.every((row) => row.p > 0 && row.d === 1), `rows ${indexRows.length}`);
+check('All 2,295 exams are normal in-stock products with quizzes', indexRows.every((row) => row.p > 0 && row.d === 1), `rows ${indexRows.length}`);
 check(
-  'Summary reports 2,072 exams, 2,072 quizzes and generated fallback content',
-  summary.exams === 2072 &&
-    summary.withQuiz === 2072 &&
+  'Summary reports 2,295 exams, 2,295 quizzes and generated fallback content',
+  summary.exams === 2295 &&
+    summary.withQuiz === 2295 &&
     summary.generatedQuiz >= placeholderLogCount &&
     summary.generatedQuiz > 0 &&
     summary.questions > 10000,
@@ -117,9 +117,95 @@ const emptyVendors = vendors
   .map((vendor) => vendor.slug)
   .sort();
 check(
-  'Only cloudera, h3c and bacb are empty vendors',
-  emptyVendors.join(',') === 'bacb,cloudera,h3c',
+  'Only cloudera and h3c are empty vendors',
+  emptyVendors.join(',') === 'cloudera,h3c',
   emptyVendors.join(',')
+);
+
+const additions = readJson('scripts/catalog-additions.json');
+const importedExamCount = Object.values(additions.exams).reduce((sum, list) => sum + list.length, 0);
+const newVendorSlugs = additions.vendors.map((vendor) => vendor.slug).sort();
+check(
+  'Catalog additions file contains 223 imported exams across 20 vendors and 13 new vendors',
+  importedExamCount === 223 &&
+    Object.keys(additions.exams).length === 20 &&
+    newVendorSlugs.length === 13 &&
+    newVendorSlugs.join(',') ===
+      'aapc,comptia,giac,iapp,iassc,iia,isa,isaca,isc2,pecb,pmi,prince2,splunk',
+  `${importedExamCount} exams, ${Object.keys(additions.exams).length} groups, ${newVendorSlugs.length} new vendors`
+);
+check(
+  'All 13 imported vendors are in vendors.json and have catalog chunks',
+  newVendorSlugs.every(
+    (slug) => vendorNameBySlug.has(slug) && catalogByVendor.has(slug)
+  )
+);
+const importedProblems = [];
+let importedQuizQuestions = 0;
+for (const [vendorSlug, list] of Object.entries(additions.exams)) {
+  for (const item of list) {
+    const row = indexMap.get(item.slug);
+    const exam = catalogExam(item.slug);
+    if (!row || !exam || row.v !== vendorSlug || exam.vendorSlug !== vendorSlug) {
+      importedProblems.push(`${vendorSlug}/${item.slug}:missing`);
+      continue;
+    }
+    if (!exam.updated || !row.u) importedProblems.push(`${item.slug}:updated`);
+    if (exam.quiz?.length !== 5) importedProblems.push(`${item.slug}:quiz-${exam.quiz?.length}`);
+    if (!exam.quiz?.every((question) => isValidQuizQuestion(question))) {
+      importedProblems.push(`${item.slug}:invalid-quiz`);
+    }
+    importedQuizQuestions += exam.quiz?.length || 0;
+    const prices = exam.prices || {};
+    if (
+      prices.pdf !== 59 ||
+      prices.desktop !== 75 ||
+      prices.web !== 69 ||
+      prices.bundle !== 99
+    ) {
+      importedProblems.push(`${item.slug}:prices`);
+    }
+    if (row.p !== 59 || row.d !== 1) importedProblems.push(`${item.slug}:index`);
+  }
+}
+check(
+  'All 223 imported exams have an updated date, standard prices, in-stock index rows and valid 5-question quizzes',
+  importedProblems.length === 0 && importedQuizQuestions === 1115,
+  importedProblems.slice(0, 6).join(', ')
+);
+const expectedVendorCounts = {
+  salesforce: 101,
+  netapp: 28,
+  bacb: 2,
+  veeam: 5,
+  'insurance-licensing': 14,
+  huawei: 179,
+  sap: 120,
+};
+check(
+  'Missing exams were merged into the 7 existing vendors with exact counts',
+  Object.entries(expectedVendorCounts).every(
+    ([slug, count]) => indexRows.filter((row) => row.v === slug).length === count
+  ) &&
+    indexMap.get('aiforce-foundations')?.v === 'salesforce' &&
+    indexMap.get('ns0-094')?.v === 'netapp' &&
+    indexMap.get('bcaba')?.v === 'bacb' &&
+    indexMap.get('vmce-v13')?.v === 'veeam' &&
+    indexMap.get('cisa')?.v === 'isaca' &&
+    indexMap.get('sy0-701')?.v === 'comptia' &&
+    indexMap.get('c-cpe')?.v === 'sap',
+  Object.entries(expectedVendorCounts)
+    .map(([slug, count]) => `${slug}:${indexRows.filter((row) => row.v === slug).length}/${count}`)
+    .join(', ')
+);
+check(
+  'Summary now reports 2,295 exams and 2,295 quizzes including 223 new generated quizzes',
+  summary.vendors === 255 &&
+    summary.exams === 2295 &&
+    summary.withQuiz === 2295 &&
+    summary.generatedQuiz === 836 &&
+    summary.questions === 11408,
+  JSON.stringify(summary)
 );
 
 const chunkMismatches = [];
@@ -449,8 +535,8 @@ check(
 );
 
 const statTexts = (await page.locator('.stat-card').allInnerTexts()).map((t) => t.replace(/\s+/g, ' '));
-check('Home stats show 242 vendors', statTexts[0]?.includes('242'), statTexts[0]);
-check('Home stats show 2,072 exams', statTexts[1]?.includes('2,072'), statTexts[1]);
+check('Home stats show 255 vendors', statTexts[0]?.includes('255'), statTexts[0]);
+check('Home stats show 2,295 exams', statTexts[1]?.includes('2,295'), statTexts[1]);
 check(
   `Home stats show ${demoRows.length.toLocaleString('en-US')} free demo quizzes`,
   statTexts[2]?.includes(demoRows.length.toLocaleString('en-US')),
@@ -553,6 +639,26 @@ check(
     homeReviewBoxes.every((box) => box.top === homeReviewBoxes[0].top) &&
     homeReviewBoxes.every((box, index) => index === 0 || box.left > homeReviewBoxes[index - 1].left),
   JSON.stringify(homeReviewBoxes)
+);
+
+const homeRequestSection = page.locator('.request-exam-section');
+const homeRequestCollected = await homeRequestSection
+  .locator('.request-exam-collect-card li')
+  .allInnerTexts();
+check(
+  'Home has a Request an Exam section linking to /request-exam with the collected fields disclosed',
+  (await homeRequestSection.count()) === 1 &&
+    (await homeRequestSection.isVisible()) &&
+    (await homeRequestSection.locator('a[href="/request-exam"]').count()) === 1 &&
+    (await text(homeRequestSection.locator('h2'))).includes("Can't find the exam") &&
+    (await text(homeRequestSection.locator('.request-exam-collect-card'))).includes('What we collect') &&
+    homeRequestCollected.length === 5 &&
+    homeRequestCollected[0].includes('Full name and email address') &&
+    homeRequestCollected[1].includes('Exam name or code') &&
+    homeRequestCollected[2].includes('Vendor or certification body') &&
+    homeRequestCollected[3].includes('Preferred exam date or urgency') &&
+    homeRequestCollected[4].includes('Optional blueprint URL and notes'),
+  homeRequestCollected.join(' | ')
 );
 
 // Global Free Quiz links open a chooser instead of jumping to one fixed exam
@@ -716,7 +822,7 @@ const vendorOptions = await page
   .nth(0)
   .locator('option')
   .evaluateAll((options) => options.map((option) => option.value));
-check('Find Your Exam vendor select lists all 242 vendors', vendorOptions.length === 243 && vendorOptions.includes('microsoft'), `got ${vendorOptions.length}`);
+check('Find Your Exam vendor select lists all 255 vendors', vendorOptions.length === 256 && vendorOptions.includes('microsoft'), `got ${vendorOptions.length}`);
 
 // Empty vendor hint
 await page.locator('.hero-form select').nth(0).selectOption('cloudera');
@@ -1097,6 +1203,13 @@ await page.locator('.search-form input').press('Enter');
 await page.waitForURL('**/vendors?search=zzzzqqq');
 await page.locator('.empty-state').waitFor();
 check('Search with no matches opens vendors empty state', (await text(page.locator('.empty-state h2'))).includes('No matches found'));
+const emptyRequestCta = page.locator('.empty-state a[href^="/request-exam"]');
+check(
+  'Vendors no-match state offers a Request an Exam CTA prefilled with the searched exam',
+  (await emptyRequestCta.count()) === 1 &&
+    (await emptyRequestCta.getAttribute('href')) === '/request-exam?exam=zzzzqqq' &&
+    (await text(emptyRequestCta)).includes('Request an Exam')
+);
 const letterP = page.getByRole('button', { name: 'Vendors starting with P' });
 check('No-match state still offers enabled letter filters', await letterP.isEnabled());
 await letterP.click();
@@ -1129,9 +1242,35 @@ check(
 
 console.log('\n--- 8. All Vendors → Microsoft ---');
 await page.goto(`${BASE}/vendors`, { waitUntil: 'networkidle' });
-check('All Vendors hero shows 242 count', (await text(page.locator('.vendors-hero h1'))).includes('242'));
-check('All Vendors title includes 242', (await page.title()).includes('All Vendors — 242'));
-check('All Vendors lists 242 vendor cards', (await page.locator('.vendor-card').count()) === 242);
+check('All Vendors hero shows 255 count', (await text(page.locator('.vendors-hero h1'))).includes('255'));
+check('All Vendors title includes 255', (await page.title()).includes('All Vendors — 255'));
+check('All Vendors lists 255 vendor cards', (await page.locator('.vendor-card').count()) === 255);
+const importedVendorSlugs = additions.vendors.map((vendor) => vendor.slug);
+const allVendorCardInfo = await page.locator('.vendor-card').evaluateAll((cards) =>
+  cards.map((card) => ({
+    name: card.querySelector('h2')?.innerText.trim() || '',
+    body: card.innerText.replace(/\s+/g, ' ').trim(),
+  }))
+);
+const importedCardProblems = [];
+for (const slug of importedVendorSlugs) {
+  const name = vendorNameBySlug.get(slug);
+  const expectedCount = indexRows.filter((row) => row.v === slug).length;
+  const matches = allVendorCardInfo.filter((card) => card.name === name);
+  if (matches.length !== 1) {
+    importedCardProblems.push(`${slug}:cards-${matches.length}`);
+    continue;
+  }
+  const countLabel = `${expectedCount} Exam${expectedCount === 1 ? '' : 's'}`;
+  if (!matches[0].body.includes(countLabel)) {
+    importedCardProblems.push(`${slug}:expected-${countLabel}-got-${matches[0].body.slice(0, 80)}`);
+  }
+}
+check(
+  'All Vendors lists all 13 imported vendors with accurate live exam counts',
+  importedCardProblems.length === 0,
+  importedCardProblems.join(', ')
+);
 check('All Vendors no longer marks a sample vendor', (await page.locator('.vendor-card-sample').count()) === 0);
 const msCard = page.locator('.vendor-card').filter({ hasText: 'Microsoft' });
 check('Microsoft vendor card shows 53 exams', (await text(msCard)).includes('53 Exams'), await text(msCard));
@@ -1246,7 +1385,7 @@ await shot(page, 'vendor-microsoft.png', false);
 /* ================= 9. Vendor isolation across the catalog ================== */
 
 console.log('\n--- 9. Vendor isolation (multiple vendors) ---');
-for (const vendorSlug of ['cisco', 'huawei', 'oracle', 'databricks', 'amazon', 'sap']) {
+for (const vendorSlug of ['cisco', 'huawei', 'oracle', 'databricks', 'amazon', 'sap', 'comptia', 'pmi', 'isaca', 'splunk']) {
   const expected = indexRows.filter((row) => row.v === vendorSlug);
   const name = vendorNameBySlug.get(vendorSlug);
   await page.goto(`${BASE}/vendor/${vendorSlug}`, { waitUntil: 'networkidle' });
@@ -1266,6 +1405,45 @@ for (const vendorSlug of ['cisco', 'huawei', 'oracle', 'databricks', 'amazon', '
   );
   check(`${name}: vendor heading and title`, (await text(page.locator('.vendor-hero h1'))) === `${name} Dumps` && (await page.title()) === `${name} Exam Dumps & Free Quizzes | BrainDumpsStore`);
 }
+
+// Imported CertsHero exam behaves like every other product
+const importedExamSlug = 'sy0-701';
+const importedExamRow = indexMap.get(importedExamSlug);
+const importedExam = catalogExam(importedExamSlug);
+await page.goto(`${BASE}/exam/${importedExamSlug}`, { waitUntil: 'networkidle' });
+await page.locator('.exam-hero h1').waitFor();
+await page.locator('.quiz-options .quiz-option').first().waitFor();
+check(
+  'Imported CompTIA exam renders a normal detail page with updated date, intro and 5-question quiz',
+  importedExamRow?.v === 'comptia' &&
+    (await text(page.locator('.exam-hero h1'))) === importedExam.fullName &&
+    (await text(page.locator('.exam-hero'))).includes(importedExam.updated) &&
+    (await text(page.locator('.exam-hero-sub'))).length > 20 &&
+    (await page.locator('.quiz-dot').count()) === 5 &&
+    (await page.locator('.quiz-option').count()) >= 2
+);
+const importedKeys = answerKeys(importedExam);
+await answerQuiz(importedKeys);
+await page.locator('.quiz-results').waitFor();
+check(
+  'Imported CompTIA exam quiz can be completed with 5/5',
+  (await text(page.locator('.result-ring-inner'))).includes('5/5')
+);
+check(
+  'Imported CompTIA exam quiz unlocks the standard cart CTA',
+  (await page.locator('.quiz-paywall-cta a.btn').getAttribute('href')) ===
+    `/exam/${importedExamSlug}/cart`
+);
+await page.goto(`${BASE}/exam/${importedExamSlug}/cart`, { waitUntil: 'networkidle' });
+await page.locator('.cart-heading h1').waitFor();
+check(
+  'Imported CompTIA exam has a normal in-stock cart with standard pricing',
+  (await text(page.locator('.cart-heading h1'))) === 'Add to Cart' &&
+    (await page.locator('.format-option').count()) === 4 &&
+    (await text(page.locator('.cart-product-title h2'))) === importedExam.fullName &&
+    (await text(page.locator('.format-option.selected'))).includes('PDF') &&
+    (await text(page.locator('.cart-add-btn'))).includes('$59.00')
+);
 
 // Cisco drill-down via an exam card
 const ciscoDemoRow = indexRows
@@ -1493,7 +1671,7 @@ check(
     (await text(page.locator('.cart-add-btn'))).includes('$59.00')
 );
 
-for (const slug of ['cloudera', 'h3c', 'bacb']) {
+for (const slug of ['cloudera', 'h3c']) {
   const name = vendorNameBySlug.get(slug);
   await page.goto(`${BASE}/vendor/${slug}`, { waitUntil: 'networkidle' });
   await page.locator('.empty-state').waitFor();
@@ -1641,8 +1819,9 @@ const oldSiteHrefs = (target) =>
 // Header / footer now route internally
 await page.goto(`${BASE}/`, { waitUntil: 'networkidle' });
 check(
-  'Header nav links FAQs, Contact Us and account internally (no old-site tabs)',
+  'Header nav links FAQs, Request an Exam, Contact Us and account internally (no old-site tabs)',
   (await page.locator('.main-nav a').filter({ hasText: /^FAQs$/ }).getAttribute('href')) === '/faqs' &&
+    (await page.locator('.main-nav a').filter({ hasText: 'Request an Exam' }).getAttribute('href')) === '/request-exam' &&
     (await page.locator('.main-nav a').filter({ hasText: 'Contact Us' }).getAttribute('href')) === '/contact' &&
     (await page.locator('.signin-link').getAttribute('href')) === '/register' &&
     (await text(page.locator('.signin-link'))) === 'Sign in / Register' &&
@@ -1664,6 +1843,11 @@ check(
   'Footer "Contact now" link routes to /contact',
   (await page.locator('.footer-support a').getAttribute('href')) === '/contact' &&
     (await page.locator('.footer-support a').getAttribute('target')) === null
+);
+check(
+  'Footer bottom link routes to Request an Exam',
+  (await page.locator('.footer-bottom-links a[href="/request-exam"]').count()) === 1 &&
+    (await text(page.locator('.footer-bottom-links a[href="/request-exam"]'))) === 'Request an Exam'
 );
 check('Home has zero old-site links', (await oldSiteHrefs(page)).length === 0);
 
@@ -1900,6 +2084,144 @@ await page.locator('.contact-submit').click();
 await page.waitForTimeout(60);
 check('Contact reset form validates fresh (no stale success state)', (await page.locator('.contact-form .field-error').count()) === 3);
 
+// Request an Exam page
+await page.evaluate(() => localStorage.removeItem('bds:exam-requests'));
+await page.goto(`${BASE}/request-exam`, { waitUntil: 'networkidle' });
+const requestCollectedTitles = await page
+  .locator('.request-collect-item strong')
+  .allInnerTexts();
+check(
+  'Request an Exam page shows title, hero, collected-details disclosure and form fields',
+  (await page.title()) === "Request an Exam — Can't Find Your Exam? | BrainDumpsStore" &&
+    (await text(page.locator('.info-hero h1'))).includes("Can't find your exam") &&
+    (await text(page.locator('.info-hero'))).includes('Tell us what you need') &&
+    requestCollectedTitles.join('|') ===
+      'Name and email address|Exam name or code|Vendor or certification body|Preferred date or urgency|Blueprint link and notes' &&
+    (await text(page.locator('.request-info-card'))).includes('Details needed to review your request') &&
+    (await text(page.locator('.request-privacy-note'))).includes('support@braindumpsstore.com') &&
+    (await text(page.locator('.request-privacy-note'))).includes('saves the request in this browser') &&
+    (await page.locator('#request-name').count()) === 1 &&
+    (await page.locator('#request-email').count()) === 1 &&
+    (await page.locator('#request-exam').count()) === 1 &&
+    (await page.locator('#request-vendor').count()) === 1 &&
+    (await page.locator('#request-examDate').count()) === 1 &&
+    (await page.locator('#request-timeline').count()) === 1 &&
+    (await page.locator('#request-blueprint').count()) === 1 &&
+    (await page.locator('#request-notes').count()) === 1 &&
+    (await page.locator('#request-consent').count()) === 1 &&
+    (await oldSiteHrefs(page)).length === 0,
+  requestCollectedTitles.join(' | ')
+);
+const requestSubmit = page.locator('.request-form button[type="submit"]');
+await requestSubmit.click();
+await page.waitForTimeout(80);
+check(
+  'Request an Exam empty submit shows 5 field errors + summary and focuses full name',
+  (await page.locator('.request-form .field-error').count()) === 5 &&
+    (await text(page.locator('.request-form .form-error'))).includes('5 fields') &&
+    (await page.evaluate(() => document.activeElement?.id)) === 'request-name'
+);
+await page.locator('#request-name').fill('Ayesha Khan');
+await page.locator('#request-email').fill('not-an-email');
+await page.locator('#request-exam').fill('CPT');
+await page.locator('#request-vendor').fill('ISACA');
+await page.locator('#request-blueprint').fill('not-a-url');
+await page.locator('#request-consent').check();
+await requestSubmit.click();
+await page.waitForTimeout(80);
+check(
+  'Request form validates email and optional blueprint URL, focusing the first error',
+  (await page.locator('.request-form .field-error').count()) === 2 &&
+    (await text(page.locator('#request-email-error'))).includes('valid email') &&
+    (await text(page.locator('#request-blueprint-error'))).includes('http:// or https://') &&
+    (await page.evaluate(() => document.activeElement?.id)) === 'request-email'
+);
+await page.locator('#request-email').fill('ayesha@example.com');
+check(
+  'Request field errors clear as the user types',
+  (await page.locator('#request-email-error').count()) === 0
+);
+await page.locator('#request-examDate').fill('2027-03-15');
+await page.locator('#request-timeline').selectOption('30-days');
+await page.locator('#request-blueprint').fill('https://www.isaca.org/credentialing/cpt');
+await page.locator('#request-notes').fill(
+  'I am booked for the CPT exam in March and need the updated question bank.'
+);
+await requestSubmit.click();
+await page.waitForTimeout(250);
+const requestMailto = await page.locator('.request-success .contact-success-actions a.btn').getAttribute('href');
+const requestSuccessRect = await page.locator('.request-form-card').evaluate((el) => {
+  const r = el.getBoundingClientRect();
+  return { top: r.top, bottom: r.bottom, height: window.innerHeight };
+});
+const storedRequests = await page.evaluate(() =>
+  JSON.parse(localStorage.getItem('bds:exam-requests') || '[]')
+);
+const decodedRequestMailto = decodeURIComponent(requestMailto);
+check(
+  'Request valid submit shows honest success panel with reference, exam/vendor and mailto to support',
+  (await page.locator('.request-success').isVisible()) &&
+    (await text(page.locator('.request-success h2'))).includes('Thanks, Ayesha') &&
+    (await text(page.locator('.request-success .contact-success-meta'))).includes('CPT') &&
+    (await text(page.locator('.request-success .contact-success-meta'))).includes('ISACA') &&
+    (await text(page.locator('.request-success .contact-success-meta'))).includes('support@braindumpsstore.com') &&
+    (await text(page.locator('.request-success .contact-success-meta'))).includes('Within 30 days') &&
+    (await text(page.locator('.request-success'))).includes('saved in this browser') &&
+    /#REQ-/.test(await text(page.locator('.request-success .contact-success-meta'))) &&
+    requestMailto.startsWith('mailto:support@braindumpsstore.com?subject=') &&
+    decodedRequestMailto.includes('CPT') &&
+    decodedRequestMailto.includes('ayesha@example.com') &&
+    decodedRequestMailto.includes('https://www.isaca.org/credentialing/cpt')
+);
+check(
+  'Request submit saves one local request record with consent, fields and reference',
+  storedRequests.length === 1 &&
+    storedRequests[0].email === 'ayesha@example.com' &&
+    storedRequests[0].exam === 'CPT' &&
+    storedRequests[0].vendor === 'ISACA' &&
+    storedRequests[0].timeline === '30-days' &&
+    storedRequests[0].examDate === '2027-03-15' &&
+    storedRequests[0].blueprint === 'https://www.isaca.org/credentialing/cpt' &&
+    storedRequests[0].consent === true &&
+    storedRequests[0].status === 'ready-to-send' &&
+    /^REQ-[A-Z0-9]+$/.test(storedRequests[0].reference) &&
+    requestMailto.includes(storedRequests[0].reference),
+  JSON.stringify(storedRequests[0])
+);
+check(
+  'Request success panel is scrolled into view and its heading takes focus',
+  requestSuccessRect.top >= 0 &&
+    requestSuccessRect.top <= 60 &&
+    requestSuccessRect.bottom <= requestSuccessRect.height &&
+    (await page.evaluate(() => document.activeElement?.id)) === 'request-form-title',
+  JSON.stringify(requestSuccessRect)
+);
+await page
+  .locator('.request-success .contact-success-actions button')
+  .filter({ hasText: 'Send another request' })
+  .click();
+check(
+  'Request "Send another request" restores the blank form',
+  (await page.locator('.request-form').isVisible()) &&
+    (await page.locator('#request-name').inputValue()) === '' &&
+    (await page.locator('#request-email').inputValue()) === '' &&
+    (await page.locator('#request-exam').inputValue()) === '' &&
+    (await page.locator('#request-consent').isChecked()) === false
+);
+await page.goto(`${BASE}/request-exam?exam=ab-100&vendor=microsoft`, { waitUntil: 'networkidle' });
+check(
+  'Request an Exam supports ?exam= and ?vendor= prefills from catalog slugs',
+  (await page.locator('#request-exam').inputValue()) === `${ab.fullName} (${ab.examCode})` &&
+    (await page.locator('#request-vendor').inputValue()) === 'Microsoft'
+);
+await page.goto(`${BASE}/request-exam?exam=my-custom-exam&vendor=isaca`, { waitUntil: 'networkidle' });
+check(
+  'Request prefill keeps unknown exam text and resolves vendor slug to its name',
+  (await page.locator('#request-exam').inputValue()) === 'my-custom-exam' &&
+    (await page.locator('#request-vendor').inputValue()) === 'ISACA'
+);
+await shot(page, '13-request-exam.png', false);
+
 // Account page: sign in / register / persistence / sign out
 await page.goto(`${BASE}/register`, { waitUntil: 'networkidle' });
 check(
@@ -1990,6 +2312,13 @@ check(
   (await page.locator('#contact-name').inputValue()) === 'Ayesha Khan' &&
     (await page.locator('#contact-email').inputValue()) === 'ayesha.khan@example.com'
 );
+await page.goto(`${BASE}/request-exam`, { waitUntil: 'networkidle' });
+check(
+  'Request an Exam prefills name and email from the signed-in account without pre-checking consent',
+  (await page.locator('#request-name').inputValue()) === 'Ayesha Khan' &&
+    (await page.locator('#request-email').inputValue()) === 'ayesha.khan@example.com' &&
+    (await page.locator('#request-consent').isChecked()) === false
+);
 await page.goto(`${BASE}/register`, { waitUntil: 'networkidle' });
 await page.locator('.auth-signed-foot button').filter({ hasText: 'Sign out' }).click();
 await page.waitForTimeout(120);
@@ -2023,6 +2352,7 @@ const aliasChecks = [
   ['/about', '.about-story', 'About Us — Exam Prep Experts Since 2012 | BrainDumpsStore'],
   ['/refund-policy', '.guarantee-claim-section', 'Guarantee & Refund Policy | BrainDumpsStore'],
   ['/contact-us', '.contact-form-card', 'Contact Us — 24/7 Support | BrainDumpsStore'],
+  ['/request-an-exam', '.request-form-card', "Request an Exam — Can't Find Your Exam? | BrainDumpsStore"],
   ['/login', '.auth-card', 'Sign In or Create Account | BrainDumpsStore'],
   ['/signup', '.auth-card', 'Sign In or Create Account | BrainDumpsStore'],
 ];
@@ -2063,8 +2393,9 @@ const mobileMenuHrefs = await mpage
   .locator('.mobile-nav a')
   .evaluateAll((els) => els.map((el) => el.getAttribute('href')));
 check(
-  'Mobile menu links FAQs, Contact, account and cart internally (no old-site links)',
+  'Mobile menu links FAQs, Request an Exam, Contact, account and cart internally (no old-site links)',
   mobileMenuHrefs.includes('/faqs') &&
+    mobileMenuHrefs.includes('/request-exam') &&
     mobileMenuHrefs.includes('/contact') &&
     mobileMenuHrefs.includes('/register') &&
     mobileMenuHrefs.some((href) => href.endsWith('/cart')) &&
@@ -2101,6 +2432,7 @@ const mobileRoutes = [
   ['/guarantee', 'guarantee'],
   ['/dmca', 'dmca'],
   ['/contact', 'contact'],
+  ['/request-exam', 'request-exam'],
   ['/register', 'register'],
 ];
 for (const [route] of mobileRoutes) {

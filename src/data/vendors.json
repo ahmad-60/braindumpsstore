@@ -24,6 +24,12 @@
     "exams": 3
   },
   {
+    "slug": "aapc",
+    "name": "AAPC",
+    "certifications": 1,
+    "exams": 1
+  },
+  {
     "slug": "abpmp",
     "name": "ABPMP",
     "certifications": 1,
@@ -456,6 +462,12 @@
     "exams": 1
   },
   {
+    "slug": "comptia",
+    "name": "CompTIA",
+    "certifications": 17,
+    "exams": 19
+  },
+  {
     "slug": "confluent",
     "name": "Confluent",
     "certifications": 2,
@@ -654,6 +666,12 @@
     "exams": 1
   },
   {
+    "slug": "giac",
+    "name": "GIAC",
+    "certifications": 10,
+    "exams": 15
+  },
+  {
     "slug": "gini",
     "name": "GInI",
     "certifications": 1,
@@ -750,6 +768,18 @@
     "exams": 1
   },
   {
+    "slug": "iapp",
+    "name": "IAPP",
+    "certifications": 3,
+    "exams": 7
+  },
+  {
+    "slug": "iassc",
+    "name": "IASSC",
+    "certifications": 3,
+    "exams": 3
+  },
+  {
     "slug": "ibm",
     "name": "IBM",
     "certifications": 66,
@@ -798,6 +828,12 @@
     "exams": 2
   },
   {
+    "slug": "iia",
+    "name": "IIA",
+    "certifications": 8,
+    "exams": 11
+  },
+  {
     "slug": "iiba",
     "name": "IIBA",
     "certifications": 2,
@@ -844,6 +880,24 @@
     "name": "Insurance Licensing",
     "certifications": 1,
     "exams": 3
+  },
+  {
+    "slug": "isa",
+    "name": "ISA",
+    "certifications": 1,
+    "exams": 2
+  },
+  {
+    "slug": "isaca",
+    "name": "ISACA",
+    "certifications": 15,
+    "exams": 17
+  },
+  {
+    "slug": "isc2",
+    "name": "ISC2",
+    "certifications": 9,
+    "exams": 9
   },
   {
     "slug": "ism",
@@ -1074,6 +1128,12 @@
     "exams": 2
   },
   {
+    "slug": "pecb",
+    "name": "PECB",
+    "certifications": 18,
+    "exams": 21
+  },
+  {
     "slug": "pegasystems",
     "name": "Pegasystems",
     "certifications": 9,
@@ -1092,10 +1152,22 @@
     "exams": 2
   },
   {
+    "slug": "pmi",
+    "name": "PMI",
+    "certifications": 11,
+    "exams": 11
+  },
+  {
     "slug": "postgresql",
     "name": "PostgreSQL",
     "certifications": 1,
     "exams": 1
+  },
+  {
+    "slug": "prince2",
+    "name": "PRINCE2",
+    "certifications": 4,
+    "exams": 7
   },
   {
     "slug": "prmia",
@@ -1294,6 +1366,12 @@
     "name": "SolarWinds",
     "certifications": 2,
     "exams": 2
+  },
+  {
+    "slug": "splunk",
+    "name": "Splunk",
+    "certifications": 14,
+    "exams": 14
   },
   {
     "slug": "suse",

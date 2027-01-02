@@ -76,6 +76,7 @@ export default function Footer() {
           <p>{FOOTER.copyright}</p>
           <div className="footer-bottom-links">
             <Link to="/vendors">All Vendors</Link>
+            <Link to="/request-exam">Request an Exam</Link>
             <button type="button" onClick={() => openQuizPicker()}>
               Free Demo Quiz
             </button>

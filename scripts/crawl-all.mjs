@@ -671,10 +671,17 @@ function localizeQuestion(question, manifest) {
   return isValidQuizQuestion(out) ? out : null;
 }
 
+function loadCatalogAdditions() {
+  const file = path.join(ROOT, 'scripts', 'catalog-additions.json');
+  if (!fs.existsSync(file)) return { exams: {} };
+  return JSON.parse(fs.readFileSync(file, 'utf8'));
+}
+
 function stageBuild() {
   console.log('== Stage 4: build catalog files ==');
   const vendors = loadVendors();
   const rowsByVendor = JSON.parse(fs.readFileSync(FILES.rows, 'utf8'));
+  const additions = loadCatalogAdditions();
   const details = readNdjson(FILES.details);
   const quizzes = readNdjson(FILES.quizzes);
   const imageManifestPath = path.join(CRAWL, 'quiz-images.json');
@@ -798,6 +805,51 @@ function stageBuild() {
         d: quiz.length > 0 ? 1 : 0,
       });
     }
+
+    // Merge vetted exam additions (for example, exams missing from the legacy
+    // source catalog) from scripts/catalog-additions.json.
+    const crawledSlugs = new Set(rows.map((row) => row.slug));
+    for (const item of additions.exams?.[vendor.slug] || []) {
+      if (!item?.slug || crawledSlugs.has(item.slug) || exams.some((exam) => exam.slug === item.slug)) {
+        continue;
+      }
+      const baseExam = {
+        slug: item.slug,
+        vendorSlug: vendor.slug,
+        vendorName: vendor.name,
+        examCode: item.examCode || '',
+        fullName: item.fullName || item.slug,
+      };
+      const quiz = buildGeneratedQuiz({ ...baseExam, quizCategory: item.quizCategory }, 5);
+      const prices = normalizePrices();
+      const updated = item.updated || fallbackUpdated(`${vendor.slug}/${item.slug}`);
+      const totalQuestions = Math.max(Number(item.totalQuestions || 0), quiz.length);
+      const exam = {
+        ...baseExam,
+        updated,
+        totalQuestions,
+        prices,
+        intro: item.intro || '',
+        quiz,
+      };
+      exams.push(exam);
+      summary.exams += 1;
+      summary.withQuiz += quiz.length ? 1 : 0;
+      summary.generatedQuiz += 1;
+      summary.questions += quiz.length;
+      const startPrice = Math.min(...Object.values(prices).filter((n) => Number(n) > 0));
+      index.push({
+        s: item.slug,
+        v: vendor.slug,
+        n: baseExam.fullName,
+        c: baseExam.examCode,
+        u: exam.updated,
+        t: exam.totalQuestions,
+        p: Number.isFinite(startPrice) && startPrice !== Infinity ? startPrice : 0,
+        d: quiz.length > 0 ? 1 : 0,
+      });
+    }
+
     if (exams.length) {
       summary.vendorsWithExams += 1;
       fs.writeFileSync(
